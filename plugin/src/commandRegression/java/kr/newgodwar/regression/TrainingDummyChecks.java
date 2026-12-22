@@ -121,7 +121,7 @@ final class TrainingDummyChecks {
                 PotionEffect poison = dummy.getActivePotionEffects().stream().filter(e -> e.getType().equals(PotionEffectType.POISON)).findFirst().orElse(null);
                 check(poison != null && poison.getDuration() <= 60 && poison.getDuration() >= 55, "potion duration did not tick exactly once per tick");
                 ArmorStand display = (ArmorStand) field(entry, "healthDisplay").get(entry);
-                check(display.isValid() && display.getCustomName().contains("누적") && display.getCustomName().contains("♥"), "health display missing");
+                check(display.isValid() && display.getCustomName().contains("kumulatif") && display.getCustomName().contains("♥"), "health display missing");
                 PluginCommand command = core.getCommand("godwar");
                 command.getExecutor().onCommand(owner, command, "gw", new String[] {"dummy", "move", "off"});
                 command.getExecutor().onCommand(owner, command, "gw", new String[] {"dummy", "reset"});

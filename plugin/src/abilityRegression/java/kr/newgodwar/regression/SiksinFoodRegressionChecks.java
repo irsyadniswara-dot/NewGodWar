@@ -130,11 +130,11 @@ final class SiksinFoodRegressionChecks {
                 && owner.effects.get(PotionEffectType.SPEED).getDuration() == 500
                 && ally.effects.get(PotionEffectType.SPEED).getDuration() == 600,
                 "Food weakened or shortened a preexisting buff");
-            require(owner.messages.toString().contains("기존") && ally.messages.toString().contains("기존"),
+            require(owner.messages.toString().contains("sebelumnya") && ally.messages.toString().contains("sebelumnya"),
                 "Food claimed a new effect when preserving the previous buff");
             reset(); owner.rejectEffects = true; consume(owner, food(false, buffs[0])); advance();
             requireNone("Rejected potion effect unexpectedly applied");
-            require(owner.messages.toString().contains("적용되지"), "Rejected potion effect claimed success");
+            require(owner.messages.toString().contains("tidak diterapkan"), "Rejected potion effect claimed success");
             core.getLogger().info("PASS Siksin food: six named models, 12 recipient cases, deferred cancellation, teams/world/liveness, session binding, malformed metadata and stronger/longer effect preservation");
         } finally {
             if (ability != null) ability.cancelScheduledTasks();
@@ -150,7 +150,7 @@ final class SiksinFoodRegressionChecks {
         for (int i = 0; i < buffs.length; i++) {
             ItemStack meal = food(false, buffs[i]);
             require(names.add(meal.getItemMeta().getDisplayName()) && materials.add(meal.getType()), "Food identities are duplicated");
-            require(meal.getItemMeta().getLore().toString().contains("자신만"), "Food does not explain who may use it");
+            require(meal.getItemMeta().getLore().toString().contains("hanya diri sendiri"), "Food does not explain who may use it");
             try {
                 int model = (Integer) ItemMeta.class.getMethod("getCustomModelData").invoke(meal.getItemMeta());
                 require(model == 73101 + i, "Food custom model does not match its named texture");

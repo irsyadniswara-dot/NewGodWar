@@ -16,13 +16,13 @@ import java.util.List;
 import static kr.newgodwar.ability.feedback.ModelParts.*;
 
 @AbilityInfo(
-    id = "anubis", name = "아누비스",
-    description = "적에게 받은 피해를 저울에 쌓아 되돌려줍니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 20블록 안의 적을 8초간 심판 대상으로 지정합니다. 그 적에게 받은 피해를 최대 4까지 저울에 기록합니다.",
+    id = "anubis", name = "Anubis",
+    description = "Menumpuk damage dari musuh di timbangan lalu mengembalikannya.",
+    normalSkill = "Blaze Rod klik kiri: menandai musuh dalam 20 blok yang kamu lihat sebagai target penghakiman selama 8 detik. Damage yang diterima dari musuh itu dicatat di timbangan, maksimal 4.",
     normalStoneCost = 10, normalCooldownSeconds = 35,
-    advancedSkill = "블레이즈 막대기 우클릭: 24블록 안에서 보이는 심판 대상에게 피해 4 + 저울 무게를 주고, 실제로 깎은 체력만큼 최대 3 회복합니다.",
+    advancedSkill = "Blaze Rod klik kanan: target penghakiman yang terlihat dalam 24 blok terkena damage 4 + berat timbangan, dan kamu memulihkan maksimal 3 HP sesuai HP yang benar-benar berkurang.",
     advancedStoneCost = 22, advancedCooldownSeconds = 70,
-    passiveSkill = "아누비스를 공격한 심판 대상일수록 더 무거운 대가를 치릅니다. 막힌 피해로는 체력을 흡수하지 못합니다.",
+    passiveSkill = "Semakin sering target penghakiman menyerang Anubis, semakin berat harga yang dibayar. HP tidak bisa diserap dari damage yang diblokir.",
     grade = AbilityGrade.A
 )
 final class AnubisAbility extends TransientAbility {
@@ -43,7 +43,7 @@ final class AnubisAbility extends TransientAbility {
         Player target = targetPlayerInSight(context, player, 20, false);
         if (target == null || !useNormal(context, player)) return;
         judged = target; burden = 0;
-        feedback.affected(context, target, "심장의 저울 · 아누비스에게 준 피해가 심판에 더해집니다", true, true);
+        feedback.affected(context, target, "Timbangan Hati · damage yang diberikan ke Anubis ditambahkan ke penghakiman", true, true);
         final int[] remaining = {16};
         scaleTask = scheduleRepeating(context, () -> {
             if (!validEnemy(context, judged, 24) || remaining[0]-- <= 0) { endJudgment(); return; }
@@ -60,7 +60,7 @@ final class AnubisAbility extends TransientAbility {
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (!validEnemy(context, judged, 24) || !player.hasLineOfSight(judged)) {
-            sendAbilityMessage(context, player, "failure", "시야 안에 심판 대상이 필요합니다.");
+            sendAbilityMessage(context, player, "failure", "Butuh target penghakiman dalam pandanganmu.");
             return;
         }
         if (!useAdvanced(context, player)) return;
@@ -78,7 +78,7 @@ final class AnubisAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        if (judged != null) lines.add("심장의 저울 · " + judged.getName() + " · " + (int) Math.ceil(burden) + "/4");
+        if (judged != null) lines.add("Timbangan Hati · " + judged.getName() + " · " + (int) Math.ceil(burden) + "/4");
         return lines;
     }
 

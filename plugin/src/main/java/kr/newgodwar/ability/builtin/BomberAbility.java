@@ -18,14 +18,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "bomber",
-    name = "봄버",
-    description = "짧은 거리의 위치에 폭탄을 숨겨 설치하고 원격으로 터뜨립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 5블록 안의 바라보는 위치 위에 폭탄을 설치합니다. 다시 설치하면 위치만 바뀌고 비용은 들지 않습니다.",
+    name = "Bomber",
+    description = "Menyembunyikan bom di lokasi jarak dekat dan meledakkannya dari jauh.",
+    normalSkill = "Klik kiri Blaze Rod: Memasang bom di atas lokasi yang kamu lihat dalam 5 blok. Jika dipasang lagi, hanya lokasinya yang berpindah tanpa biaya.",
     normalStoneCost = 0,
-    advancedSkill = "블레이즈 막대기 우클릭: 설치한 폭탄을 위력 2로 터뜨립니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Meledakkan bom yang terpasang dengan kekuatan 2.",
     advancedStoneCost = 30,
     advancedCooldownSeconds = 50,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class BomberAbility extends BaseAbility {
@@ -47,19 +47,19 @@ final class BomberAbility extends BaseAbility {
             if (!feedback.object(context, "hidden-bomb", AbilityDesigns.BOMB, bombLocation, 18, 1))
                 feedback.modelOutline(context, bombLocation, AbilityDesigns.BOMB, 0, 1, feedback.effectViewers(context, bombLocation));
         }
-        player.sendMessage("바라보는 위치에 폭탄을 설치했습니다.");
+        player.sendMessage("Bom dipasang di lokasi yang kamu lihat.");
     }
 
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (bombLocation == null) {
-            player.sendMessage("설치된 폭탄이 없습니다. 좌클릭으로 먼저 설치하세요.");
+            player.sendMessage("Belum ada bom terpasang. Pasang dulu dengan klik kiri.");
             return;
         }
         if (useAdvanced(context, player)) {
             createExplosion(context, player, bombLocation, 2.0F, true, true);
             bombLocation = null;
-            player.sendMessage("폭탄이 폭발했습니다!");
+            player.sendMessage("Bom meledak!");
         }
     }
 }

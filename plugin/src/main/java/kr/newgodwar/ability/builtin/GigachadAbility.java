@@ -17,15 +17,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "gigachad",
-    name = "기가채드",
-    description = "압도적인 자신감으로 적을 밀쳐내고 위기에서 버팁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 6블록 적을 밀쳐내고 10초 동안 저항과 흡수를 얻습니다.",
+    name = "Gigachad",
+    description = "Mendorong musuh dengan kepercayaan diri luar biasa dan bertahan di saat kritis.",
+    normalSkill = "Klik kiri Blaze Rod: Mendorong musuh radius 6 blok dan mendapat Resistance serta Absorption selama 10 detik.",
     normalStoneCost = 16,
     normalCooldownSeconds = 70,
-    advancedSkill = "블레이즈 막대기 우클릭: 11초 동안 신속 II, 공격력 증가, 저항을 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Mendapat Speed II, peningkatan serangan, dan Resistance selama 11 detik.",
     advancedStoneCost = 28,
     advancedCooldownSeconds = 135,
-    passiveSkill = "피해를 받아 체력이 6(하트 3칸) 이하가 되면 25% 확률로 흡수 II와 저항을 얻습니다.",
+    passiveSkill = "Jika menerima damage dan HP jadi 6 (3 hati) atau kurang, 25% kemungkinan mendapat Absorption II dan Resistance.",
     grade = AbilityGrade.A
 )
 final class GigachadAbility extends BaseAbility {
@@ -46,7 +46,7 @@ final class GigachadAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 6, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useNormal(context, player)) {
@@ -77,7 +77,7 @@ final class GigachadAbility extends BaseAbility {
         if (player.getHealth() - event.getFinalDamage() <= 6.0D && rollChance(1, 4)) {
             effect(context, player, PotionEffectType.ABSORPTION, 10, 1);
             effect(context, player, "RESISTANCE", "DAMAGE_RESISTANCE", 8, 0);
-            player.sendMessage(ChatColor.GOLD + "기가채드의 자신감이 버티게 합니다.");
+            player.sendMessage(ChatColor.GOLD + "Kepercayaan diri Gigachad membuatmu bertahan.");
         }
     }
 }

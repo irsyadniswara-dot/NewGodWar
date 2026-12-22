@@ -17,15 +17,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "counter",
-    name = "카운터",
-    description = "성급함으로 전투를 준비하고 적의 능력을 잠시 봉인합니다.",
-    normalSkill = "/x <플레이어>로 적 지정 후 블레이즈 막대기 좌클릭: 같은 월드에 있는 지정한 적의 능력을 12초 동안 봉인합니다. 거리·시야 제한은 없습니다.",
+    name = "Counter",
+    description = "Bersiap tempur dengan Haste dan menyegel kemampuan musuh sementara.",
+    normalSkill = "Tentukan musuh dengan /x <pemain> lalu klik kiri Blaze Rod: Menyegel kemampuan musuh target di world yang sama selama 12 detik. Tanpa batas jarak dan pandangan.",
     normalStoneCost = 20,
     normalCooldownSeconds = 90,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 10블록 적의 능력을 6초 동안 봉인하고 자신은 10초 동안 성급함 II를 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Menyegel kemampuan musuh radius 10 blok selama 6 detik dan kamu mendapat Haste II selama 10 detik.",
     advancedStoneCost = 32,
     advancedCooldownSeconds = 150,
-    passiveSkill = "항상 성급함 I을 받습니다. /x <플레이어>로 봉인할 적을 미리 지정해 두세요.",
+    passiveSkill = "Selalu mendapat Haste I. Tentukan musuh yang akan disegel lebih dulu dengan /x <pemain>.",
     grade = AbilityGrade.S
 )
 final class CounterAbility extends BaseAbility {
@@ -76,16 +76,16 @@ final class CounterAbility extends BaseAbility {
             return;
         }
         if (context.plugin().abilities().suppressAbility(target, NORMAL_SUPPRESS_SECONDS)) {
-            feedback.affected(context, target, "능력 봉인 · 12초", true, true);
+            feedback.affected(context, target, "Segel kemampuan · 12 detik", true, true);
         }
-        player.sendMessage(ChatColor.DARK_PURPLE + target.getName() + "의 능력을 봉인했습니다.");
+        player.sendMessage(ChatColor.DARK_PURPLE + target.getName() + ": kemampuannya disegel.");
     }
 
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = suppressibleTargets(context, player);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "봉인할 수 있는 주변 적 능력이 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Tidak ada kemampuan musuh di sekitar yang bisa disegel.");
             return;
         }
         if (!useAdvanced(context, player)) {
@@ -93,20 +93,20 @@ final class CounterAbility extends BaseAbility {
         }
         for (Player target : targets) {
             if (context.plugin().abilities().suppressAbility(target, ADVANCED_SUPPRESS_SECONDS)) {
-                feedback.affected(context, target, "능력 봉인 · 6초", true, true);
+                feedback.affected(context, target, "Kemampuan disegel · 6 detik", true, true);
             }
         }
         effect(context, player, "HASTE", "FAST_DIGGING", 10, 1);
-        player.sendMessage(ChatColor.DARK_PURPLE + "주변 적 " + targets.size() + "명의 능력을 봉인했습니다.");
+        player.sendMessage(ChatColor.DARK_PURPLE + "Kemampuan " + targets.size() + " musuh di sekitar disegel.");
     }
 
     private boolean canSuppress(AbilityPlayerContext context, Player player, Player target) {
         if (context.plugin().abilities().session(target) == null) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "대상에게 봉인할 능력이 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Target tidak punya kemampuan yang bisa disegel.");
             return false;
         }
         if (context.plugin().abilities().isAbilitySuppressed(target)) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "대상의 능력은 이미 봉인되어 있습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Kemampuan target sudah disegel.");
             return false;
         }
         return true;

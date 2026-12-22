@@ -14,13 +14,13 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import java.util.List;
 
 @AbilityInfo(
-    id = "echo", name = "메아리 검사",
-    description = "검으로 벤 자리에 메아리처럼 추가 공격을 남깁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 6초 안의 다음 검 직접 공격을 기록합니다. 0.75초 뒤 적이 타격 지점 2블록 안에 있으면 피해의 절반을 한 번 더 줍니다. 추가 피해는 최대 4입니다.",
+    id = "echo", name = "Echo Swordsman",
+    description = "Meninggalkan serangan tambahan seperti gema di tempat pedang menebas.",
+    normalSkill = "Klik kiri Blaze Rod: Merekam serangan pedang langsung berikutnya dalam 6 detik. Setelah 0,75 detik, jika musuh berada dalam 2 blok dari titik pukulan, memberi setengah damage sekali lagi. Damage tambahan maksimal 4.",
     normalStoneCost = 10, normalCooldownSeconds = 25,
-    advancedSkill = "블레이즈 막대기 우클릭: 최근 8초 안의 타격 지점을 다시 벱니다. 기록이 24블록 안에 있어야 합니다. 1초 뒤부터 0.5초 간격으로 3번, 반경 3블록 적에게 피해 2씩 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Menebas lagi titik pukulan dalam 8 detik terakhir. Rekaman harus ada dalam 24 blok. Mulai 1 detik kemudian, 3 kali dengan jeda 0,5 detik, memberi damage 2 pada musuh radius 3 blok.",
     advancedStoneCost = 22, advancedCooldownSeconds = 65,
-    passiveSkill = "검으로 직접 공격하면 타격 위치를 8초간 기록합니다. 적이 범위를 벗어나면 후속 공격은 빗나갑니다.",
+    passiveSkill = "Serangan langsung dengan pedang merekam lokasi pukulan selama 8 detik. Jika musuh keluar jangkauan, serangan susulan meleset.",
     grade = AbilityGrade.A
 )
 final class EchoAbility extends TransientAbility {
@@ -55,7 +55,7 @@ final class EchoAbility extends TransientAbility {
         double amount = Math.min(4, event.getDamage() * 0.5D);
         Location strike = recorded.clone();
         echoSlash(context, strike, 2);
-        feedback.affected(context, opponent, "메아리 예고 · 0.75초 안에 거리를 벌리세요!", true, true);
+        feedback.affected(context, opponent, "Peringatan gema · jauhi dalam 0,75 detik!", true, true);
         scheduleLater(context, () -> {
             if (!validEnemy(context, opponent, 24) || opponent.getLocation().distanceSquared(strike) > 4
                 || event.isCancelled() || !context.player().hasLineOfSight(opponent)) return;
@@ -68,7 +68,7 @@ final class EchoAbility extends TransientAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (recorded == null || System.currentTimeMillis() >= recordedUntil
             || !player.getWorld().equals(recorded.getWorld()) || player.getLocation().distanceSquared(recorded) > 24 * 24) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "검으로 적을 공격해 가까운 타격 지점을 먼저 기록하세요. 기록은 8초간 유지됩니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Serang musuh dengan pedang untuk merekam titik pukulan terdekat dulu. Rekaman bertahan 8 detik.");
             return;
         }
         if (!useAdvanced(context, player)) return;
@@ -95,8 +95,8 @@ final class EchoAbility extends TransientAbility {
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
         long now = System.currentTimeMillis();
-        if (armedUntil > now) lines.add(ChatColor.AQUA + "메아리 준비 " + ((armedUntil - now + 999) / 1000) + "초");
-        if (recordedUntil > now) lines.add(ChatColor.AQUA + "타격 기록 " + ((recordedUntil - now + 999) / 1000) + "초");
+        if (armedUntil > now) lines.add(ChatColor.AQUA + "Gema siap " + ((armedUntil - now + 999) / 1000) + " detik");
+        if (recordedUntil > now) lines.add(ChatColor.AQUA + "Rekaman pukulan " + ((recordedUntil - now + 999) / 1000) + " detik");
         return lines;
     }
 

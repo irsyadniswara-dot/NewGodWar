@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "bulter",
-    name = "집사",
-    description = "블록에서 일어나는 폭발을 막습니다.",
-    normalSkill = "없음",
+    name = "Butler",
+    description = "Mencegah ledakan dari blok.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "블록에서 시작된 폭발을 막습니다.",
+    passiveSkill = "Mencegah ledakan yang berasal dari blok.",
     grade = AbilityGrade.C
 )
 final class BulterAbility extends BaseAbility {
@@ -43,6 +43,6 @@ final class BulterAbility extends BaseAbility {
         if (event.isCancelled()) return;
         event.setCancelled(true);
         feedback.impact(context, event.getBlock().getLocation());
-        Bukkit.broadcastMessage(ChatColor.GREEN + "집사에 의해 폭발이 진정되었습니다.");
+        Bukkit.broadcastMessage(ChatColor.GREEN + "Ledakan diredakan oleh Butler.");
     }
 }

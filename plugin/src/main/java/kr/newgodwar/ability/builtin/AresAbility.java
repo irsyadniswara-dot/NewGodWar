@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "ares",
-    name = "아레스",
-    description = "공격 피해가 크게 증가하고 일정 확률로 받은 공격을 회피합니다.",
-    normalSkill = "없음",
+    name = "Ares",
+    description = "Damage serangan naik besar dan ada peluang menghindari serangan yang diterima.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "공격 피해가 40% 증가하고 공격받으면 10% 확률로 회피합니다.",
+    passiveSkill = "Damage serangan naik 40%, dan saat diserang kamu menghindar dengan peluang 10%.",
     grade = AbilityGrade.S
 )
 final class AresAbility extends BaseAbility {
@@ -46,7 +46,7 @@ final class AresAbility extends BaseAbility {
             confirmedAttack(context, event, opponent);
         } else if (oneIn(10)) {
             event.setCancelled(true);
-            feedback.passive(context, "전신의 회피");
+            feedback.passive(context, "Menghindar Total");
         }
     }
 }

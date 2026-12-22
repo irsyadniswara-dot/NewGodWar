@@ -19,13 +19,13 @@ import java.util.List;
 import static kr.newgodwar.ability.feedback.ModelParts.*;
 
 @AbilityInfo(
-    id = "athena", name = "아테나",
-    description = "공격을 막아 반격하고, 진형을 세워 아군을 지킵니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 4초 안에 받는 첫 근접 피해를 60% 줄입니다. 방어에 성공하면 6초 안의 다음 근접 공격에 피해 3을 더합니다.",
+    id = "athena", name = "Athena",
+    description = "Menahan serangan dan membalas, lalu membentuk formasi untuk melindungi sekutu.",
+    normalSkill = "Blaze Rod klik kiri: mengurangi damage jarak dekat pertama yang diterima dalam 4 detik sebesar 60%. Jika berhasil bertahan, serangan jarak dekat berikutnya dalam 6 detik mendapat tambahan damage 3.",
     normalStoneCost = 10, normalCooldownSeconds = 25,
-    advancedSkill = "블레이즈 막대기 우클릭: 앞쪽 반경 5블록에 진형을 6초간 세웁니다. 진형 안 아군은 저항 II를 받습니다.",
+    advancedSkill = "Blaze Rod klik kanan: membentuk formasi di radius 5 blok di depanmu selama 6 detik. Sekutu di dalam formasi mendapat Resistance II.",
     advancedStoneCost = 24, advancedCooldownSeconds = 75,
-    passiveSkill = "반격은 방어 성공마다 한 번만 쓸 수 있습니다. 진형은 처음 세운 위치와 방향에 고정됩니다.",
+    passiveSkill = "Serangan balik hanya bisa dipakai sekali per pertahanan yang berhasil. Formasi terkunci di posisi dan arah awal.",
     grade = AbilityGrade.A
 )
 final class AthenaAbility extends TransientAbility {
@@ -57,7 +57,7 @@ final class AthenaAbility extends TransientAbility {
             cancelScheduledTask(combatTask);
             combatTask = scheduleLater(context, () -> { riposte = false; combatTask = -1; }, 120);
             feedback.cue(context, context.player(), kr.newgodwar.ability.feedback.EffectCue.GUARD);
-            feedback.progress(context, "아이기스 방어 성공 · 다음 공격으로 반격");
+            feedback.progress(context, "Aegis Berhasil Bertahan · balas di serangan berikutnya");
         } else if (riposte && directAttack(context, event, opponent, attacker)) {
             riposte = false; cancelScheduledTask(combatTask); combatTask = -1;
             event.setDamage(event.getDamage() + 3);
@@ -85,8 +85,8 @@ final class AthenaAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        if (guarding) lines.add("아이기스 · 첫 근접 공격 방어");
-        if (riposte) lines.add("아이기스 · 반격 준비");
+        if (guarding) lines.add("Aegis · Menahan serangan jarak dekat pertama");
+        if (riposte) lines.add("Aegis · Serangan balik siap");
         return lines;
     }
 

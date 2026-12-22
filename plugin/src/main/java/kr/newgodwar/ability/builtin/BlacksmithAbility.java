@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "blacksmith",
-    name = "대장장이",
-    description = "조약돌을 철로, 철괴를 다이아몬드로 바꿔 장비 성장을 돕습니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 조약돌 64개로 철괴 3개를 만듭니다.",
+    name = "Blacksmith",
+    description = "Mengubah Cobblestone jadi besi dan Iron Ingot jadi Diamond untuk membantu perkembangan perlengkapan.",
+    normalSkill = "Klik kiri Blaze Rod: Membuat 3 Iron Ingot dari 64 Cobblestone.",
     normalStoneCost = 64,
     normalCooldownSeconds = 40,
-    advancedSkill = "블레이즈 막대기 우클릭: 철괴 15개로 다이아몬드 1개를 만듭니다. 조약돌은 들지 않습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Membuat 1 Diamond dari 15 Iron Ingot. Tidak memakai Cobblestone.",
     advancedStoneCost = 0,
     advancedCooldownSeconds = 180,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.B
 )
 final class BlacksmithAbility extends BaseAbility {

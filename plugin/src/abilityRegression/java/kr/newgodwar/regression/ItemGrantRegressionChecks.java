@@ -69,7 +69,7 @@ final class ItemGrantRegressionChecks {
         require(amount(Material.ARROW) == 0 && drops.size() == 1 && drops.get(0).getAmount() == 10,
             "Full inventory lost the reward");
         require(events.equals(Arrays.asList("message", "drop")), "Warn before dropping overflow");
-        require(messages.get(0).contains("인벤토리가 꽉 찼습니다"), "Missing inventory-full explanation");
+        require(messages.get(0).contains("Inventaris penuh"), "Missing inventory-full explanation");
 
         reset(true);
         inventory.setItem(0, new ItemStack(Material.ARROW, 60));
@@ -97,7 +97,7 @@ final class ItemGrantRegressionChecks {
         reset(true);
         ItemStack food = new ItemStack(Material.BREAD);
         ItemMeta meta = food.getItemMeta();
-        meta.setDisplayName("식신의 성찬");
+        meta.setDisplayName("Jamuan Siksin");
         meta.setLore(Arrays.asList("NGW_SIKSIN_FOOD:owner:TEAM:SPEED"));
         food.setItemMeta(meta);
         ability.grant(player, food);
@@ -115,7 +115,7 @@ final class ItemGrantRegressionChecks {
             reset(true);
             AbilityDefinition definition = core.abilities().registry().get(id);
             definition.create().onPrepare(new AbilityPlayerContext(core, player, definition));
-            String expected = id.equals("thor") ? "묠니르" : "은빛 사냥활";
+            String expected = id.equals("thor") ? "Mjolnir" : "Busur Berburu Perak";
             require(!drops.isEmpty() && drops.get(0).hasItemMeta()
                 && expected.equals(ChatColor.stripColor(drops.get(0).getItemMeta().getDisplayName())),
                 id + " did not grant its named weapon with intact metadata");

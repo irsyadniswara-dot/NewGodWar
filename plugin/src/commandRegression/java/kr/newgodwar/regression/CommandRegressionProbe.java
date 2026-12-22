@@ -75,7 +75,7 @@ public final class CommandRegressionProbe extends JavaPlugin {
             check(firstAbility.resets == 0 && secondAbility.resets == 0, "invalid reset changed abilities: " + command);
             check(sessions.containsKey(first) && sessions.containsKey(second), "view command removed ability assignments: " + command);
         }
-        for (String command : new String[] {"gw ability cooldown reset all", "gcd all", "gw 능력 쿨타임 초기화 전체", "a cd reset all"}) {
+        for (String command : new String[] {"gw ability cooldown reset all", "gcd all", "gw kemampuan cooldown reset semua", "a cd reset all"}) {
             int before = firstAbility.resets;
             dispatch(console, command);
             check(firstAbility.resets == before + 1 && secondAbility.resets == before + 1, "all reset: " + command);
@@ -88,12 +88,12 @@ public final class CommandRegressionProbe extends JavaPlugin {
 
     private void verifiesPermissionBoundaries() {
         int before = firstAbility.resets;
-        for (String command : new String[] {"gw clear all", "gw cd all", "gw ability cooldown reset all", "gw 능력 쿨타임 초기화 전체", "a cd reset all", "gcd all",
-            "gw dummy", "gw game dummy", "gw 더미"}) {
+        for (String command : new String[] {"gw clear all", "gw cd all", "gw ability cooldown reset all", "gw kemampuan cooldown reset semua", "a cd reset all", "gcd all",
+            "gw dummy", "gw game dummy", "gw dummy"}) {
             messages.clear();
             dispatch(sender(false, false), command);
             check(firstAbility.resets == before, "permission bypass: " + command);
-            check(messages.toString().contains("권한"), "missing permission response: " + command);
+            check(messages.toString().contains("izin"), "missing permission response: " + command);
             check(core.trainingDummies().players().isEmpty(), "unprivileged command spawned dummy: " + command);
         }
         getLogger().info("PASS administrator permission across structured, Korean and shortcut commands");
@@ -105,7 +105,7 @@ public final class CommandRegressionProbe extends JavaPlugin {
         check(command.getTabCompleter().onTabComplete(admin, command, "gw", new String[] {"ability", "cooldown", "reset", ""}).contains("all"), "target completion");
         check(command.getTabCompleter().onTabComplete(sender(false, false), command, "gw", new String[] {"ability", "cooldown", ""}).isEmpty(), "private completion");
         messages.clear();
-        dispatch(admin, "ghelp 쿨타임");
+        dispatch(admin, "ghelp cooldown");
         check(messages.toString().contains("ability cooldown reset"), "searchable structured help");
         for (String name : new String[] {"ghelp", "gstatus", "gconfirm", "greroll", "gstart", "gstop", "gskip", "gautoteam", "gjoin", "gplayers", "gmap", "gworld", "gcd", "gmenu", "gkit"}) {
             check(core.getCommand(name) != null && core.getCommand(name).getExecutor() == command.getExecutor(), "shortcut registration: " + name);
@@ -136,7 +136,7 @@ public final class CommandRegressionProbe extends JavaPlugin {
                 check(heading.getItemMeta().getLore().toString().contains("/gw gui"), "missing GUI shortcut hint: " + page.id());
             }
         }
-        for (String command : new String[] {"gw gui team red", "gmenu team red", "gw settings open team red", "gw 설정 열기 팀 red"}) {
+        for (String command : new String[] {"gw gui team red", "gmenu team red", "gw settings open team red", "gw pengaturan buka tim red"}) {
             renames.put(first, "blue");
             dispatch(player, command);
             check("TEAM_DETAIL".equals(views.get(first).toString()) && "red".equals(selected.get(first)), "team detail route: " + command);

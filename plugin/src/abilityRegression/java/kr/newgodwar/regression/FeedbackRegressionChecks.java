@@ -129,7 +129,7 @@ final class FeedbackRegressionChecks {
             messages.clear();
             require(!ability.cast(context, true) && !ability.cast(context, true), "Cooldown was bypassed");
             require(stones == 75 && count(particles, "Caster") == castParticles && messages.isEmpty()
-                && bars.size() == 1 && contains(bars, "재사용까지"),
+                && bars.size() == 1 && contains(bars, "Siap dipakai lagi dalam"),
                 "Failed casts must show one concise notice without duplicate chat or charging resources");
 
             @SuppressWarnings("unchecked") Map<Integer, Long> cooldowns = (Map<Integer, Long>) field(BaseAbility.class, "cooldowns").get(ability);
@@ -137,15 +137,15 @@ final class FeedbackRegressionChecks {
             clearOutput();
             ability.onCountdownTick(context);
             ability.onCountdownTick(context);
-            require(messages.isEmpty() && bars.size() == 1 && contains(bars, "고급 능력 준비됨"), "Ready notification missing or duplicated");
+            require(messages.isEmpty() && bars.size() == 1 && contains(bars, "Kemampuan lanjutan siap"), "Ready notification missing or duplicated");
 
             clearOutput(); stones = 0;
             require(!new ProbeAbility().cast(context, false), "Missing resources were accepted");
-            require(particles.isEmpty() && titles.isEmpty() && messages.isEmpty() && contains(bars, "부족"), "Resource failure looked like activation");
+            require(particles.isEmpty() && titles.isEmpty() && messages.isEmpty() && contains(bars, "kurang"), "Resource failure looked like activation");
             clearOutput();
             core.getConfig().set("abilities.effects.action-bar", false);
             require(!new ProbeAbility().cast(context, false), "Missing resources were accepted with the action bar disabled");
-            require(bars.isEmpty() && contains(messages, "부족"), "Disabling the action bar lost the failure reason");
+            require(bars.isEmpty() && contains(messages, "kurang"), "Disabling the action bar lost the failure reason");
             core.getConfig().set("abilities.effects.action-bar", true);
             stones = 100;
             clearOutput();
@@ -161,34 +161,34 @@ final class FeedbackRegressionChecks {
 
             clearOutput();
             AbilityFeedback feedback = new AbilityFeedback(visuals.ability("gaia"));
-            feedback.affected(context("gaia"), viewers.get(1), "대지 속박 · 7초", true);
-            feedback.affected(context("gaia"), viewers.get(1), "대지 속박 · 7초", true);
+            feedback.affected(context("gaia"), viewers.get(1), "Ikatan Bumi · 7 detik", true);
+            feedback.affected(context("gaia"), viewers.get(1), "Ikatan Bumi · 7 detik", true);
             flush();
             require(bars.size() == 1 && count(particles, "Near") > 0 && count(particles, "Near") <= 64, "Target feedback missing or unthrottled");
             clearOutput();
             AbilityFeedback otherCaster = new AbilityFeedback(visuals.ability("gaia"));
-            otherCaster.affected(context("gaia"), viewers.get(1), "속박", true);
-            otherCaster.passive(context("gaia"), "반복 회복");
-            feedback.affected(context, viewers.get(4), "회복", false);
+            otherCaster.affected(context("gaia"), viewers.get(1), "Ikatan", true);
+            otherCaster.passive(context("gaia"), "Regenerasi berulang");
+            feedback.affected(context, viewers.get(4), "Pemulihan", false);
             require(bars.isEmpty() && messages.isEmpty(), "Compact mode spammed passive/benefit or multi-caster text");
-            feedback.affected(context, viewers.get(1), "축복 · 신속 30초", false, true);
-            feedback.affected(context, viewers.get(1), "축복 · 신속 30초", false, true);
-            feedback.notice(context, viewers.get(1), "능력 봉인 · 12초", true, true);
-            require(bars.size() == 2 && contains(bars, "축복") && contains(bars, "봉인") && messages.isEmpty(),
+            feedback.affected(context, viewers.get(1), "Berkah · Speed 30 detik", false, true);
+            feedback.affected(context, viewers.get(1), "Berkah · Speed 30 detik", false, true);
+            feedback.notice(context, viewers.get(1), "Segel kemampuan · 12 detik", true, true);
+            require(bars.size() == 2 && contains(bars, "Berkah") && contains(bars, "Segel") && messages.isEmpty(),
                 "Important buff/status information was hidden by incidental notices or duplicated");
             clearOutput();
-            feedback.progress(context, "망치 전하 1/3");
-            feedback.progress(context, "망치 전하 2/3");
+            feedback.progress(context, "Muatan palu 1/3");
+            feedback.progress(context, "Muatan palu 2/3");
             require(bars.size() == 2 && bars.get(1).contains("2/3") && messages.isEmpty(),
                 "Rapid progress changes left the player with stale charge information");
             clearOutput();
-            feedback.timer(context, "이동으로 연주 중단");
-            require(bars.size() == 1 && contains(bars, "연주 중단") && messages.isEmpty(),
+            feedback.timer(context, "Musik berhenti jika bergerak");
+            require(bars.size() == 1 && contains(bars, "Musik berhenti") && messages.isEmpty(),
                 "Compact mode hid the reason a channelled ability stopped");
             clearOutput();
             ProbeAbility quietTimer = new ProbeAbility();
             quietTimer.timer(context);
-            require(bars.size() == 1 && contains(bars, "3초 후") && messages.isEmpty(), "Effect duration was hidden");
+            require(bars.size() == 1 && contains(bars, "3 detik lagi") && messages.isEmpty(), "Effect duration was hidden");
             clearOutput();
             quietTimer.onCountdownTick(context);
             require(bars.isEmpty() && messages.isEmpty(), "Compact mode spammed timer countdowns");
@@ -197,21 +197,21 @@ final class FeedbackRegressionChecks {
             // A new timer session must still report actual expiration once, without repeating countdowns.
             quietTimer = new ProbeAbility(); quietTimer.timer(context);
             clearOutput(); flush();
-            require(contains(bars, "보호 종료") && messages.isEmpty(), "Compact mode hid effect expiration");
+            require(contains(bars, "Perlindungan berakhir") && messages.isEmpty(), "Compact mode hid effect expiration");
             quietTimer.cancelScheduledTasks();
             clearOutput();
             core.getConfig().set("abilities.effects.action-bar", false);
-            feedback.progress(context, "다음 룬: 서리");
+            feedback.progress(context, "Rune berikutnya: Frost");
             feedback.ready(context, true);
-            require(bars.isEmpty() && contains(messages, "다음 룬: 서리") && contains(messages, "준비됨"),
+            require(bars.isEmpty() && contains(messages, "Rune berikutnya: Frost") && contains(messages, "Siap"),
                 "Disabling the action bar lost essential gameplay state");
             core.getConfig().set("abilities.effects.action-bar", true);
             otherCaster.clear(); feedback.clear();
             core.getConfig().set("abilities.messages.compact", false);
             clearOutput();
             feedback.activated(context, caster, true);
-            require(titles.isEmpty() && bars.size() == 1 && contains(bars, "제우스 · 고급")
-                && !contains(bars, "번개를 5번") && !messages.isEmpty(),
+            require(titles.isEmpty() && bars.size() == 1 && contains(bars, "Zeus · Lanjutan")
+                && !contains(bars, "petir 5 kali") && !messages.isEmpty(),
                 "Detailed mode must honor chat settings without restoring titles or long descriptions");
             feedback.clear();
             Location from = new Location(world, 0, 65, 0), to = new Location(world, 20, 65, 0);
@@ -268,7 +268,7 @@ final class FeedbackRegressionChecks {
             clearOutput();
             List<Runnable> pending = new ArrayList<Runnable>(tasks.values()); tasks.clear();
             for (Runnable task : pending) task.run();
-            require(timed.cleaned == 2 && contains(bars, "보호 종료"), "Timer completion feedback missing");
+            require(timed.cleaned == 2 && contains(bars, "Perlindungan berakhir"), "Timer completion feedback missing");
             checkAllStylesAndReactions();
             checkFallbackFacing();
             core.getLogger().info("PASS feedback: server particle/sound aliases, cast/failure/ready, resource accounting, visibility, range, toggles, throttle and cleanup");
@@ -345,7 +345,7 @@ final class FeedbackRegressionChecks {
         feedback.activated(healing, caster, false);
         feedback.status(healing, target, "SPEED");
         feedback.status(healing, target, "REGENERATION");
-        feedback.affected(healing, target, "회복", false);
+        feedback.affected(healing, target, "Pemulihan", false);
         feedback.impact(healing, target);
         require(tasks.size() == 1 && particles.isEmpty(), "Reactions did not merge before rendering");
         flush();
@@ -443,7 +443,7 @@ final class FeedbackRegressionChecks {
         flush(); require(particles.isEmpty(), "Reaction crossed a world change"); world = priorWorld;
         feedback.clear(); clearOutput();
         feedback = new AbilityFeedback(visuals.ability("hecate"));
-        feedback.affected(context("hecate"), target, "저주", true); flush();
+        feedback.affected(context("hecate"), target, "Kutukan", true); flush();
         require(count(particles, "Caster") > 0 && count(particles, "CannotSee") == 0 && count(particles, "Near") > 0,
             "Private caster's applied effect was hidden from its recipient or leaked to bystanders");
 
@@ -452,7 +452,7 @@ final class FeedbackRegressionChecks {
         AbilityPlayerContext thor = context("thor");
         feedback.activated(thor, caster, true);
         feedback.status(thor, target, "SLOWNESS");
-        feedback.affected(thor, target, "천둥 강타", true);
+        feedback.affected(thor, target, "Pukulan Guntur", true);
         feedback.impact(thor, target);
         require(tasks.isEmpty() && particles.isEmpty(), "Thor stacked generic feedback on his dedicated effect");
         visuals.effect("thunderbolt", thor, target.getLocation());
@@ -572,7 +572,7 @@ final class FeedbackRegressionChecks {
             appearance=context.ability().create().style();
             return advanced ? useAdvanced(context, context.player(), 0) : useNormal(context, context.player());
         }
-        void timer(AbilityPlayerContext context) { laterCleanup(context, 3, "보호 종료", "보호 종료", () -> cleaned++); }
+        void timer(AbilityPlayerContext context) { laterCleanup(context, 3, "Perlindungan berakhir", "Perlindungan berakhir", () -> cleaned++); }
         void buff(AbilityPlayerContext context, int amplifier) {
             effect(context, context.player(), org.bukkit.potion.PotionEffectType.REGENERATION, 6, amplifier);
         }

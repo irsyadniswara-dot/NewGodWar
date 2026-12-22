@@ -116,8 +116,8 @@ public final class AbilityDefinition {
 
     private String cooldownText(int seconds) {
         if (seconds < 0) {
-            return "조건부";
+            return "Bersyarat";
         }
-        return seconds <= 0 ? "" : seconds + "초";
+        return seconds <= 0 ? "" : seconds + " detik";
     }
 }

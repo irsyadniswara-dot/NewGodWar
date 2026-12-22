@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "naro",
-    name = "나로호",
-    description = "강한 수직 도약으로 진입하거나 탈출하고 낙하 피해를 무시합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 방향으로 높게 도약합니다.",
+    name = "Naroho",
+    description = "Masuk atau kabur dengan lompatan vertikal kuat, dan kebal damage jatuh.",
+    normalSkill = "Klik kiri Blaze Rod: Melompat tinggi ke arah yang kamu lihat.",
     normalStoneCost = 5,
     normalCooldownSeconds = 18,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "낙하 피해를 무시합니다.",
+    passiveSkill = "Kebal damage jatuh.",
     grade = AbilityGrade.B
 )
 final class NaroAbility extends BaseAbility {

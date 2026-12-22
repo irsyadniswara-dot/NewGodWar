@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "examinee",
-    name = "수험생",
-    description = "수학 문제를 맞히면 무작위 능력으로 바뀝니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 채팅으로 풀 짧은 덧셈 또는 곱셈 문제를 받습니다. 풀이 중 다시 클릭하면 같은 문제를 비용 없이 보여줍니다.",
+    name = "Examinee",
+    description = "Jika menjawab soal matematika dengan benar, kemampuanmu berubah jadi acak.",
+    normalSkill = "Klik kiri Blaze Rod: Mendapat soal penjumlahan atau perkalian singkat di chat. Jika diklik lagi saat mengerjakan, soal yang sama ditampilkan tanpa biaya.",
     normalStoneCost = 5,
     normalCooldownSeconds = 5,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "채팅에 정답 숫자를 입력하면 무작위 능력으로 바뀝니다. 틀려도 같은 문제에 바로 다시 답할 수 있으며 추가 비용은 없습니다.",
+    passiveSkill = "Ketik angka jawaban di chat untuk berubah jadi kemampuan acak. Jika salah, kamu bisa langsung menjawab soal yang sama lagi tanpa biaya tambahan.",
     grade = AbilityGrade.C
 )
 final class ExamineeAbility extends TransientAbility {
@@ -61,7 +61,7 @@ final class ExamineeAbility extends TransientAbility {
     private void askQuestion(Player player) {
         int first = 2 + RANDOM.nextInt(11), second = 2 + RANDOM.nextInt(11);
         boolean multiply = RANDOM.nextBoolean();
-        pendingQuestion = first + (multiply ? " × " : " + ") + second + " = ? 채팅에 정답을 입력하세요.";
+        pendingQuestion = first + (multiply ? " × " : " + ") + second + " = ? Ketik jawabannya di chat.";
         pendingAnswer = multiply ? first * second : first + second;
         player.sendMessage(pendingQuestion);
     }
@@ -76,9 +76,9 @@ final class ExamineeAbility extends TransientAbility {
                 pendingAnswer = -1;
                 pendingQuestion = null;
                 context.plugin().abilities().assignRandom(context.player());
-                context.player().sendMessage(ChatColor.AQUA + "문제를 맞혀 새 능력을 얻었습니다!");
+                context.player().sendMessage(ChatColor.AQUA + "Soal terjawab dan kamu mendapat kemampuan baru!");
             } else {
-                context.player().sendMessage("한 번 더 풀어보세요. 추가 비용 없이 다시 답할 수 있습니다. " + pendingQuestion);
+                context.player().sendMessage("Coba sekali lagi. Kamu bisa menjawab lagi tanpa biaya tambahan. " + pendingQuestion);
                 feedback.castCue(context, context.player(), kr.newgodwar.ability.feedback.EffectCue.SEAL);
             }
         } catch (NumberFormatException ex) {

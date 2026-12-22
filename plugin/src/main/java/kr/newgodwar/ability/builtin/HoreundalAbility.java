@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "horeundal",
-    name = "호른달",
-    description = "위험한 곳에 뛰어들어도 10초 뒤 원래 위치로 돌아옵니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 현재 위치를 저장하고 10초 뒤 그 위치로 돌아옵니다. 돌아온 뒤 6초 동안 투명화합니다.",
+    name = "Horeundal",
+    description = "Walau terjun ke tempat berbahaya, kamu kembali ke posisi semula setelah 10 detik.",
+    normalSkill = "Klik kiri Blaze Rod: Menyimpan posisi saat ini dan kembali ke sana setelah 10 detik. Setelah kembali, kamu tak terlihat selama 6 detik.",
     normalStoneCost = 18,
     normalCooldownSeconds = 100,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.B
 )
 final class HoreundalAbility extends BaseAbility {
@@ -48,7 +48,7 @@ final class HoreundalAbility extends BaseAbility {
 
     private void recall(final AbilityPlayerContext context, final Player player) {
         final Location location = player.getLocation();
-        later(context, 10, "귀환 발동", "귀환 발동", () -> {
+        later(context, 10, "Kembali aktif", "Kembali aktif", () -> {
             if (!player.teleport(location)) return;
             feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.PORTAL);
             effect(context, player, PotionEffectType.INVISIBILITY, 6, 0);

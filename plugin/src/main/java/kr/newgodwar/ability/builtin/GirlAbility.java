@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "girl",
-    name = "안락소녀",
-    description = "가까운 적을 끌어와 허기를 없애고 발을 묶습니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 수평 반경 5블록 적을 자신의 위치로 끌어와 허기를 0으로 만들고 3초 동안 움직이지 못하게 합니다.",
+    name = "Gadis Nyaman",
+    description = "Menarik musuh dekat, menghabiskan lapar mereka, dan mengikat kaki mereka.",
+    normalSkill = "Klik kiri Blaze Rod: Menarik musuh radius 5 blok (horizontal) ke posisimu, membuat lapar jadi 0, dan membuat mereka tidak bisa bergerak selama 3 detik.",
     normalStoneCost = 22,
     normalCooldownSeconds = 90,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class GirlAbility extends BaseAbility {
@@ -48,7 +48,7 @@ final class GirlAbility extends BaseAbility {
                 target.teleport(player);
                 target.setFoodLevel(0);
                 effectTicks(target, "SLOWNESS", "SLOW", 60, 200);
-                feedback.affected(context, target, "허기 소진 · 속박", true);
+                feedback.affected(context, target, "Lapar habis · terikat", true);
             }
         }
     }

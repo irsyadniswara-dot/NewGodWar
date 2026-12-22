@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "assasin",
-    name = "암살자",
-    description = "짧은 도약으로 거리를 좁히고 근처 적의 뒤로 파고듭니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 방향으로 짧게 도약합니다.",
+    name = "Assassin",
+    description = "Mendekat lewat lompatan pendek dan menyelinap ke belakang musuh terdekat.",
+    normalSkill = "Blaze Rod klik kiri: melompat pendek ke arah pandanganmu.",
     normalStoneCost = 3,
     normalCooldownSeconds = 1,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 10블록 안의 적 바로 뒤로 순간이동합니다. 뒤쪽이 막혀 있으면 다른 적을 찾습니다.",
+    advancedSkill = "Blaze Rod klik kanan: teleportasi tepat ke belakang musuh dalam radius 10 blok. Jika belakangnya terhalang, cari musuh lain.",
     advancedStoneCost = 18,
     advancedCooldownSeconds = 30,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class AssasinAbility extends BaseAbility {
@@ -51,7 +51,7 @@ final class AssasinAbility extends BaseAbility {
     @Override
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (dashLocked) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "아직 도약할 수 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Belum bisa melompat.");
             return;
         }
         if (useNormal(context, player)) {
@@ -70,7 +70,7 @@ final class AssasinAbility extends BaseAbility {
             if (useAdvanced(context, player) && player.teleport(location)) feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.PORTAL);
             return;
         }
-        sendAbilityMessage(context, player, "failure", "안전하게 접근할 수 있는 상대가 없습니다.");
+        sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa didekati dengan aman.");
     }
 
     private void dash(AbilityPlayerContext context, Player player) {

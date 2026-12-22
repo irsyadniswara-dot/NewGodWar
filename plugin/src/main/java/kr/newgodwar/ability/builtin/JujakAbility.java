@@ -20,14 +20,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "jujak",
-    name = "주작",
-    description = "화염을 무시하고 긴 비행으로 공중 섬 전장을 가로지릅니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 12초 동안 비행합니다.",
+    name = "Jujak",
+    description = "Kebal api dan terbang lama untuk melintasi medan perang pulau melayang.",
+    normalSkill = "Klik kiri Blaze Rod: Terbang selama 12 detik.",
     normalStoneCost = 18,
     normalCooldownSeconds = 100,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "화염 피해를 무시하지만 익사 피해를 2배로 받습니다.",
+    passiveSkill = "Kebal damage api, tetapi damage tenggelam menjadi 2 kali lipat.",
     grade = AbilityGrade.A
 )
 final class JujakAbility extends BaseAbility {
@@ -49,7 +49,7 @@ final class JujakAbility extends BaseAbility {
     private void fly(final AbilityPlayerContext context, final Player player, int seconds) {
         player.setAllowFlight(true);
         player.setFlying(true);
-        laterCleanup(context, seconds, "비행 종료", "비행 종료", () -> {
+        laterCleanup(context, seconds, "Terbang berakhir", "Terbang berakhir", () -> {
             player.setFlying(false);
             player.setAllowFlight(false);
         });

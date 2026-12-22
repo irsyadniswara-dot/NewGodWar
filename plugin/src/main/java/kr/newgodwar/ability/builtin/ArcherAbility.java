@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "archer",
-    name = "아처",
-    description = "화살과 활을 만들고 화살 피해가 늘어납니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 화살 4개를 만듭니다.",
+    name = "Archer",
+    description = "Membuat Arrow dan Bow, dan damage panah meningkat.",
+    normalSkill = "Blaze Rod klik kiri: membuat 4 Arrow.",
     normalStoneCost = 5,
     normalCooldownSeconds = 20,
-    advancedSkill = "블레이즈 막대기 우클릭: 활을 만듭니다.",
+    advancedSkill = "Blaze Rod klik kanan: membuat Bow.",
     advancedStoneCost = 15,
     advancedCooldownSeconds = 60,
-    passiveSkill = "화살 피해가 30% 늘어납니다.",
+    passiveSkill = "Damage panah naik 30%.",
     grade = AbilityGrade.B
 )
 final class ArcherAbility extends BaseAbility {

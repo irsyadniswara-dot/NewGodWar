@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "miner",
-    name = "광부",
-    description = "항상 성급함을 받고 곡괭이로 고정 피해를 줍니다.",
-    normalSkill = "없음",
+    name = "Penambang",
+    description = "Selalu mendapat Haste dan memberi damage tetap dengan pickaxe.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "항상 성급함 I을 받습니다. 곡괭이 공격 피해는 항상 4로 고정됩니다. 조약돌을 캐면 3% 확률로 조약돌 9개가 추가로 떨어집니다.",
+    passiveSkill = "Selalu mendapat Haste I. Damage serangan pickaxe selalu tetap 4. Saat menambang Cobblestone, ada peluang 3% menjatuhkan tambahan 9 Cobblestone.",
     grade = AbilityGrade.A
 )
 final class MinerAbility extends BaseAbility {

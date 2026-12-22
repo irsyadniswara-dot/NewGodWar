@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "eris",
-    name = "에리스",
-    description = "공격받으면 낮은 확률로 공격자의 위치를 비틀어 섬 전투를 흔듭니다.",
-    normalSkill = "없음",
+    name = "Eris",
+    description = "Saat diserang, ada kemungkinan kecil memindahkan posisi penyerang dan mengacaukan pertempuran pulau.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "공격받으면 12.5% 확률로 공격자를 대각선 5블록 위치로 옮깁니다.",
+    passiveSkill = "Saat diserang, 12,5% kemungkinan memindahkan penyerang ke posisi 5 blok secara diagonal.",
     grade = AbilityGrade.B
 )
 final class ErisAbility extends BaseAbility {

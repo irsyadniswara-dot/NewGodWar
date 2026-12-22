@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "nasdaq",
-    name = "나스닥",
-    description = "철괴나 다이아몬드를 걸고 확률적으로 자원 복사를 시도합니다.",
-    normalSkill = "철괴나 다이아몬드를 손에 들고 좌클릭: 들고 있는 수량만큼 복사를 시도합니다. 기본 성공률은 철괴 25%, 다이아몬드 5%입니다.",
+    name = "NASDAQ",
+    description = "Mempertaruhkan Iron Ingot atau Diamond untuk mencoba menggandakan resource secara acak.",
+    normalSkill = "Pegang Iron Ingot atau Diamond lalu klik kiri: Mencoba menyalin sejumlah yang dipegang. Peluang dasar: Iron Ingot 25%, Diamond 5%.",
     normalStoneCost = 16,
     normalCooldownSeconds = 45,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "성공하면 같은 수량을 더 얻고, 실패하면 들고 있던 아이템을 모두 잃습니다. 블레이즈 막대기는 필요 없습니다.",
+    passiveSkill = "Jika berhasil, kamu mendapat jumlah yang sama lagi, dan jika gagal, semua item yang dipegang hilang. Blaze Rod tidak diperlukan.",
     grade = AbilityGrade.B
 )
 final class NasdaqAbility extends BaseAbility {
@@ -59,11 +59,11 @@ final class NasdaqAbility extends BaseAbility {
         if (rollPercent(successPercent)) {
             give(player, item);
             feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.ITEM);
-            sendAbilityMessage(context, player, "success", ChatColor.GREEN + "복사에 성공했습니다. 확률 " + successPercent + "%");
+            sendAbilityMessage(context, player, "success", ChatColor.GREEN + "Berhasil menyalin. Peluang " + successPercent + "%");
         } else {
             player.getInventory().removeItem(item.clone());
             feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.HUNGER);
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "복사에 실패해 들고 있던 자원을 잃었습니다. 확률 " + successPercent + "%");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Gagal menyalin dan resource yang dipegang hilang. Peluang " + successPercent + "%");
         }
     }
 

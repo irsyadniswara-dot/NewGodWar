@@ -17,15 +17,15 @@ import org.bukkit.potion.PotionEffectType;
 
 @AbilityInfo(
     id = "honggildong",
-    name = "홍길동",
-    description = "재빠른 의적으로 숨어들고 적의 조약돌을 크게 빼앗습니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 9초 동안 투명화하고 10초 동안 신속 II를 얻습니다.",
+    name = "Hong Gil-dong",
+    description = "Menyelinap sebagai pencuri budiman yang lincah dan merampas banyak Cobblestone musuh.",
+    normalSkill = "Klik kiri Blaze Rod: Menjadi tak terlihat selama 9 detik dan mendapat Speed II selama 10 detik.",
     normalStoneCost = 10,
     normalCooldownSeconds = 55,
-    advancedSkill = "블레이즈 막대기 우클릭: 20블록 안에서 바라보는 적의 조약돌을 최대 24개 훔치고 8초 혼란을 줍니다. 자신은 7초 동안 투명화합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Mencuri hingga 24 Cobblestone dari musuh yang kamu lihat dalam 20 blok dan memberinya Nausea 8 detik. Kamu tak terlihat selama 7 detik.",
     advancedStoneCost = 20,
     advancedCooldownSeconds = 100,
-    passiveSkill = "공격받으면 25% 확률로 8초 동안 신속 II를 얻습니다.",
+    passiveSkill = "Saat diserang, ada peluang 25% mendapat Speed II selama 8 detik.",
     grade = AbilityGrade.B
 )
 final class HongGildongAbility extends BaseAbility {
@@ -65,7 +65,7 @@ final class HongGildongAbility extends BaseAbility {
         }
         effect(context, player, PotionEffectType.INVISIBILITY, 7, 0);
         effect(context, target, PotionEffectType.CONFUSION, 8, 0);
-        player.sendMessage(ChatColor.GREEN + "조약돌 " + stolen + "개를 훔쳤습니다.");
+        player.sendMessage(ChatColor.GREEN + "Cobblestone " + stolen + " buah berhasil dicuri.");
     }
 
     @Override

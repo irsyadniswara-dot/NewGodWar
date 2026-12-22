@@ -152,21 +152,21 @@ public abstract class BaseAbility implements GodAbility {
     @Override
     public void setTarget(AbilityPlayerContext context, CommandSender sender, String targetName) {
         if (!requiresTarget()) {
-            sender.sendMessage(ChatColor.RED + "이 능력은 타깃 지정이 필요하지 않습니다.");
+            sender.sendMessage(ChatColor.RED + "Kemampuan ini tidak memerlukan penentuan target.");
             return;
         }
         String name = targetName == null ? "" : targetName.trim();
         if (context.player().getName().equalsIgnoreCase(name)) {
-            sender.sendMessage("자기 자신을 타깃으로 등록 할 수 없습니다.");
+            sender.sendMessage("Kamu tidak bisa mendaftarkan dirimu sendiri sebagai target.");
             return;
         }
         Player target = name.isEmpty() ? null : Bukkit.getPlayerExact(name);
         if (target == null || !target.isOnline()) {
-            sender.sendMessage(ChatColor.RED + "접속 중인 플레이어의 정확한 이름을 입력하세요.");
+            sender.sendMessage(ChatColor.RED + "Masukkan nama pemain yang sedang online dengan tepat.");
             return;
         }
         this.targetName = target.getName();
-        sender.sendMessage("타깃을 등록했습니다.   " + ChatColor.GREEN + this.targetName);
+        sender.sendMessage("Target berhasil didaftarkan.   " + ChatColor.GREEN + this.targetName);
     }
 
     protected boolean use(AbilityPlayerContext context, Player player, int slot, Material material, int amount, int cooldownSeconds) {
@@ -274,21 +274,21 @@ public abstract class BaseAbility implements GodAbility {
         cooldownAnnouncements.remove(slot);
         cooldownKinds.remove(slot);
         sendAbilityMessage(context, context.player(), "success", ChatColor.GRAY + label
-            + " 사용 완료 · 이 게임에서는 다시 사용할 수 없습니다.");
+            + " Sudah dipakai · tidak bisa dipakai lagi di game ini.");
         refreshDisplay(context);
     }
 
     protected boolean readyCooldown(AbilityPlayerContext context, Player player, int slot, int cooldownSeconds) {
         if (isSkillConsumed(slot)) {
             sendAbilityMessage(context, player, "failure", ChatColor.RED
-                + "이미 사용한 일회용 능력입니다.");
+                + "Ini kemampuan sekali pakai yang sudah kamu gunakan.");
             return false;
         }
         Long until = cooldowns.get(slot);
         long now = System.currentTimeMillis();
         if (until != null && until > now) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "재사용까지 "
-                + ((until - now + 999L) / 1000L) + "초");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Bisa dipakai lagi dalam "
+                + ((until - now + 999L) / 1000L) + " detik");
             return false;
         }
         return true;
@@ -302,7 +302,7 @@ public abstract class BaseAbility implements GodAbility {
         if (amount <= 0 || InventoryItems.count(player.getInventory(), material) >= amount) {
             return true;
         }
-        sendAbilityMessage(context, player, "failure", ChatColor.RED + materialDisplayName(material) + " " + amount + "개가 부족합니다.");
+        sendAbilityMessage(context, player, "failure", ChatColor.RED + materialDisplayName(material) + " " + amount + " buah tidak cukup.");
         return false;
     }
 
@@ -345,13 +345,13 @@ public abstract class BaseAbility implements GodAbility {
     private String materialDisplayName(Material material) {
         String name = material.name();
         if (material == COBBLESTONE || "COBBLESTONE".equals(name)) {
-            return "조약돌";
+            return "Cobblestone";
         }
         if ("IRON_INGOT".equals(name) || "IRON".equals(name)) {
-            return "철괴";
+            return "Iron Ingot";
         }
         if ("DIAMOND".equals(name)) {
-            return "다이아몬드";
+            return "Diamond";
         }
         return name.replace('_', ' ');
     }
@@ -599,7 +599,7 @@ public abstract class BaseAbility implements GodAbility {
                 : kr.newgodwar.ability.feedback.EffectCue.MOON);
             return true;
         } catch (IllegalArgumentException ex) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "이 월드는 시간을 변경할 수 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Waktu di world ini tidak bisa diubah.");
             return false;
         }
     }
@@ -627,7 +627,7 @@ public abstract class BaseAbility implements GodAbility {
     protected boolean teleportNormalToSight(AbilityPlayerContext context, Player player, int range) {
         Location destination = targetBlock(player, range).getLocation().add(0.5D, 1.0D, 0.5D);
         if (!isAir(destination.getBlock()) || !isAir(destination.clone().add(0, 1, 0).getBlock())) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "이동할 공간이 부족합니다. 안전한 위치를 바라보세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Ruang untuk berpindah tidak cukup. Lihat ke lokasi yang aman.");
             return false;
         }
         if (!useNormal(context, player)) return false;
@@ -635,7 +635,7 @@ public abstract class BaseAbility implements GodAbility {
         destination.setPitch(origin.getPitch());
         destination.setYaw(origin.getYaw());
         if (!player.teleport(destination)) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "이 위치로 순간이동할 수 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Kamu tidak bisa teleport ke lokasi ini.");
             return false;
         }
         feedback.departure(context, origin);
@@ -774,7 +774,7 @@ public abstract class BaseAbility implements GodAbility {
             target = candidate;
         }
         if (target == null) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "타깃이 해당 구역에 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Target tidak berada di area tersebut.");
         }
         return target;
     }
@@ -785,7 +785,7 @@ public abstract class BaseAbility implements GodAbility {
             return null;
         }
         if (!lookingAt(player, target, range)) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "타깃이 해당 구역에 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Target tidak berada di area tersebut.");
             return null;
         }
         return target;
@@ -797,7 +797,7 @@ public abstract class BaseAbility implements GodAbility {
             return null;
         }
         if (player.getLocation().distanceSquared(target.getLocation()) > range * range) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "타깃이 해당 구역에 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Target tidak berada di area tersebut.");
             return null;
         }
         return target;
@@ -805,19 +805,19 @@ public abstract class BaseAbility implements GodAbility {
 
     protected Player commandTargetPlayer(AbilityPlayerContext context, Player player, boolean sameTeam) {
         if (targetName == null || targetName.trim().length() == 0) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "먼저 /x <플레이어>로 타깃을 지정하세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Tentukan target dulu dengan /x <pemain>.");
             return null;
         }
         Player target = targetPlayer();
         if (target == null || !target.isOnline() || target.getWorld() != player.getWorld()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "타깃이 해당 구역에 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Target tidak berada di area tersebut.");
             return null;
         }
         if (!canTarget(context, player, target, sameTeam)) {
             if (!sameTeam && context.plugin().game().isPlayerCombatProtectedByKilltime()) {
                 sendKilltimeTargetMessage(context, player);
             } else {
-                player.sendMessage(ChatColor.RED + "게임에 참가 중인 " + (sameTeam ? "아군" : "적") + "만 대상으로 지정할 수 있습니다.");
+                player.sendMessage(ChatColor.RED + "Hanya " + (sameTeam ? "sekutu" : "musuh") + " peserta game yang bisa dijadikan target.");
             }
             return null;
         }
@@ -825,8 +825,8 @@ public abstract class BaseAbility implements GodAbility {
     }
 
     protected void sendKilltimeTargetMessage(AbilityPlayerContext context, Player player) {
-        sendAbilityMessage(context, player, "failure", ChatColor.RED + "킬타임 동안 적을 대상으로 능력을 사용할 수 없습니다. 남은 시간: "
-            + context.plugin().game().killtimeRemainingSeconds() + "초");
+        sendAbilityMessage(context, player, "failure", ChatColor.RED + "Tidak bisa memakai kemampuan pada musuh selama kill time. Sisa waktu: "
+            + context.plugin().game().killtimeRemainingSeconds() + " detik");
     }
 
     private boolean lookingAt(Player player, Player target, int range) {
@@ -857,7 +857,7 @@ public abstract class BaseAbility implements GodAbility {
     }
 
     protected void later(AbilityPlayerContext context, int seconds, Runnable runnable) {
-        later(context, seconds, "능력 타이머", "능력 효과", runnable);
+        later(context, seconds, "Timer Kemampuan", "Efek Kemampuan", runnable);
     }
 
     protected void later(final AbilityPlayerContext context, final int seconds, final String timerName, final String triggerText, final Runnable runnable) {
@@ -870,15 +870,15 @@ public abstract class BaseAbility implements GodAbility {
 
     private void later(final AbilityPlayerContext context, final int seconds, final String timerName, final String triggerText,
                        final Runnable runnable, boolean runOnCancel) {
-        final String name = timerName == null || timerName.trim().length() == 0 ? "능력 타이머" : timerName;
-        final String text = triggerText == null || triggerText.trim().length() == 0 ? "능력 효과" : triggerText;
+        final String name = timerName == null || timerName.trim().length() == 0 ? "Timer Kemampuan" : timerName;
+        final String text = triggerText == null || triggerText.trim().length() == 0 ? "Efek Kemampuan" : triggerText;
         timers.put(name, System.currentTimeMillis() + seconds * 1000L);
         timerAnnouncements.remove(name);
         if (feedback.compact(context)) {
-            feedback.timer(context, text + " · " + seconds + "초 후");
+            feedback.timer(context, text + " · " + seconds + " detik lagi");
         } else {
             sendAbilityMessage(context, context.player(), "timer", ChatColor.YELLOW + text + ChatColor.WHITE + " : "
-                + ChatColor.AQUA + seconds + "초 후");
+                + ChatColor.AQUA + seconds + " detik lagi");
         }
         refreshDisplay(context);
         scheduleLater(context, () -> {
@@ -909,7 +909,7 @@ public abstract class BaseAbility implements GodAbility {
                 continue;
             }
             announceCountdown(context, cooldownAnnouncements, entry.getKey(), remaining,
-                cooldownLabel(entry.getKey()) + " 쿨타임");
+                cooldownLabel(entry.getKey()) + " cooldown");
         }
         for (Integer slot : expired) {
             // Zero/conditional cooldowns are not a new 'ready' event.
@@ -950,19 +950,19 @@ public abstract class BaseAbility implements GodAbility {
         }
         announcements.put(key, seconds);
         sendAbilityMessage(context, context.player(), "timer", ChatColor.YELLOW + label + " "
-            + ChatColor.AQUA + seconds + "초" + ChatColor.YELLOW + " 남았습니다.");
+            + ChatColor.AQUA + seconds + " detik" + ChatColor.YELLOW + " tersisa.");
     }
 
     private String cooldownLabel(int slot) {
         Boolean advanced = cooldownKinds.get(slot);
-        if (advanced != null) return advanced.booleanValue() ? "고급 능력" : "일반 능력";
+        if (advanced != null) return advanced.booleanValue() ? "Kemampuan Lanjutan" : "Kemampuan Biasa";
         if (slot == 1) {
-            return "일반 능력";
+            return "Kemampuan Biasa";
         }
         if (slot == 2) {
-            return "고급 능력";
+            return "Kemampuan Lanjutan";
         }
-        return "능력";
+        return "kemampuan";
     }
 
     @Override
@@ -977,7 +977,7 @@ public abstract class BaseAbility implements GodAbility {
                 continue;
             }
             lines.add(ChatColor.WHITE + entry.getKey() + ChatColor.GRAY + " "
-                + ChatColor.YELLOW + ((remaining + 999L) / 1000L) + "초");
+                + ChatColor.YELLOW + ((remaining + 999L) / 1000L) + " detik");
         }
         for (String key : expired) {
             timers.remove(key);
@@ -1011,7 +1011,7 @@ public abstract class BaseAbility implements GodAbility {
         Vector up = new Vector(0, 0.5D, 0);
         for (Player target : targets) {
             target.setVelocity(up);
-            feedback.affected(context, target, "밀쳐내기", true);
+            feedback.affected(context, target, "Terdorong", true);
         }
         final Vector vector = horizontalDirection(player.getEyeLocation()).multiply(power * 1.4D);
         scheduleLater(context, () -> {

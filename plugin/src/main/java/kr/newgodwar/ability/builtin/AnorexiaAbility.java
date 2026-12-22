@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "anorexia",
-    name = "거식증",
-    description = "허기가 절반으로 유지됩니다.",
-    normalSkill = "없음",
+    name = "Anoreksia",
+    description = "Rasa lapar tetap di setengah.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "허기가 항상 10(절반)으로 고정됩니다. 굶주리지 않지만 허기로 인한 자연 회복도 없습니다.",
+    passiveSkill = "Hunger selalu dikunci di 10 (setengah). Kamu tidak akan kelaparan, tapi tidak ada regenerasi alami dari rasa lapar.",
     grade = AbilityGrade.C
 )
 final class AnorexiaAbility extends BaseAbility {
@@ -45,6 +45,6 @@ final class AnorexiaAbility extends BaseAbility {
     @Override
     public void onFoodLevelChange(AbilityPlayerContext context, FoodLevelChangeEvent event) {
         event.setFoodLevel(10);
-        feedback.passive(context, "허기 균형 · 10/20");
+        feedback.passive(context, "Keseimbangan Lapar · 10/20");
     }
 }

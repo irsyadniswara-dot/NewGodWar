@@ -15,13 +15,13 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import java.util.List;
 
 @AbilityInfo(
-    id = "demeter", name = "데메테르",
-    description = "곡식과 빵을 나누고 수확의 계절로 아군을 먹이고 회복합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 나눠 먹을 수 있는 빵 10개를 만듭니다.",
+    id = "demeter", name = "Demeter",
+    description = "Membagikan gandum dan roti, lalu memberi makan dan memulihkan sekutu dengan musim panen.",
+    normalSkill = "Klik kiri Blaze Rod: Membuat 10 Bread yang bisa dibagikan.",
     normalStoneCost = 12, normalCooldownSeconds = 25,
-    advancedSkill = "블레이즈 막대기 우클릭: 발밑에 반경 5블록 수확 영역을 6초간 만듭니다. 2초마다 영역 안 아군의 체력 2와 허기 4를 회복합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Membuat area panen radius 5 blok di bawah kakimu selama 6 detik. Setiap 2 detik, memulihkan 2 HP dan 4 lapar sekutu di dalam area.",
     advancedStoneCost = 22, advancedCooldownSeconds = 70,
-    passiveSkill = "허기가 항상 20으로 유지됩니다. 수확 영역은 처음 2초간 자란 뒤 세 번 수확되며 실제 지형은 바꾸지 않습니다.",
+    passiveSkill = "Lapar selalu terjaga di 20. Area panen tumbuh selama 2 detik pertama lalu dipanen tiga kali, tanpa mengubah medan sebenarnya.",
     grade = AbilityGrade.A
 )
 final class DemeterAbility extends TransientAbility {
@@ -61,7 +61,7 @@ final class DemeterAbility extends TransientAbility {
                 for (Player target : alliesInRange(context, center, 5)) {
                     restoreHealth(context, target, 2);
                     target.setFoodLevel(Math.min(20, target.getFoodLevel() + 4));
-                    feedback.affected(context, target, "풍성한 수확 · 체력과 허기 회복", false);
+                    feedback.affected(context, target, "Panen Melimpah · HP dan lapar pulih", false);
                 }
             }, i * 40L);
         }

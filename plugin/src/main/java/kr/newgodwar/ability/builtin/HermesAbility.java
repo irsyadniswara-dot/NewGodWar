@@ -20,14 +20,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "hermes",
-    name = "헤르메스",
-    description = "항상 빠른 이동과 짧은 비행으로 섬 사이 이동을 보조합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 7초 동안 비행합니다.",
+    name = "Hermes",
+    description = "Selalu bergerak cepat dan bisa terbang singkat untuk membantu berpindah antar pulau.",
+    normalSkill = "Klik kiri Blaze Rod: Terbang selama 7 detik.",
     normalStoneCost = 14,
     normalCooldownSeconds = 75,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "항상 신속 효과를 받습니다.",
+    passiveSkill = "Selalu mendapat efek Speed.",
     grade = AbilityGrade.A
 )
 final class HermesAbility extends BaseAbility {
@@ -59,7 +59,7 @@ final class HermesAbility extends BaseAbility {
     private void fly(final AbilityPlayerContext context, final Player player, int seconds) {
         player.setAllowFlight(true);
         player.setFlying(true);
-        laterCleanup(context, seconds, "비행 종료", "비행 종료", () -> {
+        laterCleanup(context, seconds, "Terbang berakhir", "Terbang berakhir", () -> {
             player.setFlying(false);
             player.setAllowFlight(false);
         });

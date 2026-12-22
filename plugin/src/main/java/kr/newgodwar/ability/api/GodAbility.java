@@ -112,7 +112,7 @@ public interface GodAbility extends AbilityVisuals {
     }
 
     default void setTarget(AbilityPlayerContext context, CommandSender sender, String targetName) {
-        sender.sendMessage("타깃을 사용하는 능력이 아닙니다.");
+        sender.sendMessage("Ini bukan kemampuan yang memakai target.");
     }
 
     default boolean requiresTarget() {

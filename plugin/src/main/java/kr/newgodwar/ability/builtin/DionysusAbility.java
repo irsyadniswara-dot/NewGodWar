@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "dionysus",
-    name = "디오니소스",
-    description = "공격받으면 확률로 공격자를 취하게 합니다.",
-    normalSkill = "없음",
+    name = "Dionysus",
+    description = "Saat diserang, ada kemungkinan membuat penyerang mabuk.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "공격받으면 10% 확률로 공격자에게 12초 동안 감속, 약화, 혼란을 줍니다.",
+    passiveSkill = "Saat diserang, 10% kemungkinan memberi penyerang Slowness, Weakness, dan Nausea selama 12 detik.",
     grade = AbilityGrade.B
 )
 final class DionysusAbility extends BaseAbility {

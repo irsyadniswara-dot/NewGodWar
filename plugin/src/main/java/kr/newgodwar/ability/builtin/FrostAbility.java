@@ -21,15 +21,15 @@ import java.util.List;
 import java.util.Map;
 @AbilityInfo(
     id = "frost",
-    name = "잭프로스트",
-    description = "얼음 구체로 길을 막고 시야 안의 적을 얼음 안에 가둡니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 15블록 안의 바라보는 위치에 5초 동안 반경 3블록 얼음 구체를 만듭니다. 실제 얼음 벽은 누구나 막습니다.",
+    name = "Jack Frost",
+    description = "Menghalangi jalan dengan bola es dan mengurung musuh di pandanganmu dalam es.",
+    normalSkill = "Klik kiri Blaze Rod: Membuat bola es radius 3 blok selama 5 detik di lokasi yang kamu lihat dalam 15 blok. Dinding es asli menghalangi siapa saja.",
     normalStoneCost = 12,
     normalCooldownSeconds = 20,
-    advancedSkill = "블레이즈 막대기 우클릭: 20블록 안의 바라보는 적을 8초 동안 반경 5블록 얼음 구체에 가둡니다. 실제 얼음 벽은 아군도 막습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Mengurung musuh yang kamu lihat dalam 20 blok di bola es radius 5 blok selama 8 detik. Dinding es asli juga menghalangi sekutu.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 150,
-    passiveSkill = "얼음은 시간이 지나면 원래 블록으로 돌아옵니다. 다이아몬드 블록은 얼리지 않습니다.",
+    passiveSkill = "Es akan kembali menjadi blok asal seiring waktu. Blok Diamond tidak dibekukan.",
     grade = AbilityGrade.A
 )
 final class FrostAbility extends BaseAbility {
@@ -55,7 +55,7 @@ final class FrostAbility extends BaseAbility {
         }
         if (useAdvanced(context, player)) {
             iceSphere(context, target.getLocation(), 5, 8);
-            feedback.affected(context, target, "얼음 감옥 · 8초", true, true);
+            feedback.affected(context, target, "Penjara Es · 8 detik", true, true);
         }
     }
 
@@ -69,7 +69,7 @@ final class FrostAbility extends BaseAbility {
                 block.setType(Material.ICE);
             }
         }
-        laterCleanup(context, seconds, "얼음 구체 복구", "얼음 구체 복구", () -> {
+        laterCleanup(context, seconds, "Pemulihan bola es", "Pemulihan bola es", () -> {
             for (Map.Entry<Location, Material> entry : oldBlocks.entrySet()) {
                 Block block = entry.getKey().getBlock();
                 if (block.getType() == Material.ICE || block.getType() == Material.AIR) {

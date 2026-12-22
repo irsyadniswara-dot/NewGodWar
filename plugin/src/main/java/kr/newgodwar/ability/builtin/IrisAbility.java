@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "iris",
-    name = "이리스",
-    description = "안전한 위치로 짧게 건너가고 아군에게 이동 보조를 제공합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 25블록 안의 바라보는 안전한 위치로 이동합니다.",
+    name = "Iris",
+    description = "Berpindah singkat ke posisi aman dan memberi sekutu bantuan bergerak.",
+    normalSkill = "Klik kiri Blaze Rod: Berpindah ke posisi aman yang kamu lihat dalam 25 blok.",
     normalStoneCost = 14,
     normalCooldownSeconds = 55,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 반경 8블록 아군에게 신속 8초와 재생 7초를 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Memberi dirimu dan sekutu radius 8 blok Speed 8 detik dan Regeneration 7 detik.",
     advancedStoneCost = 18,
     advancedCooldownSeconds = 95,
-    passiveSkill = "순간이동하면 7초 동안 신속을 얻습니다.",
+    passiveSkill = "Setelah teleport, kamu mendapat Speed selama 7 detik.",
     grade = AbilityGrade.A
 )
 final class IrisAbility extends BaseAbility {
@@ -58,7 +58,7 @@ final class IrisAbility extends BaseAbility {
             for (Player target : targets) {
                 effect(context, target, PotionEffectType.SPEED, 8, 0);
                 effect(context, target, PotionEffectType.REGENERATION, 7, 0);
-                feedback.notice(context, target, "무지개 축복 · 신속 8초 / 재생 7초", false, true);
+                feedback.notice(context, target, "Berkah Pelangi · Speed 8 dtk / Regeneration 7 dtk", false, true);
             }
         }
     }

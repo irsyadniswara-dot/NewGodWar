@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "fisher",
-    name = "노인과바다",
-    description = "낚시로 잡동사니와 광물을 얻습니다.",
-    normalSkill = "없음",
+    name = "Old Man and the Sea",
+    description = "Memancing barang rongsokan dan mineral.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "능력을 받으면 낚싯대를 받습니다. 물고기 대신 철괴 1~2개(64%), 원목 3개(15%), 블레이즈 막대기(15%), 다이아몬드 1~2개(6%)를 낚습니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat Fishing Rod. Alih-alih ikan, kamu memancing 1~2 Iron Ingot (64%), 3 Oak Log (15%), Blaze Rod (15%), 1~2 Diamond (6%).",
     grade = AbilityGrade.B
 )
 final class FisherAbility extends BaseAbility {
@@ -49,7 +49,7 @@ final class FisherAbility extends BaseAbility {
             if (event.getCaught() != null) {
                 event.getCaught().remove();
             }
-            feedback.passive(context, "바다의 선물");
+            feedback.passive(context, "Hadiah dari Laut");
             int roll = RANDOM.nextInt(100);
             if (roll < 5) {
                 give(context.player(), Material.DIAMOND, 1);

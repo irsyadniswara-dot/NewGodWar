@@ -220,7 +220,7 @@ public final class AbilityManager {
         final long until = System.currentTimeMillis() + seconds * 1000L;
         suppressedUntil.put(player.getUniqueId(), until);
         deactivateSession(player, session);
-        player.sendMessage(ChatColor.DARK_PURPLE + "능력이 " + seconds + "초 동안 봉인되었습니다.");
+        player.sendMessage(ChatColor.DARK_PURPLE + "Kemampuanmu disegel selama " + seconds + " detik.");
         if (plugin.game() != null) {
             plugin.game().refreshPlayerDisplay(player);
         }
@@ -378,14 +378,14 @@ public final class AbilityManager {
     }
 
     private void sendAbilityInfo(Player player, AbilityDefinition definition) {
-        player.sendMessage(ChatColor.GOLD + "새 능력: " + ChatColor.WHITE + definition.name());
+        player.sendMessage(ChatColor.GOLD + "Kemampuan baru: " + ChatColor.WHITE + definition.name());
         player.sendMessage(ChatColor.GRAY + definition.description());
-        player.sendMessage(ChatColor.YELLOW + "/a" + ChatColor.GRAY + "에서 사용법과 필요한 재료를 확인하세요.");
+        player.sendMessage(ChatColor.YELLOW + "/a" + ChatColor.GRAY + " untuk cek cara pakai dan bahan yang dibutuhkan.");
     }
 
     private void sendTargetGuide(Player player) {
-        player.sendMessage(ChatColor.GRAY + "사용 전 " + ChatColor.YELLOW + "/x <플레이어>"
-            + ChatColor.GRAY + "로 대상을 지정하세요.");
+        player.sendMessage(ChatColor.GRAY + "Sebelum dipakai, tentukan target dengan " + ChatColor.YELLOW + "/x <pemain>"
+            + ChatColor.GRAY + ".");
     }
 
     public void handleDamage(Player damager, Player victim, EntityDamageByEntityEvent event) {
@@ -711,12 +711,12 @@ public final class AbilityManager {
 
     public void setTarget(Player player, CommandSender sender, String targetName) {
         if (isAbilitySuppressed(player)) {
-            plugin.messages().send(sender, "&c능력이 봉인되어 타깃을 지정할 수 없습니다.");
+            plugin.messages().send(sender, "&cKemampuanmu disegel sehingga tidak bisa menentukan target.");
             return;
         }
         AbilitySession session = activeSession(player);
         if (session == null) {
-            plugin.messages().send(sender, "&c아직 능력이 없습니다.");
+            plugin.messages().send(sender, "&cKamu belum punya kemampuan.");
             return;
         }
         session.ability().setTarget(playerContext(player, session.definition()), sender, targetName);
@@ -762,7 +762,7 @@ public final class AbilityManager {
         AbilitySession session = activeSession(player);
         if (session != null) {
             session.ability().onAssign(playerContext(player, session.definition()));
-            player.sendMessage(ChatColor.LIGHT_PURPLE + "봉인되었던 능력이 돌아왔습니다.");
+            player.sendMessage(ChatColor.LIGHT_PURPLE + "Kemampuanmu yang tadinya disegel sudah kembali.");
             if (plugin.game() != null) {
                 plugin.game().refreshPlayerDisplay(player);
             }

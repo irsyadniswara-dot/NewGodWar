@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "invincibility",
-    name = "무적",
-    description = "짧은 완전 무적과 긴 재생으로 위기 상황을 버팁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 7초 동안 모든 피해를 무시합니다.",
+    name = "Kebal",
+    description = "Bertahan di situasi kritis dengan kekebalan penuh singkat dan regenerasi panjang.",
+    normalSkill = "Klik kiri Blaze Rod: Mengabaikan semua damage selama 7 detik.",
     normalStoneCost = 35,
     normalCooldownSeconds = 75,
-    advancedSkill = "블레이즈 막대기 우클릭: 25초 동안 재생 효과를 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Mendapat efek Regeneration selama 25 detik.",
     advancedStoneCost = 40,
     advancedCooldownSeconds = 100,
-    passiveSkill = "무적 동안 모든 피해를 막고 몸에 붙은 불도 끕니다.",
+    passiveSkill = "Selama kebal, semua damage diblokir dan api di tubuhmu juga padam.",
     grade = AbilityGrade.S
 )
 final class InvincibilityAbility extends BaseAbility {
@@ -57,7 +57,7 @@ final class InvincibilityAbility extends BaseAbility {
         if (useNormal(context, player)) {
             invincible = true;
             feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.GUARD);
-            laterCleanup(context, 7, "무적 종료", "무적 종료", () -> invincible = false);
+            laterCleanup(context, 7, "Kebal berakhir", "Kebal berakhir", () -> invincible = false);
         }
     }
 
@@ -73,7 +73,7 @@ final class InvincibilityAbility extends BaseAbility {
         if (invincible) {
             event.setCancelled(true);
             context.player().setFireTicks(0);
-            feedback.passive(context, "무적 · 피해 차단");
+            feedback.passive(context, "Kebal · Damage diblokir");
         }
     }
 }

@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "akasha",
-    name = "아카샤",
-    description = "아군에게 향락을, 적에게 고통을 줍니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신과 반경 20블록 아군에게 15초 동안 신속과 재생을 줍니다.",
+    name = "Akasha",
+    description = "Memberi kenikmatan pada sekutu dan penderitaan pada musuh.",
+    normalSkill = "Blaze Rod klik kiri: memberi dirimu dan sekutu dalam radius 20 blok Speed dan Regeneration selama 15 detik.",
     normalStoneCost = 10,
     normalCooldownSeconds = 60,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 10블록 적에게 피해 4와 8초 혼란을 줍니다.",
+    advancedSkill = "Blaze Rod klik kanan: musuh dalam radius 10 blok terkena damage 4 dan Nausea 8 detik.",
     advancedStoneCost = 20,
     advancedCooldownSeconds = 80,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class AkashaAbility extends BaseAbility {
@@ -63,7 +63,7 @@ final class AkashaAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 10, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {

@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "darkness",
-    name = "다크니스",
-    description = "받는 피해가 크게 줄지만, 공격으로 피해를 줄 수 없습니다.",
-    normalSkill = "없음",
+    name = "Darkness",
+    description = "Damage yang diterima berkurang besar, tapi kamu tidak bisa memberi damage lewat serangan.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "다른 플레이어에게 받는 피해가 75% 줄어듭니다(서버 설정에 따라 다릅니다). 대신 자신이 공격으로 주는 피해는 0입니다.",
+    passiveSkill = "Damage dari pemain lain berkurang 75% (bisa berbeda sesuai pengaturan server). Sebagai gantinya, damage serangan milikmu adalah 0.",
     grade = AbilityGrade.A
 )
 final class DarknessAbility extends BaseAbility {
@@ -45,6 +45,6 @@ final class DarknessAbility extends BaseAbility {
         }
         double multiplier = Math.max(0.0D, context.plugin().getConfig().getDouble(context.configPath("incoming-damage-multiplier"), 0.25D));
         event.setDamage(event.getDamage() * multiplier);
-        feedback.passive(context, "피해 경감");
+        feedback.passive(context, "Damage berkurang");
     }
 }

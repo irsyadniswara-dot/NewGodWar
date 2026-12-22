@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "blinder",
-    name = "블라인더",
-    description = "주변 적이나 공격자에게 실명을 겁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 5블록 적에게 10초 실명을 겁니다.",
+    name = "Blinder",
+    description = "Membutakan musuh di sekitar atau penyerang.",
+    normalSkill = "Klik kiri Blaze Rod: Memberi Blindness 10 detik pada musuh radius 5 blok.",
     normalStoneCost = 10,
     normalCooldownSeconds = 30,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "공격받으면 10% 확률로 공격자에게 7초 실명을 겁니다.",
+    passiveSkill = "Saat diserang, 10% kemungkinan memberi Blindness 7 detik pada penyerang.",
     grade = AbilityGrade.A
 )
 final class BlinderAbility extends BaseAbility {
@@ -42,7 +42,7 @@ final class BlinderAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 5, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useNormal(context, player)) {

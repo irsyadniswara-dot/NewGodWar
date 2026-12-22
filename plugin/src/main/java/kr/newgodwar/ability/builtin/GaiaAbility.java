@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "gaia",
-    name = "가이아",
-    description = "대지의 회복과 속박으로 전장을 장악합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신과 반경 8블록 아군의 체력을 6 회복하고 8초 재생을 줍니다.",
+    name = "Gaia",
+    description = "Menguasai medan perang dengan pemulihan dan belenggu bumi.",
+    normalSkill = "Klik kiri Blaze Rod: Memulihkan 6 HP dirimu dan sekutu radius 8 blok serta memberi Regeneration 8 detik.",
     normalStoneCost = 16,
     normalCooldownSeconds = 70,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 9블록 적에게 8초 동안 감속 V(속박)와 약화를 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Memberi Slowness V (belenggu) dan Weakness selama 8 detik pada musuh radius 9 blok.",
     advancedStoneCost = 30,
     advancedCooldownSeconds = 145,
-    passiveSkill = "낙하 피해를 65% 줄입니다. 흙이나 잔디 블록 위에 서 있으면 재생을 유지합니다.",
+    passiveSkill = "Mengurangi damage jatuh 65%. Jika berdiri di atas blok tanah atau rumput, Regeneration tetap berlangsung.",
     grade = AbilityGrade.S
 )
 final class GaiaAbility extends BaseAbility {
@@ -51,7 +51,7 @@ final class GaiaAbility extends BaseAbility {
             for (Player target : targets) {
                 restoreHealthApplied(context, target, 6.0D);
                 effect(context, target, PotionEffectType.REGENERATION, 8, 0);
-                feedback.notice(context, target, "대지의 치유 · 회복 / 재생 8초", false, true);
+                feedback.notice(context, target, "Penyembuhan Bumi · pulih / Regeneration 8 detik", false, true);
             }
         }
     }
@@ -60,14 +60,14 @@ final class GaiaAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 9, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {
             for (Player target : targets) {
                 effect(context, target, "SLOWNESS", "SLOW", 8, 4);
                 effect(context, target, PotionEffectType.WEAKNESS, 8, 0);
-                feedback.notice(context, target, "대지의 속박 · 감속 / 약화 8초", true, true);
+                feedback.notice(context, target, "Belenggu Bumi · Slowness / Weakness 8 detik", true, true);
             }
         }
     }

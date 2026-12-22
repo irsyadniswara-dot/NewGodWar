@@ -14,15 +14,15 @@ import org.bukkit.potion.PotionEffectType;
 
 @AbilityInfo(
     id = "anjunggeun",
-    name = "안중근",
-    description = "의거의 결의로 적 하나를 정확히 제압합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 24블록 안에서 바라보는 적에게 피해 5를 주고 9초 동안 감속 II와 약화를 줍니다.",
+    name = "Ahn Jung-geun",
+    description = "Menaklukkan satu musuh dengan tepat lewat tekad aksi heroik.",
+    normalSkill = "Blaze Rod klik kiri: musuh yang kamu lihat dalam 24 blok terkena damage 5, serta Slowness II dan Weakness selama 9 detik.",
     normalStoneCost = 22,
     normalCooldownSeconds = 95,
-    advancedSkill = "블레이즈 막대기 우클릭: 28블록 안에서 바라보는 적에게 피해 9를 주고 실명 7초, 감속 III 9초를 줍니다. 능력도 5초 동안 봉인합니다.",
+    advancedSkill = "Blaze Rod klik kanan: musuh yang kamu lihat dalam 28 blok terkena damage 9, Blindness 7 detik, dan Slowness III 9 detik. Kemampuan musuh itu juga disegel 5 detik.",
     advancedStoneCost = 38,
     advancedCooldownSeconds = 180,
-    passiveSkill = "능력을 받으면 철 검을 받습니다. 검으로 공격하면 20% 확률로 7초 동안 공격력 증가를 얻습니다.",
+    passiveSkill = "Saat mendapat kemampuan ini kamu menerima Iron Sword. Serangan dengan pedang berpeluang 20%, mendapat Strength 7 detik.",
     grade = AbilityGrade.A
 )
 final class AhnJungGeunAbility extends BaseAbility {
@@ -56,7 +56,7 @@ final class AhnJungGeunAbility extends BaseAbility {
         damage(context, target, 5.0D, player);
         effect(context, target, "SLOWNESS", "SLOW", 9, 1);
         effect(context, target, PotionEffectType.WEAKNESS, 9, 0);
-        target.sendMessage(ChatColor.RED + "의거의 결의가 움직임을 꺾었습니다.");
+        target.sendMessage(ChatColor.RED + "Tekad aksi heroik mematahkan gerakan musuh.");
     }
 
     @Override
@@ -75,14 +75,14 @@ final class AhnJungGeunAbility extends BaseAbility {
             if (context.plugin().abilities().suppressAbility(target, 5))
                 feedback.cue(context, target, kr.newgodwar.ability.feedback.EffectCue.SEAL);
         }
-        target.sendMessage(ChatColor.DARK_PURPLE + "결의의 일격이 능력을 흔들었습니다.");
+        target.sendMessage(ChatColor.DARK_PURPLE + "Serangan penuh tekad mengguncang kemampuan musuh.");
     }
 
     @Override
     public void onDamageByEntity(AbilityPlayerContext context, EntityDamageByEntityEvent event, Player opponent, boolean attacker) {
         if (attacker && isSword(context.player().getItemInHand().getType()) && oneIn(5)) {
             if (appliedEffect(context, context.player(), "STRENGTH", "INCREASE_DAMAGE", 7, 0))
-                feedback.passive(context, "장전의 전하 · 공격력 증가");
+                feedback.passive(context, "Muatan Isi Ulang · Strength");
         }
     }
 }

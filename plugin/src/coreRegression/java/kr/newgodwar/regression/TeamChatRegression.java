@@ -66,17 +66,17 @@ final class TeamChatRegression {
         try {
             game.stop(false);
             core.getConfig().set("lobby.teleport-on-join", false);
-            core.getConfig().set("teams.red.display-name", "긴이름의 100% 팀");
+            core.getConfig().set("teams.red.display-name", "Tim Nama Panjang 100%");
             core.getConfig().set("teams.red.color", "GOLD");
             game.assign(player, GodTeam.RED);
-            checkPublicChat(listener, player, ChatColor.GOLD + "[긴이름의 100% 팀] " + ChatColor.RESET);
+            checkPublicChat(listener, player, ChatColor.GOLD + "[Tim Nama Panjang 100%] " + ChatColor.RESET);
 
             game.changeTeam(player, GodTeam.BLUE);
             checkPublicChat(listener, player, game.teamColor(GodTeam.BLUE) + "[" + game.teamDisplayName(GodTeam.BLUE) + "] " + ChatColor.RESET);
             game.changeTeam(player, GodTeam.RED);
-            core.getConfig().set("teams.red.display-name", "새 팀명");
+            core.getConfig().set("teams.red.display-name", "Nama tim baru");
             game.reloadSettings();
-            checkPublicChat(listener, player, ChatColor.GOLD + "[새 팀명] " + ChatColor.RESET);
+            checkPublicChat(listener, player, ChatColor.GOLD + "[Nama tim baru] " + ChatColor.RESET);
 
             require(game.toggleTeamChatMode(player), "Team chat mode did not enable");
             AsyncPlayerChatEvent privateChat = chat(player);
@@ -88,7 +88,7 @@ final class TeamChatRegression {
             Field state = GameManager.class.getDeclaredField("state");
             state.setAccessible(true);
             state.set(game, GameState.RUNNING);
-            checkPublicChat(listener, player, ChatColor.GOLD + "[새 팀명] " + ChatColor.RESET);
+            checkPublicChat(listener, player, ChatColor.GOLD + "[Nama tim baru] " + ChatColor.RESET);
             game.refreshPlayerDisplay(player);
             checkSidebarUpdates(core, player, board);
             // Proxy players are absent from Bukkit's online list, like a disconnected player.
@@ -97,7 +97,7 @@ final class TeamChatRegression {
             listener.onQuit(new PlayerQuitEvent(player, null));
             require(game.teamOf(player) == GodTeam.RED, "Disconnect lost a running game's team");
             listener.onJoin(new PlayerJoinEvent(player, null));
-            require(game.teamOf(player) == GodTeam.RED && listName[0].contains("새 팀명"),
+            require(game.teamOf(player) == GodTeam.RED && listName[0].contains("Nama tim baru"),
                 "Reconnect during the same round failed to restore the team display");
 
             board[0].getTeam("gw_red").addEntry(player.getName());
@@ -167,7 +167,7 @@ final class TeamChatRegression {
             game.refreshPlayerSidebar(player);
             probe.cooldown(new AbilityPlayerContext(core, player, definition));
             require(board[0] == initial, "Cooldown start replaced the player's scoreboard");
-            require(initial.getEntries().stream().anyMatch(line -> line.contains("일반 ") && !line.contains("준비")),
+            require(initial.getEntries().stream().anyMatch(line -> line.contains("umum ") && !line.contains("siap")),
                 "Cooldown start did not refresh its sidebar line");
             serverField.set(null, fixture);
             Method start = GameManager.class.getDeclaredMethod("startWaterHealTask");

@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "amaterasu",
-    name = "아마테라스",
-    description = "태양의 빛으로 적을 태우고 화염 피해를 무시합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 시간을 낮으로 바꾸고 8초 동안 공격력 증가와 신속을 얻습니다.",
+    name = "Amaterasu",
+    description = "Membakar musuh dengan cahaya matahari dan kebal damage api.",
+    normalSkill = "Blaze Rod klik kiri: mengubah waktu jadi siang dan memberimu Strength dan Speed selama 8 detik.",
     normalStoneCost = 10,
     normalCooldownSeconds = 55,
-    advancedSkill = "블레이즈 막대기 우클릭: 24블록 안에서 바라보는 적에게 피해 5를 주고 6초 동안 불태우며 7초 실명을 줍니다.",
+    advancedSkill = "Blaze Rod klik kanan: musuh yang kamu lihat dalam 24 blok terkena damage 5, terbakar 6 detik, dan Blindness 7 detik.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 120,
-    passiveSkill = "화염 피해를 무시합니다.",
+    passiveSkill = "Kebal damage api.",
     grade = AbilityGrade.A
 )
 final class AmaterasuAbility extends BaseAbility {

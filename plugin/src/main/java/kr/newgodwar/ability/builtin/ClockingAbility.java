@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "clocking",
-    name = "클로킹",
-    description = "투명화한 뒤 첫 공격으로 즉사를 노립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 9초 동안 투명화합니다. 처음 7초 안의 첫 공격이 암습이 됩니다.",
+    name = "Cloaking",
+    description = "Menjadi tak terlihat lalu mengincar kill instan lewat serangan pertama.",
+    normalSkill = "Klik kiri Blaze Rod: Tak terlihat selama 9 detik. Serangan pertama dalam 7 detik pertama menjadi serangan mendadak.",
     normalStoneCost = 25,
     normalCooldownSeconds = 60,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "암습하면 투명화가 풀리고 20% 확률로 피해 100을 줍니다.",
+    passiveSkill = "Saat menyerang mendadak, invisibility hilang dan ada 20% kemungkinan memberi damage 100.",
     grade = AbilityGrade.A
 )
 final class ClockingAbility extends BaseAbility {
@@ -53,7 +53,7 @@ final class ClockingAbility extends BaseAbility {
         if (useNormal(context, player)) {
             invisible = true;
             effect(context, player, PotionEffectType.INVISIBILITY, 9, 0);
-            laterCleanup(context, 7, "클로킹 종료", "클로킹 종료", () -> invisible = false);
+            laterCleanup(context, 7, "Cloaking berakhir", "Cloaking berakhir", () -> invisible = false);
         }
     }
 

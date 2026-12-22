@@ -17,13 +17,13 @@ import java.util.List;
 import java.util.Locale;
 
 @AbilityInfo(
-    id = "hermione", name = "헤르미온느",
-    description = "정교한 주문으로 적을 띄우고 장비를 수리하며 보호막으로 아군을 지킵니다.",
-    normalSkill = "채팅에 윙가르디움 레비오사(16블록 적 부양 2초), 레파로(자신과 6블록 아군의 주 손 장비·착용 방어구 내구도 40 수리), 피니테(같은 범위의 독·위더·감속·실명 해제)를 입력합니다.",
+    id = "hermione", name = "Hermione",
+    description = "Mengangkat musuh dengan mantra yang presisi, memperbaiki perlengkapan, dan melindungi sekutu dengan perisai.",
+    normalSkill = "Ketik di chat Wingardium Leviosa (angkat musuh 16 blok selama 2 detik), Reparo (perbaiki 40 durability perlengkapan di tangan utama dan armor yang dipakai untuk dirimu dan sekutu 6 blok), atau Finite (hapus Poison, Wither, Slowness, Blindness dalam jangkauan yang sama).",
     normalStoneCost = 10, normalCooldownSeconds = 22,
-    advancedSkill = "채팅에 프로테고를 입력합니다. 현재 위치에 6초 동안 반경 5블록 보호 마법진을 만들고 안에 있는 아군에게 저항 II를 갱신합니다.",
+    advancedSkill = "Ketik Protego di chat. Membuat lingkaran sihir pelindung radius 5 blok di posisimu selama 6 detik dan memperbarui Resistance II untuk sekutu di dalamnya.",
     advancedStoneCost = 26, advancedCooldownSeconds = 90,
-    passiveSkill = "지원 주문서를 지급받습니다. 일반 주문은 하나의 쿨타임을 공유합니다.",
+    passiveSkill = "Kamu mendapat buku mantra dukungan. Mantra biasa berbagi satu cooldown.",
     grade = AbilityGrade.A
 )
 final class HermioneAbility extends TransientAbility {
@@ -40,10 +40,10 @@ final class HermioneAbility extends TransientAbility {
     public void onPrepare(AbilityPlayerContext context) {
         ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
         BookMeta meta = (BookMeta) book.getItemMeta();
-        meta.setTitle("헤르미온느의 지원 주문");
-        meta.setAuthor("헤르미온느");
-        meta.addPage("일반: 돌 10 / 22초 공유\n윙가르디움 레비오사\nWingardium Leviosa\n16블록 적 부양 2초\n\n레파로 / Reparo\n자신과 6블록 아군의\n주 손 장비·방어구 40 수리");
-        meta.addPage("피니테 / Finite\n자신과 6블록 아군의\n독, 위더, 감속, 실명 해제\n\n프로테고 / Protego\n돌 26 / 90초\n5블록 보호진 6초\n진 안의 아군에게 저항 II");
+        meta.setTitle("Mantra Dukungan Hermione");
+        meta.setAuthor("Hermione");
+        meta.addPage("Umum: Batu 10 / cooldown 22 dtk bersama\nWingardium Leviosa\nWingardium Leviosa\nAngkat musuh 16 blok, 2 dtk\n\nReparo\nPerbaiki 40 perlengkapan\ntangan utama dan armor\nuntukmu dan sekutu 6 blok");
+        meta.addPage("Finite\nHapus Poison, Wither,\nSlowness, Blindness\nuntukmu dan sekutu 6 blok\n\nProtego\nBatu 26 / 90 dtk\nLingkaran 5 blok, 6 dtk\nSekutu di dalam: Resistance II");
         book.setItemMeta(meta);
         give(context.player(), book);
     }
@@ -54,7 +54,7 @@ final class HermioneAbility extends TransientAbility {
         String spell = ChatColor.stripColor(message).trim().replaceFirst("^/", "")
             .replaceAll("\\s+", "").toLowerCase(Locale.ROOT);
         Player player = context.player();
-        if ("윙가르디움레비오사".equals(spell) || "wingardiumleviosa".equals(spell)) {
+        if (("\uc719\uac00\ub974\ub514\uc6c0\ub808\ube44\uc624\uc0ac".equals(spell) || "wingardiumleviosa".equals(spell)) || "wingardiumleviosa".equals(spell)) {
             Player target = targetPlayerInSight(context, player, 16, false);
             if (target == null || !useNormal(context, player)) return;
             if (!appliedEffect(context, target, "LEVITATION", "LEVITATION", 2, 0)) return;
@@ -63,21 +63,21 @@ final class HermioneAbility extends TransientAbility {
                     Location at = target.getLocation(); at.setYaw(0); at.setPitch(0); return at;
                 }, () -> feedback.targetViewers(context, target, target.getLocation()), 40, 1))
                 feedback.spiral(context, target.getLocation(), 0.8D);
-            feedback.affected(context, target, "부양 주문 · 2초", true);
-        } else if ("레파로".equals(spell) || "reparo".equals(spell)) {
+            feedback.affected(context, target, "Mantra Angkat · 2 detik", true);
+        } else if (("\ub808\ud30c\ub85c".equals(spell) || "reparo".equals(spell)) || "reparo".equals(spell)) {
             List<Player> recipients = allies(context, player.getLocation(), 6);
             recipients.removeIf(ally -> !hasDamagedGear(ally));
             if (recipients.isEmpty()) {
-                sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "주변에 수리할 주 손 장비나 착용 방어구가 없습니다.");
+                sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Tidak ada perlengkapan tangan utama atau armor yang bisa diperbaiki di sekitar.");
                 return;
             }
             if (!useNormal(context, player)) return;
             for (Player ally : recipients) {
                 repairGear(ally);
                 feedback.cue(context, ally, kr.newgodwar.ability.feedback.EffectCue.FORGE);
-                feedback.affected(context, ally, "레파로 · 장비 내구도 40 수리", false);
+                feedback.affected(context, ally, "Reparo · Perbaiki 40 durability perlengkapan", false);
             }
-        } else if ("피니테".equals(spell) || "finite".equals(spell)) {
+        } else if (("\ud53c\ub2c8\ud14c".equals(spell) || "finite".equals(spell)) || "finite".equals(spell)) {
             if (!useNormal(context, player)) return;
             for (Player ally : allies(context, player.getLocation(), 6)) {
                 boolean changed = ally.hasPotionEffect(PotionEffectType.POISON) || ally.hasPotionEffect(PotionEffectType.WITHER)
@@ -88,12 +88,12 @@ final class HermioneAbility extends TransientAbility {
                 removeEffect(ally, "SLOWNESS", "SLOW");
                 if (changed) {
                     feedback.cue(context, ally, kr.newgodwar.ability.feedback.EffectCue.CLEANSE);
-                    feedback.notice(context, ally, "피니테 · 상태 이상 해제", false);
+                    feedback.notice(context, ally, "Finite · Hapus status buruk", false);
                 }
             }
-        } else if ("프로테고".equals(spell) || "protego".equals(spell)) {
+        } else if (("\ud504\ub85c\ud14c\uace0".equals(spell) || "protego".equals(spell)) || "protego".equals(spell)) {
             if (shieldActive) {
-                sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "이미 보호 마법진이 유지 중입니다.");
+                sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Lingkaran sihir pelindung sudah aktif.");
                 return;
             }
             if (!useAdvanced(context, player)) return;

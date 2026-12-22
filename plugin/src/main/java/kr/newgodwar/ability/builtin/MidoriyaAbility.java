@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "midoriya",
-    name = "미도리야",
-    description = "원 포 올을 준비한 뒤 맨손 공격으로 큰 피해를 줍니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 원 포 올을 준비합니다. 조약돌과 쿨타임은 실제로 적중할 때 소모됩니다.",
+    name = "Midoriya",
+    description = "Setelah menyiapkan One For All, kamu memberi damage besar dengan serangan tangan kosong.",
+    normalSkill = "Klik kiri Blaze Rod: Menyiapkan One For All. Cobblestone dan cooldown baru terpakai saat serangan benar-benar mengenai.",
     normalStoneCost = 50,
     normalCooldownSeconds = 150,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "준비 후 맨손으로 적을 치면 피해 200을 줍니다. 반동으로 자신은 12초 동안 혼란, 허기, 약화, 감속을 받습니다.",
+    passiveSkill = "Setelah siap, memukul musuh dengan tangan kosong memberi damage 200. Karena hentakan, kamu terkena Nausea, Hunger, Weakness, dan Slowness selama 12 detik.",
     grade = AbilityGrade.A
 )
 final class MidoriyaAbility extends BaseAbility {
@@ -47,7 +47,7 @@ final class MidoriyaAbility extends BaseAbility {
         if (hasNormalCost(context, player) && readyNormal(context, player, 1)) {
             ready = true;
             feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.CHARGE);
-            player.sendMessage(ChatColor.YELLOW + "원" + ChatColor.GREEN + " 포 " + ChatColor.AQUA + "올" + ChatColor.WHITE + "이 준비되었습니다!");
+            player.sendMessage(ChatColor.YELLOW + "One" + ChatColor.GREEN + " For " + ChatColor.AQUA + "All" + ChatColor.WHITE + " sudah siap!");
         }
     }
 

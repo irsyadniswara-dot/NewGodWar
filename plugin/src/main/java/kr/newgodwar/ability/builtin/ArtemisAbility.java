@@ -21,13 +21,13 @@ import java.util.List;
 import java.util.UUID;
 
 @AbilityInfo(
-    id = "artemis", name = "아르테미스",
-    description = "활로 표식을 쌓고, 세 번째 화살로 큰 피해를 줍니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 화살 6개를 만들고 5초 동안 신속을 얻습니다.",
+    id = "artemis", name = "Artemis",
+    description = "Menumpuk tanda dengan busur, dan panah ketiga memberi damage besar.",
+    normalSkill = "Blaze Rod klik kiri: membuat 6 Arrow dan memberimu Speed 5 detik.",
     normalStoneCost = 8, normalCooldownSeconds = 25,
-    advancedSkill = "블레이즈 막대기 우클릭: 바라보는 30블록 안의 적에게 표식 2개를 남깁니다. 8초 안에 화살을 맞히면 사냥이 완성됩니다.",
+    advancedSkill = "Blaze Rod klik kanan: memberi 2 tanda pada musuh dalam 30 blok yang kamu lihat. Jika terkena panah dalam 8 detik, perburuan selesai.",
     advancedStoneCost = 20, advancedCooldownSeconds = 65,
-    passiveSkill = "능력을 받으면 은빛 사냥활과 화살 12개를 얻습니다. 같은 적에게 8초 안에 화살 3발을 맞히면 추가 피해 4와 감속 3초를 줍니다. 다른 적을 맞히면 표식이 옮겨갑니다.",
+    passiveSkill = "Saat mendapat kemampuan ini kamu menerima Busur Berburu Perak dan 12 Arrow. Jika 3 panah mengenai musuh yang sama dalam 8 detik, ia terkena tambahan damage 4 dan Slowness 3 detik. Jika mengenai musuh lain, tandanya berpindah.",
     grade = AbilityGrade.A
 )
 final class ArtemisAbility extends TransientAbility {
@@ -50,8 +50,8 @@ final class ArtemisAbility extends TransientAbility {
     public void onPrepare(AbilityPlayerContext context) {
         ItemStack bow = new ItemStack(Material.BOW);
         ItemMeta meta = bow.getItemMeta();
-        meta.setDisplayName(ChatColor.WHITE + "은빛 사냥활");
-        meta.setLore(Arrays.asList(ChatColor.GRAY + "아르테미스의 달빛 사냥", ChatColor.GRAY + "같은 적에게 세 번째 화살을 맞혀 사냥을 완성합니다."));
+        meta.setDisplayName(ChatColor.WHITE + "Busur Berburu Perak");
+        meta.setLore(Arrays.asList(ChatColor.GRAY + "Perburuan Cahaya Bulan Artemis", ChatColor.GRAY + "Kenai musuh yang sama dengan panah ketiga untuk menyelesaikan perburuan."));
         bow.setItemMeta(meta);
         give(context.player(), bow);
         give(context.player(), Material.ARROW, 12);
@@ -69,7 +69,7 @@ final class ArtemisAbility extends TransientAbility {
         Player target = targetPlayerInSight(context, player, 30, false);
         if (target == null || !useAdvanced(context, player)) return;
         mark(context, target, 2);
-        feedback.affected(context, target, "사냥 표식 2/3 · 화살을 피하세요!", true, true);
+        feedback.affected(context, target, "Tanda Buruan 2/3 · Hindari panahnya!", true, true);
     }
 
     @Override
@@ -82,10 +82,10 @@ final class ArtemisAbility extends TransientAbility {
             event.setDamage(event.getDamage() + 4);
             effect(context, victim, "SLOWNESS", "SLOW", 3, 1);
             huntMark(context, victim, 3);
-            feedback.affected(context, victim, "사냥 완성 · 추가 피해 / 감속 3초", true, true);
+            feedback.affected(context, victim, "Perburuan Selesai · damage tambahan / Slowness 3 detik", true, true);
         } else {
             mark(context, victim, next);
-            feedback.progress(context, "사냥 표식 " + next + "/3");
+            feedback.progress(context, "Tanda Buruan " + next + "/3");
         }
     }
 
@@ -109,7 +109,7 @@ final class ArtemisAbility extends TransientAbility {
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
         long remaining = expiresAt - System.currentTimeMillis();
-        if (remaining > 0) lines.add(ChatColor.GREEN + "사냥 표식 " + marks + "/3 · " + ((remaining + 999) / 1000) + "초");
+        if (remaining > 0) lines.add(ChatColor.GREEN + "Tanda Buruan " + marks + "/3 · " + ((remaining + 999) / 1000) + " detik");
         return lines;
     }
 

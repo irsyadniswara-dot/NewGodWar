@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "goldspoon",
-    name = "금수저",
-    description = "상속받은 장비로 출발하고 주기적으로 새 장비를 뽑습니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 금 레깅스(90%) 또는 다이아몬드 레깅스(10%)를 받습니다. 조약돌은 들지 않습니다.",
+    name = "Golden Spoon",
+    description = "Memulai dengan perlengkapan warisan dan mengundi perlengkapan baru secara berkala.",
+    normalSkill = "Klik kiri Blaze Rod: Mendapat Golden Leggings (90%) atau Diamond Leggings (10%). Tidak memakai Cobblestone.",
     normalStoneCost = 0,
     normalCooldownSeconds = 45,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "능력을 받으면 상속 장비를 한 번 받고 보급 쿨타임이 시작됩니다. 사망으로 장비가 추가 지급되거나 쿨타임이 초기화되지 않습니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat perlengkapan warisan sekali dan cooldown suplai dimulai. Kematian tidak memberi perlengkapan tambahan dan tidak mereset cooldown.",
     grade = AbilityGrade.B
 )
 final class GoldspoonAbility extends BaseAbility {

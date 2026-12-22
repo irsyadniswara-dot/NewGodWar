@@ -20,15 +20,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "harry",
-    name = "해리포터",
-    description = "채팅 주문으로 시간 변경, 폭발, 보호, 무장 해제, 즉사 주문을 사용합니다.",
-    normalSkill = "채팅에 루모스(낮), 녹스(밤), 봄바르다(5블록 앞 위력 1 폭발)를 입력합니다.",
+    name = "Harry Potter",
+    description = "Memakai mantra waktu, ledakan, perlindungan, pelucutan, dan kematian instan lewat mantra di chat.",
+    normalSkill = "Ketik di chat Lumos (siang), Nox (malam), Bombarda (ledakan kekuatan 1 di 5 blok depan).",
     normalStoneCost = 6,
     normalCooldownSeconds = 8,
-    advancedSkill = "채팅에 스투페파이(반경 10블록 적마다 50% 확률로 감속 II 10초), 익스펙토 패트로눔(75% 확률로 5초 무적), 엑스펠리아무스(바라보는 적 25% 확률 무장 해제), 아바다 케다브라(바라보는 적 20% 확률 즉사)를 입력합니다. 실패해도 비용과 쿨타임이 적용됩니다.",
+    advancedSkill = "Ketik di chat Stupefy (tiap musuh radius 10 blok 50% kemungkinan Slowness II 10 detik), Expecto Patronum (75% kemungkinan kebal 5 detik), Expelliarmus (musuh yang kamu lihat 25% kemungkinan dilucuti), Avada Kedavra (musuh yang kamu lihat 20% kemungkinan mati instan). Biaya dan cooldown tetap berlaku meski gagal.",
     advancedStoneCost = 20,
     advancedCooldownSeconds = 60,
-    passiveSkill = "능력을 받으면 주문서를 받습니다. 보호 주문 동안 모든 피해를 무시합니다. 일반 주문끼리, 고급 주문끼리 쿨타임을 공유합니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat buku mantra. Selama mantra perlindungan, semua damage diabaikan. Mantra biasa berbagi cooldown dengan sesama mantra biasa, dan mantra lanjutan dengan sesama mantra lanjutan.",
     grade = AbilityGrade.S
 )
 final class HarryAbility extends BaseAbility {
@@ -64,11 +64,11 @@ final class HarryAbility extends BaseAbility {
     private void giveSpellBook(Player player, boolean harry) {
         ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
         BookMeta meta = (BookMeta) book.getItemMeta();
-        meta.setTitle("마법 스펠 암기장");
-        meta.setAuthor(harry ? "해리 포터" : "헤르미온느 진 그레인저");
-        meta.addPage("루모스/Lumos\n녹스/Nox\n봄바르다/Bombarda");
-        meta.addPage("스투페파이/Stupefy\n익스펙토 패트로눔/Expecto Patronum");
-        meta.addPage("엑스펠리아무스/Expelliarmus\n아바다 케다브라/Avada Kedavra");
+        meta.setTitle("Buku Hafalan Mantra Sihir");
+        meta.setAuthor(harry ? "Harry Potter" : "Hermione Jean Granger");
+        meta.addPage("Lumos\nNox\nBombarda");
+        meta.addPage("Stupefy\nExpecto Patronum");
+        meta.addPage("Expelliarmus\nAvada Kedavra");
         book.setItemMeta(meta);
         give(player, book);
     }
@@ -76,22 +76,22 @@ final class HarryAbility extends BaseAbility {
     private void castSpell(AbilityPlayerContext context, String spell, boolean harry) {
         final Player player = context.player();
         spell = normalizeSpell(spell);
-        if (spell.equals("루모스") || spell.equalsIgnoreCase("Lumos")) {
+        if ((spell.equals("\ub8e8\ubaa8\uc2a4") || spell.equals("lumos")) || spell.equalsIgnoreCase("Lumos")) {
             if (useNormal(context, player)) {
                 setWorldTime(context, player, 1000);
             }
-        } else if (spell.equals("녹스") || spell.equalsIgnoreCase("Nox")) {
+        } else if ((spell.equals("\ub179\uc2a4") || spell.equals("nox")) || spell.equalsIgnoreCase("Nox")) {
             if (useNormal(context, player)) {
                 setWorldTime(context, player, 18000);
             }
-        } else if (spell.equals("봄바르다") || spell.equalsIgnoreCase("Bombarda")) {
+        } else if ((spell.equals("\ubd04\ubc14\ub974\ub2e4") || spell.equals("bombarda")) || spell.equalsIgnoreCase("Bombarda")) {
             if (useNormal(context, player)) {
                 createExplosion(context, player, targetLocation(player, 5), 1.0F, false, true);
             }
-        } else if (spell.equals("스투페파이") || spell.equalsIgnoreCase("Stupefy")) {
+        } else if ((spell.equals("\uc2a4\ud22c\ud398\ud30c\uc774") || spell.equals("stupefy")) || spell.equalsIgnoreCase("Stupefy")) {
             List<Player> targets = nearbyPlayers(context, player, 10, false);
             if (targets.isEmpty()) {
-                sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+                sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
                 return;
             }
             if (useAdvanced(context, player)) {
@@ -101,20 +101,20 @@ final class HarryAbility extends BaseAbility {
                     }
                 }
             }
-        } else if (spell.equals("익스펙토 패트로눔") || spell.equalsIgnoreCase("Expecto Patronum")) {
+        } else if ((spell.equals("\uc775\uc2a4\ud399\ud1a0 \ud328\ud2b8\ub85c\ub214") || spell.equals("expecto patronum")) || spell.equalsIgnoreCase("Expecto Patronum")) {
             if (useAdvanced(context, player) && rollChance(harry ? 3 : 2, 4)) {
                 invincible = true;
                 feedback.cue(context, player, kr.newgodwar.ability.feedback.EffectCue.GUARD);
-                laterCleanup(context, 5, "보호 주문 종료", "보호 주문 종료", () -> invincible = false);
+                laterCleanup(context, 5, "Mantra perlindungan berakhir", "Mantra perlindungan berakhir", () -> invincible = false);
             }
-        } else if (spell.equals("엑스펠리아무스") || spell.equalsIgnoreCase("Expelliarmus")) {
+        } else if ((spell.equals("\uc5d1\uc2a4\ud3a0\ub9ac\uc544\ubb34\uc2a4") || spell.equals("expelliarmus")) || spell.equalsIgnoreCase("Expelliarmus")) {
             Player target = targetPlayerInSight(context, player, 20, false);
             if (target != null && useAdvanced(context, player) && rollPercent(harry ? 25 : 20)) {
                 boolean equipped = hasEquipment(target);
                 dropHeldAndArmor(target);
                 if (equipped) feedback.cue(context, target, kr.newgodwar.ability.feedback.EffectCue.ITEM);
             }
-        } else if (spell.equals("아바다 케다브라") || spell.equalsIgnoreCase("Avada Kedavra")) {
+        } else if ((spell.equals("\uc544\ubc14\ub2e4 \ucf00\ub2e4\ube0c\ub77c") || spell.equals("avada kedavra")) || spell.equalsIgnoreCase("Avada Kedavra")) {
             Player target = targetPlayerInSight(context, player, 20, false);
             if (target != null && useAdvanced(context, player) && rollPercent(harry ? 20 : 15)) {
                 lethalDamage(context, target, player);

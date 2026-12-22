@@ -141,29 +141,29 @@ public final class AbilityRegressionProbe extends JavaPlugin {
             ability.clearCooldowns();
             messages.clear();
             link("EnemyPlayer");
-            require(stones == 95 && !connected() && mentions("이미 연결"), "An active link must not be replaced or charged again");
+            require(stones == 95 && !connected() && mentions("sudah terhubung"), "An active link must not be replaced or charged again");
             expire();
             require(removedSigns == 1, "Expired link did not remove its sign");
             getLogger().info("PASS voodoo: trimmed exact name, resource/cooldown, protected click, pulse interval, duplicate and expiry");
 
-            reset(); reject("", "첫 줄");
-            reset(); reject("Enemy", "정확한 이름");
-            reset(); reject("MissingPlayer", "찾을 수 없");
-            reset(); enemyOnline = false; reject("EnemyPlayer", "찾을 수 없");
-            reset(); reject("Caster", "참가 중인 적");
-            reset(); teams.put(enemy.getUniqueId(), GodTeam.RED); reject("EnemyPlayer", "참가 중인 적");
-            reset(); teams.remove(enemy.getUniqueId()); reject("EnemyPlayer", "참가 중인 적");
+            reset(); reject("", "baris pertama");
+            reset(); reject("Enemy", "nama yang tepat");
+            reset(); reject("MissingPlayer", "tidak ditemukan");
+            reset(); enemyOnline = false; reject("EnemyPlayer", "tidak ditemukan");
+            reset(); reject("Caster", "musuh yang sedang ikut");
+            reset(); teams.put(enemy.getUniqueId(), GodTeam.RED); reject("EnemyPlayer", "musuh yang sedang ikut");
+            reset(); teams.remove(enemy.getUniqueId()); reject("EnemyPlayer", "musuh yang sedang ikut");
             reset();
             Set<UUID> observers = (Set<UUID>) field(GameManager.class, "observers").get(game);
             observers.add(enemy.getUniqueId());
-            try { reject("EnemyPlayer", "관전자"); } finally { observers.remove(enemy.getUniqueId()); }
+            try { reject("EnemyPlayer", "observer"); } finally { observers.remove(enemy.getUniqueId()); }
             reset();
             Set<GodTeam> eliminated = (Set<GodTeam>) field(GameManager.class, "eliminatedTeams").get(game);
             eliminated.add(GodTeam.BLUE);
-            try { reject("EnemyPlayer", "탈락자"); } finally { eliminated.remove(GodTeam.BLUE); }
+            try { reject("EnemyPlayer", "tereliminasi"); } finally { eliminated.remove(GodTeam.BLUE); }
             reset(); enemyWorld = proxy(World.class, (p, m, a) -> defaultValue(m.getReturnType()));
-            reject("EnemyPlayer", "같은 월드");
-            reset(); protectCombat(); reject("EnemyPlayer", "킬타임");
+            reject("EnemyPlayer", "world yang sama");
+            reset(); protectCombat(); reject("EnemyPlayer", "kill time");
             reset(); protectCombat(); core.getConfig().set("game.killtime-mode", "core-only");
             link("EnemyPlayer");
             require(connected(), "Core-only killtime must still allow player abilities");
@@ -173,7 +173,7 @@ public final class AbilityRegressionProbe extends JavaPlugin {
             Bukkit.getPluginManager().callEvent(cancelled);
             require(!connected() && stones == 100, "Cancelled sign edits must not activate an ability");
             reset(); stones = 4; link("EnemyPlayer");
-            require(stones == 4 && !connected() && mentions("부족"), "Insufficient resources must be explained without charging");
+            require(stones == 4 && !connected() && mentions("kurang"), "Insufficient resources must be explained without charging");
             getLogger().info("PASS voodoo: empty/partial/missing/offline/self/ally/outsider/observer/eliminated/world/killtime/resource failures");
 
             reset(); link("EnemyPlayer");
@@ -190,12 +190,12 @@ public final class AbilityRegressionProbe extends JavaPlugin {
             reset();
             TargetAbility targeted = new TargetAbility();
             targeted.setTarget(context, caster, "Enemy");
-            require(targeted.resolved() == null && mentions("정확한 이름"), "Command targeting accepted a partial name");
+            require(targeted.resolved() == null && mentions("nama yang tepat"), "Command targeting accepted a partial name");
             targeted.setTarget(context, caster, " enemyplayer ");
             require(targeted.resolved() == enemy, "Command targeting rejected a trimmed exact name");
             messages.clear();
             protectCombat();
-            require(targeted.validated(context) == null && mentions("킬타임"), "Targeted abilities silently fail during killtime");
+            require(targeted.validated(context) == null && mentions("kill time"), "Targeted abilities silently fail during killtime");
             getLogger().info("PASS shared targets: exact names, whitespace and killtime explanation; voodoo revalidation and cleanup");
             checksRealSignVariants();
         } finally {
@@ -231,7 +231,7 @@ public final class AbilityRegressionProbe extends JavaPlugin {
                     heldItem = new ItemStack(material, 1);
                     PlayerInteractEvent ready = new PlayerInteractEvent(caster, Action.LEFT_CLICK_AIR, heldItem, null, BlockFace.SELF);
                     Bukkit.getPluginManager().callEvent(ready);
-                    require(mentions("사용 할 수"), name + " was not recognized in the player's hand");
+                    require(mentions("bisa dipakai"), name + " was not recognized in the player's hand");
                 }
                 // Reflective call avoids the fixture's own legacy material translation.
                 Block.class.getMethod("setType", Material.class, boolean.class).invoke(sign, material, false);
@@ -247,7 +247,7 @@ public final class AbilityRegressionProbe extends JavaPlugin {
                 stones = 4;
                 BlockPlaceEvent placement = new BlockPlaceEvent(sign, sign.getState(), sign.getRelative(BlockFace.DOWN), null, caster, true);
                 Bukkit.getPluginManager().callEvent(placement);
-                require(placement.isCancelled() && mentions("부족"), name + " bypassed the placement resource check");
+                require(placement.isCancelled() && mentions("kurang"), name + " bypassed the placement resource check");
                 getLogger().info("PASS real sign variant: " + name);
             }
         } finally {
@@ -299,7 +299,7 @@ public final class AbilityRegressionProbe extends JavaPlugin {
         for (Runnable task : tasks) task.run();
     }
 
-    private boolean connected() { return mentions("연결시켰습니다"); }
+    private boolean connected() { return mentions("menghubungkan"); }
     private boolean mentions(String text) { for (String message : messages) if (message.contains(text)) return true; return false; }
     private void reject(String name, String reason) {
         link(name);

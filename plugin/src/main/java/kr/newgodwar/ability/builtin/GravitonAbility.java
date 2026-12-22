@@ -17,13 +17,13 @@ import java.util.List;
 import static kr.newgodwar.ability.feedback.ModelParts.*;
 
 @AbilityInfo(
-    id = "graviton", name = "중력술사",
-    description = "공간에 중력핵을 만들고 인력과 반발력으로 적의 위치를 조절합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 16블록 안의 바라보는 위치에 반경 5블록 중력핵을 4초 동안 만듭니다. 0.5초마다 공중의 적까지 중심으로 당깁니다.",
+    id = "graviton", name = "Graviton",
+    description = "Membuat inti gravitasi di ruang dan mengatur posisi musuh dengan tarikan dan tolakan.",
+    normalSkill = "Klik kiri Blaze Rod: Membuat inti gravitasi radius 5 blok selama 4 detik di lokasi yang kamu lihat dalam 16 blok. Setiap 0,5 detik, musuh termasuk yang di udara ditarik ke pusat.",
     normalStoneCost = 14, normalCooldownSeconds = 35,
-    advancedSkill = "블레이즈 막대기 우클릭: 현재 위치에 1초의 예고 후 반경 6블록 반발장을 폭발시켜 피해 5를 주고 적을 밀쳐냅니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Setelah peringatan 1 detik, meledakkan medan tolak radius 6 blok di posisimu, memberi damage 5 dan mendorong musuh.",
     advancedStoneCost = 26, advancedCooldownSeconds = 80,
-    passiveSkill = "중력장은 지형을 바꾸지 않으며 범위 밖으로 벗어나면 영향을 받지 않습니다.",
+    passiveSkill = "Medan gravitasi tidak mengubah medan dan tidak berpengaruh jika kamu keluar dari jangkauan.",
     grade = AbilityGrade.A
 )
 final class GravitonAbility extends TransientAbility {
@@ -40,7 +40,7 @@ final class GravitonAbility extends TransientAbility {
     @Override
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (wellActive) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "이미 중력장이 유지 중입니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Medan gravitasi sedang aktif.");
             return;
         }
         Location center = targetLocation(player, 16).add(0.5D, 1.0D, 0.5D);
@@ -55,7 +55,7 @@ final class GravitonAbility extends TransientAbility {
                     Vector pull = center.toVector().subtract(target.getLocation().toVector());
                     if (pull.lengthSquared() < 0.25D) continue;
                     target.setVelocity(pull.normalize().multiply(0.35D));
-                    feedback.affected(context, target, "중력장 · 중심으로 끌려갑니다", true);
+                    feedback.affected(context, target, "Medan gravitasi · tertarik ke pusat", true);
                 }
             }, i * 10L);
         }

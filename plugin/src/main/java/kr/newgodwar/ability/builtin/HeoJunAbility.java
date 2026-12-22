@@ -16,15 +16,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "heojun",
-    name = "허준",
-    description = "동의보감으로 치명적인 상태 이상을 씻어내고 아군을 크게 회복합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 12블록 안에서 바라보는 아군의 체력을 4 회복하고 해로운 효과를 없앱니다. 웅크린 채 사용하면 자신을 치료합니다.",
+    name = "Heo Jun",
+    description = "Menghapus status buruk yang fatal dengan Donguibogam dan memulihkan sekutu dalam jumlah besar.",
+    normalSkill = "Klik kiri Blaze Rod: Memulihkan 4 HP sekutu yang kamu lihat dalam 12 blok dan menghapus efek buruk. Jika sambil sneak, kamu menyembuhkan diri sendiri.",
     normalStoneCost = 8,
     normalCooldownSeconds = 25,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 반경 10블록 아군을 완전히 회복하고 해로운 효과를 없앤 뒤 흡수 II·재생 II 12초, 저항 10초를 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Memulihkan penuh dirimu dan sekutu radius 10 blok, menghapus efek buruk, lalu memberi Absorption II dan Regeneration II 12 detik serta Resistance 10 detik.",
     advancedStoneCost = 64,
     advancedCooldownSeconds = 320,
-    passiveSkill = "독과 위더 피해를 무시하고 받는 회복량이 35% 늘어납니다.",
+    passiveSkill = "Kebal damage Poison dan Wither, dan pemulihan yang diterima naik 35%.",
     grade = AbilityGrade.S
 )
 final class HeoJunAbility extends BaseAbility {
@@ -46,7 +46,7 @@ final class HeoJunAbility extends BaseAbility {
         }
         restoreHealthApplied(context, target, 4.0D);
         cleanse(target);
-        feedback.notice(context, target, "동의보감 · 회복 / 해로운 효과 해제", false, true);
+        feedback.notice(context, target, "Donguibogam · Pulih / Hapus efek buruk", false, true);
     }
 
     @Override
@@ -62,9 +62,9 @@ final class HeoJunAbility extends BaseAbility {
             effect(context, target, "ABSORPTION", "ABSORPTION", 12, 1);
             effect(context, target, PotionEffectType.REGENERATION, 12, 1);
             effect(context, target, "RESISTANCE", "DAMAGE_RESISTANCE", 10, 0);
-            feedback.notice(context, target, "대처방 · 완전 회복 / 정화 / 보호", false, true);
+            feedback.notice(context, target, "Daecheobang · Pulih penuh / Pemurnian / Perlindungan", false, true);
         }
-        player.sendMessage(ChatColor.GREEN + "동의보감의 대처방이 아군을 살렸습니다.");
+        player.sendMessage(ChatColor.GREEN + "Daecheobang dari Donguibogam menyelamatkan sekutumu.");
     }
 
     @Override

@@ -14,13 +14,13 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import java.util.List;
 
 @AbilityInfo(
-    id = "hephaestus", name = "헤파이토스",
-    description = "열기로 무기를 강화하거나, 남은 열기로 몸을 지킵니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 8초 동안 검과 도끼의 다음 3회 근접 공격에 피해 2를 추가하는 화로 열기를 얻습니다.",
+    id = "hephaestus", name = "Hephaestus",
+    description = "Memperkuat senjata dengan panas, atau melindungi tubuh dengan sisa panasnya.",
+    normalSkill = "Klik kiri Blaze Rod: Mendapat panas tungku selama 8 detik yang menambah damage 2 pada 3 serangan jarak dekat berikutnya dengan pedang dan kapak.",
     normalStoneCost = 10, normalCooldownSeconds = 30,
-    advancedSkill = "블레이즈 막대기 우클릭: 남은 열기를 모두 소비해 6초간 흡수를 얻습니다. 열기 1개마다 추가 체력 4를 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Menghabiskan semua sisa panas untuk mendapat Absorption selama 6 detik. Setiap 1 panas memberi tambahan HP 4.",
     advancedStoneCost = 16, advancedCooldownSeconds = 60,
-    passiveSkill = "화염 피해를 무시하지만 익사 피해를 2배로 받습니다. 열기는 공격 강화와 방어구 담금질 중 선택해 사용합니다.",
+    passiveSkill = "Kebal damage api, tetapi damage tenggelam menjadi 2 kali lipat. Panas dipakai untuk memperkuat serangan atau menempa armor.",
     grade = AbilityGrade.A
 )
 final class HephaestusAbility extends TransientAbility {
@@ -48,7 +48,7 @@ final class HephaestusAbility extends TransientAbility {
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (heat == 0) {
-            sendAbilityMessage(context, player, "failure", "먼저 화로에서 열기를 얻으세요.");
+            sendAbilityMessage(context, player, "failure", "Dapatkan panas dari tungku dulu.");
             return;
         }
         if (!useAdvanced(context, player)) return;
@@ -83,7 +83,7 @@ final class HephaestusAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        if (heat > 0) lines.add("화로 열기 · " + heat + "/3");
+        if (heat > 0) lines.add("Panas Tungku · " + heat + "/3");
         return lines;
     }
 

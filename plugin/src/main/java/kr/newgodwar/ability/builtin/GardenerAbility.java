@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "gardener",
-    name = "정원사",
-    description = "나무를 캐서 얻은 꽃으로 건설용 목재를 보급합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 양귀비 3개를 소모해 참나무 판자 16개를 만들고 성급함 I 8초를 얻습니다. 조약돌은 들지 않습니다.",
+    name = "Gardener",
+    description = "Memasok kayu untuk membangun dari bunga hasil menebang pohon.",
+    normalSkill = "Klik kiri Blaze Rod: Memakai 3 Poppy untuk membuat 16 Oak Planks dan mendapat Haste I 8 detik. Tidak memakai Cobblestone.",
     normalStoneCost = 0,
     normalCooldownSeconds = 12,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "능력을 받으면 묘목 5개와 연두색 염료를 받습니다. 원목을 캘 때마다 양귀비 1개와 조약돌 1개가 추가로 떨어집니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat 5 Sapling dan Lime Dye. Setiap menebang Oak Log, 1 Poppy dan 1 Cobblestone tambahan akan jatuh.",
     grade = AbilityGrade.B
 )
 final class GardenerAbility extends BaseAbility {
@@ -49,7 +49,7 @@ final class GardenerAbility extends BaseAbility {
         if (!use(context, player, 1, material("POPPY", "RED_ROSE"), 3, context.ability().normalCooldownSeconds())) return;
         give(player, material("OAK_PLANKS", "WOOD"), 16);
         effect(context, player, "HASTE", "FAST_DIGGING", 8, 0);
-        feedback.progress(context, "목재 보급 · 참나무 판자 16개");
+        feedback.progress(context, "Pasokan kayu · 16 Oak Planks");
     }
 
     @Override

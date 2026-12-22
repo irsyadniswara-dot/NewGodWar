@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "apollon",
-    name = "아폴론",
-    description = "태양을 띄우고 밝은 곳의 플레이어를 장시간 불태웁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 시간을 낮으로 바꿉니다.",
+    name = "Apollo",
+    description = "Memunculkan matahari dan membakar pemain di tempat terang dalam waktu lama.",
+    normalSkill = "Blaze Rod klik kiri: mengubah waktu jadi siang.",
     normalStoneCost = 3,
     normalCooldownSeconds = 45,
-    advancedSkill = "블레이즈 막대기 우클릭: 낮으로 바꾸고 비를 그칩니다. 5초 뒤부터 30초 동안 2초마다 같은 월드에서 밝기 15인 곳의 적 전체를 불태웁니다. 거리 제한은 없고 끝나면 밤이 됩니다.",
+    advancedSkill = "Blaze Rod klik kanan: mengubah waktu jadi siang dan menghentikan hujan. Mulai 5 detik kemudian selama 30 detik, setiap 2 detik semua musuh di world yang sama yang berada di tempat dengan tingkat cahaya 15 akan dibakar. Tanpa batas jarak, dan setelah selesai malam tiba.",
     advancedStoneCost = 18,
     advancedCooldownSeconds = 110,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class ApollonAbility extends BaseAbility {
@@ -43,7 +43,7 @@ final class ApollonAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (useNormal(context, player)) {
             if (setWorldTime(context, player, 6000)) {
-                Bukkit.broadcastMessage(ChatColor.YELLOW + "태양의 신이 해를 띄웠습니다.");
+                Bukkit.broadcastMessage(ChatColor.YELLOW + "Dewa matahari memunculkan matahari.");
             }
         }
     }
@@ -59,7 +59,7 @@ final class ApollonAbility extends BaseAbility {
     }
 
     private void scorchPlayers(final AbilityPlayerContext context, final Player player) {
-        Bukkit.broadcastMessage(ChatColor.RED + "태양이 매우 뜨거워집니다.");
+        Bukkit.broadcastMessage(ChatColor.RED + "Matahari menjadi sangat panas.");
         final String playerName = player.getName();
         final int[] count = new int[] {15};
         final int[] taskId = new int[1];
@@ -76,7 +76,7 @@ final class ApollonAbility extends BaseAbility {
                     }
                 }
             } else {
-                Bukkit.broadcastMessage("태양이 힘을 잃었습니다.");
+                Bukkit.broadcastMessage("Matahari kehilangan kekuatannya.");
                 caster.getWorld().setTime(18000);
                 cancelScheduledTask(taskId[0]);
             }

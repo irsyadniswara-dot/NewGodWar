@@ -84,7 +84,7 @@ final class GuiRegressionChecks {
             "Left-click draw did not charge 32 and grant exactly one reward");
         require(name(inventory.getItem(10)).contains("32") && name(inventory.getItem(13)).contains("32"),
             "Draw did not refresh the balance and affordability");
-        require(name(inventory.getItem(16)).contains("받은 보상")
+        require(name(inventory.getItem(16)).contains("hadiah diterima")
                 && lore(inventory.getItem(16)).contains("GUI regression result"),
             "Recent result did not update after the draw");
         ItemStack result = inventory.getItem(16).clone();
@@ -130,7 +130,7 @@ final class GuiRegressionChecks {
         require(count(Material.COBBLESTONE) == 0 && count(Material.DIAMOND) == 4,
             "Second left-click did not charge the remaining cobblestone exactly once");
         require(inventory.getItem(13).getType() == Material.BARRIER
-                && lore(inventory.getItem(13)).contains("더 필요"), "Exhausted balance did not disable the draw affordance");
+                && lore(inventory.getItem(13)).contains("butuh lagi"), "Exhausted balance did not disable the draw affordance");
         click(13, ClickType.LEFT, InventoryAction.PICKUP_ALL);
         require(count(Material.COBBLESTONE) == 0 && count(Material.DIAMOND) == 4,
             "Unaffordable draw granted another reward");

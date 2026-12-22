@@ -18,15 +18,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "hades",
-    name = "하데스",
-    description = "공중 섬 아래 나락으로 적을 떨어뜨리고 죽으면 낮은 확률로 장비를 보존합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 2블록의 적·몹과 자신을 나락으로 떨어뜨립니다. 아군은 제외합니다.",
+    name = "Hades",
+    description = "Menjatuhkan musuh ke jurang di bawah pulau melayang, dan jika mati, ada kemungkinan kecil perlengkapan terjaga.",
+    normalSkill = "Klik kiri Blaze Rod: Menjatuhkan musuh, mob, dan dirimu dalam radius 2 blok ke jurang. Sekutu dikecualikan.",
     normalStoneCost = 30,
     normalCooldownSeconds = 150,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 4블록의 적·몹을 나락으로 떨어뜨립니다. 자신과 아군은 제외합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Menjatuhkan musuh dan mob dalam radius 4 blok ke jurang. Dirimu dan sekutu dikecualikan.",
     advancedStoneCost = 52,
     advancedCooldownSeconds = 240,
-    passiveSkill = "죽으면 25% 확률로 인벤토리와 방어구를 보존합니다.",
+    passiveSkill = "Jika mati, 25% kemungkinan inventory dan armor terjaga.",
     grade = AbilityGrade.S
 )
 final class HadesAbility extends BaseAbility {
@@ -96,7 +96,7 @@ final class HadesAbility extends BaseAbility {
             savedArmor = context.player().getInventory().getArmorContents();
             event.setKeepInventory(false);
             event.getDrops().clear();
-            context.player().sendMessage(ChatColor.DARK_PURPLE + "하데스의 권능으로 인벤토리가 보존되었습니다.");
+            context.player().sendMessage(ChatColor.DARK_PURPLE + "Inventory terjaga oleh kekuatan Hades.");
         }
     }
 
@@ -115,7 +115,7 @@ final class HadesAbility extends BaseAbility {
             restored = true;
         }
         if (restored) {
-            player.sendMessage(ChatColor.DARK_PURPLE + "보존된 인벤토리가 복원되었습니다.");
+            player.sendMessage(ChatColor.DARK_PURPLE + "Inventory yang terjaga telah dipulihkan.");
         }
     }
 }

@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "asclepius",
-    name = "아스클리피어스",
-    description = "자신 또는 주변 아군을 완전히 회복합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신을 완전히 회복합니다.",
+    name = "Asclepius",
+    description = "Memulihkan dirimu atau sekutu di sekitar sepenuhnya.",
+    normalSkill = "Blaze Rod klik kiri: memulihkan dirimu sepenuhnya.",
     normalStoneCost = 10,
     normalCooldownSeconds = 60,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 5블록 안의 다른 아군을 모두 완전히 회복합니다. 주변에 아군이 없으면 발동하지 않습니다.",
+    advancedSkill = "Blaze Rod klik kanan: memulihkan sepenuhnya semua sekutu lain dalam radius 5 blok. Tidak aktif jika tidak ada sekutu di sekitar.",
     advancedStoneCost = 15,
     advancedCooldownSeconds = 120,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class AsclepiusAbility extends BaseAbility {
@@ -45,7 +45,7 @@ final class AsclepiusAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (useNormal(context, player)) {
             heal(context, player);
-            feedback.notice(context, player, "완전 회복", false);
+            feedback.notice(context, player, "Pulih Penuh", false);
         }
     }
 
@@ -53,13 +53,13 @@ final class AsclepiusAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 5, true);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "사용 가능한 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dipakai.");
             return;
         }
         if (useAdvanced(context, player)) {
             for (Player target : targets) {
                 heal(context, target);
-                feedback.notice(context, target, "완전 회복", false);
+                feedback.notice(context, target, "Pulih Penuh", false);
             }
         }
     }

@@ -1,12 +1,12 @@
 package kr.newgodwar.ability.api;
 
 public enum AbilityGrade {
-    UNRATED("?", "미평가"),
-    S("S", "최상위"),
-    A("A", "강함"),
-    B("B", "보통"),
-    C("C", "약함"),
-    D("D", "낮음");
+    UNRATED("?", "Belum dinilai"),
+    S("S", "Teratas"),
+    A("A", "Kuat"),
+    B("B", "Sedang"),
+    C("C", "Lemah"),
+    D("D", "Rendah");
 
     private final String symbol;
     private final String label;

@@ -279,7 +279,7 @@ final class AbilityVarietyChecks {
         caster.held = new ItemStack(Material.IRON_SWORD);
         caster.held.setDurability((short) 70);
         org.bukkit.inventory.meta.ItemMeta meta = caster.held.getItemMeta();
-        meta.setDisplayName("수리 보존 검사"); meta.setLore(Arrays.asList("유지해야 하는 설명"));
+        meta.setDisplayName("Tes Pelestarian Perbaikan"); meta.setLore(Arrays.asList("Deskripsi yang harus dipertahankan"));
         caster.held.setItemMeta(meta);
         ally.armor[2] = new ItemStack(Material.IRON_CHESTPLATE);
         ally.armor[2].setDurability((short) 15);
@@ -288,18 +288,18 @@ final class AbilityVarietyChecks {
         require(caster.held.getDurability() == 30 && ally.armor[2].getDurability() == 0 && enemy.held.getDurability() == 70,
             "Reparo failed to repair/clamp allied equipment or repaired an enemy");
         require(caster.health == 10 && ally.health == 12 && enemy.health == 10, "Reparo healed health instead of repairing equipment");
-        require("수리 보존 검사".equals(caster.held.getItemMeta().getDisplayName()) && caster.held.getItemMeta().hasLore(),
+        require("Tes Pelestarian Perbaikan".equals(caster.held.getItemMeta().getDisplayName()) && caster.held.getItemMeta().hasLore(),
             "Reparo stripped item metadata");
         int stones = caster.stones;
         ability.onChatMessage(context, "Finite");
         require(caster.stones == stones, "Support spells did not share a cooldown");
         ability.clearCooldowns();
         ally.effects.put(PotionEffectType.POISON, new PotionEffect(PotionEffectType.POISON, 100, 0));
-        ability.onChatMessage(context, "피니테");
+        ability.onChatMessage(context, "finite");
         require(!ally.effects.containsKey(PotionEffectType.POISON), "Finite did not cleanse an ally");
         ability.onChatMessage(context, "Protego"); advance(1);
         require(!ally.effects.isEmpty() && enemy.effects.isEmpty(), "Protego protected enemies or missed allies");
-        stones = caster.stones; ability.clearCooldowns(); ability.onChatMessage(context, "프로테고");
+        stones = caster.stones; ability.clearCooldowns(); ability.onChatMessage(context, "protego");
         require(caster.stones == stones, "Existing shield was stacked/charged");
         ally.effects.clear(); ally.location.setX(20); advance(20);
         require(ally.effects.isEmpty(), "Protego followed an ally outside its fixed circle");
@@ -884,18 +884,18 @@ final class AbilityVarietyChecks {
         icon.setAccessible(true);
         AbilityGui gui = new AbilityGui(core, core.abilities());
         ItemStack readyIcon = (ItemStack) icon.invoke(gui, caster.player, context.ability(), 1);
-        require(readyIcon.getItemMeta().getLore().toString().contains("쿨타임 대기 없음")
-            && !readyIcon.getItemMeta().getDisplayName().contains("사용 완료"), "Unused single-use skill was disabled");
+        require(readyIcon.getItemMeta().getLore().toString().contains("Tanpa cooldown")
+            && !readyIcon.getItemMeta().getDisplayName().contains("Sudah dipakai"), "Unused single-use skill was disabled");
         left();
         require(ability.isSkillConsumed(1) && core.abilities().isSkillConsumed(caster.player, 1)
             && !ability.isSkillConsumed(2) && caster.stones == 168 && !ability.activeTimerLines().isEmpty(),
             "Successful single-use activation lost its state, cost, or delayed effect");
-        require(caster.messages.toString().contains("사용 완료"), "Single-use consumption was not announced");
+        require(caster.messages.toString().contains("Sudah dipakai"), "Single-use consumption was not announced");
         ItemStack usedIcon = (ItemStack) icon.invoke(gui, caster.player, context.ability(), 1);
         String lore = ChatColor.stripColor(usedIcon.getItemMeta().getLore().toString());
         String sidebar = ChatColor.stripColor((String) status.invoke(core.game(), caster.player, context.ability(), 1));
-        require(usedIcon.getItemMeta().getDisplayName().contains("사용 완료") && lore.contains("이번 게임에서 이미 사용했어요")
-            && !lore.contains("쿨타임 대기 없음") && !lore.contains("더 필요해요") && sidebar.contains("재사용 불가"),
+        require(usedIcon.getItemMeta().getDisplayName().contains("Sudah dipakai") && lore.contains("Sudah dipakai di game ini")
+            && !lore.contains("Tanpa cooldown") && !lore.contains("butuh lagi") && sidebar.contains("tidak bisa dipakai ulang"),
             "Consumed skill still appeared ready or resource-limited in the GUI/sidebar");
         // Read native materials: the legacy API bridge maps both colors back to STAINED_GLASS.
         Method nativeType = ItemStack.class.getMethod("getType");
@@ -904,9 +904,9 @@ final class AbilityVarietyChecks {
         int pending = tasks.size();
         caster.messages.clear(); left(); left();
         require(caster.stones == 168 && tasks.size() == pending && caster.messages.size() == 1
-            && caster.messages.get(0).contains("이미 사용한 일회용"), "Repeat clicks charged, recast, or failed silently/spammed");
+            && caster.messages.get(0).contains("skill sekali pakai yang sudah dipakai"), "Repeat clicks charged, recast, or failed silently/spammed");
         caster.messages.clear(); ability.onCountdownTick(context);
-        require(!caster.messages.toString().contains("다시 사용 가능"), "Consumed skill announced cooldown readiness");
+        require(!caster.messages.toString().contains("bisa dipakai lagi"), "Consumed skill announced cooldown readiness");
         advance(60);
         require(caster.health == 0 && tasks.isEmpty(), "Consuming the skill cancelled its intended explosion/death");
         caster.health = 20;
@@ -927,10 +927,10 @@ final class AbilityVarietyChecks {
         ability = assignments.get(caster.id).ability();
         caster.messages.clear(); left();
         require(ability.isSkillConsumed(1) && caster.stones == 168 && tasks.isEmpty()
-            && caster.messages.toString().contains("이미 사용한 일회용"), "Restored session allowed single-use replay");
+            && caster.messages.toString().contains("skill sekali pakai yang sudah dipakai"), "Restored session allowed single-use replay");
         teams.remove(caster.id);
         require(core.abilities().isSkillConsumed(caster.player, 1)
-            && ((String) status.invoke(core.game(), caster.player, context.ability(), 1)).contains("사용 완료"),
+            && ((String) status.invoke(core.game(), caster.player, context.ability(), 1)).contains("Sudah dipakai"),
             "Inactive participant lost the consumed-skill display");
         reset("regression_single_use"); left();
         require(ability.isSkillConsumed(1) && caster.stones == 168, "A fresh ability session did not reset its charge");
@@ -939,13 +939,13 @@ final class AbilityVarietyChecks {
         core.getLogger().info("PASS single-use skill: failed/successful casts, disabled GUI/sidebar, repeat feedback, delayed effect, respawn, cooldown resets, URF and session recovery");
     }
 
-    @AbilityInfo(id = "regression_single_use", name = "일회용 검사", description = "애드온 일회용 계약 검사",
-        normalSkill = "좌클릭: 일회용 발동", normalStoneCost = 32, advancedSkill = "없음", enabledByDefault = false)
+    @AbilityInfo(id = "regression_single_use", name = "Tes Sekali Pakai", description = "Tes kontrak add-on sekali pakai",
+        normalSkill = "Klik kiri: aktifkan sekali pakai", normalStoneCost = 32, advancedSkill = "tiada", enabledByDefault = false)
     public static final class SingleUseProbe extends BaseAbility {
         @Override protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
             if (!useNormal(context, player)) return;
             consumeSkill(context, 1);
-            later(context, 3, "검사", "일회용 검사", () -> player.setHealth(0));
+            later(context, 3, "tes", "Tes Sekali Pakai", () -> player.setHealth(0));
         }
     }
 

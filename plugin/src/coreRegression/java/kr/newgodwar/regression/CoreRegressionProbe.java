@@ -150,7 +150,7 @@ public final class CoreRegressionProbe extends JavaPlugin {
             invoke(game, "validateStartSettings", new Class<?>[0]);
             throw new AssertionError("Legacy duplicate config accepted");
         } catch (InvocationTargetException ex) {
-            require(ex.getCause() instanceof IllegalStateException && ex.getCause().getMessage().contains("중복"),
+            require(ex.getCause() instanceof IllegalStateException && ex.getCause().getMessage().contains("duplikat"),
                 "Wrong duplicate validation failure: " + ex.getCause());
         }
         getLogger().info("PASS duplicate temples: registration and legacy config validation");
