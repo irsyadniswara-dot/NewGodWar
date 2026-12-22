@@ -43,7 +43,7 @@ game:
   ability-tick-interval-seconds: 1
   killtime-bossbar: false
   killtime-seconds: 300
-  # player-combat: 유저 간 피해 차단, core-only: 유저 전투는 허용하고 코어 파괴만 차단
+  # player-combat: blokir damage antar pemain, core-only: pertarungan pemain diizinkan, hanya penghancuran core yang diblokir
   killtime-mode: player-combat
   urf:
     enabled: false
@@ -114,18 +114,18 @@ abilities:
       sha1: ''
     enabled: true
     particles: true
-    # 지원되는 Display API에서는 실체 오브젝트, 미지원/예산 초과 시 파티클로 자동 전환
+    # Memakai objek nyata jika Display API didukung; otomatis beralih ke partikel jika tidak didukung/melebihi batas
     objects: true
-    # 능력 세션별 오브젝트 조각 수 (전체 서버 상한 256, 설정 상한 96)
+    # Jumlah potongan objek per sesi kemampuan (batas server 256, batas pengaturan 96)
     object-limit: 48
-    # 행동별 등장/동작/소멸, 투사체 궤적과 비행 잔상 (false면 행동 디자인은 정지 형태)
+    # Animasi muncul/bergerak/hilang per aksi, lintasan proyektil dan jejak terbang (jika false, desain aksi tampil statis)
     animations: true
     sounds: true
     action-bar: true
   messages:
-    # 기본: 실패·재사용·충전/모드·중요 버프·효과 시작/종료는 짧게 표시합니다.
-    # 반복 발동/패시브/초 단위 카운트다운은 생략합니다. false면 상세 안내를 표시합니다.
-    # 능력 발동 타이틀은 사용하지 않습니다.
+    # Default: kegagalan, pemakaian ulang, charge/mode, buff penting, dan awal/akhir efek ditampilkan singkat.
+    # Aktivasi berulang/pasif/hitung mundur per detik dilewati. Jika false, panduan lengkap ditampilkan.
+    # Title saat kemampuan aktif tidak digunakan.
     compact: true
     enabled: true
     success: true
@@ -149,28 +149,28 @@ gambling:
       - chance: 5
         material: DIAMOND
         amount: 3
-        message: "&b다이아몬드 3개 당첨!"
+        message: "&bMenang 3 Diamond!"
       - chance: 15
         material: OAK_LOG
         legacy-material: LOG
         amount: 3
-        message: "&6원목 3개 당첨!"
+        message: "&6Menang 3 Oak Log!"
       - chance: 15
         material: BLAZE_ROD
         amount: 1
-        message: "&6블레이즈 막대기 1개를 받았어요."
+        message: "&6Kamu mendapat 1 Blaze Rod."
       - chance: 45
         material: IRON_INGOT
         amount: 3
-        message: "철괴 3개를 받았어요."
+        message: "Kamu mendapat 3 Iron Ingot."
       - chance: 19
         material: IRON_INGOT
         amount: 4
-        message: "철괴 4개를 받았어요."
+        message: "Kamu mendapat 4 Iron Ingot."
       - chance: 1
         material: DIAMOND
         amount: 22
-        message: "&b대박! 다이아몬드 22개 당첨!"
+        message: "&bJackpot! Menang 22 Diamond!"
 scoreboard:
   enabled: true
   team-prefixes: true
@@ -187,15 +187,15 @@ tips:
     interval-seconds: 180
     repeat: true
   lines:
-    - "&e막대기 3개&7를 가로·세로·대각선으로 놓으면 &6블레이즈 막대기&7가 돼요."
-    - "&b/a&7에서 내 능력의 사용법과 쿨타임을 볼 수 있어요."
-    - "&7능력이 마음에 들면 &b/gw yes&7, 다시 뽑으려면 &b/gw no&7를 입력하세요."
-    - "&7대상을 정하는 능력은 먼저 &b/x <닉네임>&7을 입력하세요."
-    - "&b/gw abilities&7에서 다른 능력도 구경해 보세요."
-    - "&7우리 팀의 다이아 심장이 깨지면 팀이 탈락해요. 심장을 지켜 주세요!"
-    - "&7우르프가 켜져 있으면 능력을 더 자주 쓸 수 있어요."
-    - "&b/도박&7에서 조약돌로 아이템을 뽑아 보세요."
-    - "&b/tc&7로 팀 채팅을 켜고 끌 수 있어요."
+    - "&e3 Stick&7 yang disusun horizontal, vertikal, atau diagonal menjadi &6Blaze Rod&7."
+    - "&7Lihat cara pakai dan cooldown kemampuanmu di &b/a&7."
+    - "&7Kalau suka kemampuanmu, ketik &b/gw yes&7. Mau acak ulang? Ketik &b/gw no&7."
+    - "&7Untuk kemampuan berbasis target, ketik dulu &b/x <nama pemain>&7."
+    - "&7Lihat kemampuan lain di &b/gw abilities&7."
+    - "&7Kalau Jantung Diamond timmu hancur, timmu tereliminasi. Jaga baik-baik!"
+    - "&7Kalau URF aktif, kamu bisa memakai kemampuan lebih sering."
+    - "&7Coba tarik item dengan Cobblestone di &b/judi&7."
+    - "&7Nyalakan atau matikan chat tim dengan &b/tc&7."
 
 gamerules:
   enabled: true
@@ -213,24 +213,24 @@ gamerules:
 teams:
   red:
     enabled: true
-    display-name: "빨강"
+    display-name: "Merah"
     color: RED
   blue:
     enabled: true
-    display-name: "파랑"
+    display-name: "Biru"
     color: BLUE
   green:
     enabled: true
-    display-name: "초록"
+    display-name: "Hijau"
     color: GREEN
 
 spawns: {}
 
 messages:
-  prefix: "&6[신들의 전쟁]&r "
-  game-start: "&e전쟁이 시작되었습니다. 각 팀의 신전을 지키고 적의 다이아 심장을 파괴하세요."
-  game-stop: "&c전쟁이 종료되었습니다."
-  team-eliminated: "&c{team} 팀의 다이아 심장이 파괴되었습니다."
-  team-eliminated-kick: "&c{team} 팀이 탈락했습니다."
-  winner: "&a{team} 팀이 신들의 전쟁에서 승리했습니다!"
-  draw: "&e모든 팀의 심장이 파괴되어 무승부로 종료합니다."
+  prefix: "&6[Perang Dewa]&r "
+  game-start: "&ePerang dimulai! Jaga kuil timmu dan hancurkan Jantung Diamond musuh."
+  game-stop: "&cPerang telah berakhir."
+  team-eliminated: "&cJantung Diamond tim {team} telah hancur."
+  team-eliminated-kick: "&cTim {team} tereliminasi."
+  winner: "&aTim {team} memenangkan Perang Dewa!"
+  draw: "&eSemua jantung tim hancur. Game berakhir seri."

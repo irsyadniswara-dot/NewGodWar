@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "zeus",
-    name = "제우스",
-    description = "번개를 내리고 번개/폭발 피해를 무시합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 50블록 안의 바라보는 위치에 번개를 내립니다.",
+    name = "Zeus",
+    description = "Menurunkan petir dan mengabaikan damage petir/ledakan.",
+    normalSkill = "Blaze Rod klik kiri: menyambar petir ke lokasi yang kamu lihat dalam 50 blok.",
     normalStoneCost = 15,
     normalCooldownSeconds = 90,
-    advancedSkill = "블레이즈 막대기 우클릭: 30블록 안의 바라보는 위치 주변(반경 5블록)에 번개를 5번 내립니다.",
+    advancedSkill = "Blaze Rod klik kanan: menyambar petir 5 kali di sekitar lokasi yang kamu lihat dalam 30 blok (radius 5 blok).",
     advancedStoneCost = 25,
     advancedCooldownSeconds = 150,
-    passiveSkill = "번개 피해와 TNT·크리퍼 같은 엔티티 폭발 피해를 무시합니다.",
+    passiveSkill = "Mengabaikan damage petir dan damage ledakan entity seperti TNT dan Creeper.",
     grade = AbilityGrade.S
 )
 final class ZeusAbility extends BaseAbility {
@@ -66,7 +66,7 @@ final class ZeusAbility extends BaseAbility {
         if (cause == EntityDamageEvent.DamageCause.LIGHTNING || cause == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION) {
             event.setCancelled(true);
             context.player().setFireTicks(0);
-            feedback.passive(context, "번개 / 폭발 피해 면역");
+            feedback.passive(context, "Kebal damage petir / ledakan");
         }
     }
 }

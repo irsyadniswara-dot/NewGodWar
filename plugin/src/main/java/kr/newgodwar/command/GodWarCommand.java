@@ -93,7 +93,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         if (themachyLabel && GodTeam.parse(args[0]) != null) {
             if (!sender.hasPermission("newgodwar.admin")) {
-                plugin.messages().send(sender, "&c권한이 없습니다.");
+                plugin.messages().send(sender, "&cKamu tidak punya izin.");
                 return true;
             }
             join(sender, prependSubcommand("join", args));
@@ -120,13 +120,13 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (requiresAdmin(sub) && !sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return true;
         }
 
         if (sub.equals("autoteam")) {
             gameManager.autoBalance();
-            plugin.messages().send(sender, "&a온라인 플레이어를 자동으로 팀 배정했습니다.");
+            plugin.messages().send(sender, "&aPemain online ditempatkan ke tim secara otomatis.");
             return true;
         }
         if (sub.equals("join")) {
@@ -184,7 +184,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 if (args.length == 2) page = Integer.parseInt(args[1]);
                 if (page < 1) throw new NumberFormatException();
             } catch (NumberFormatException ex) {
-                plugin.messages().send(sender, "&e/gw tips [페이지] &7처럼 입력하세요. 페이지는 1부터 시작해요.");
+                plugin.messages().send(sender, "&e/gw tips [halaman] &7seperti ini. Halaman mulai dari 1.");
                 return true;
             }
             GameTips.send(sender, plugin, page);
@@ -308,8 +308,8 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             boolean removedTajjaRewards = plugin.removeLegacyTajjaGamblingRewards();
             gameManager.reloadSettings();
             plugin.messages().send(sender, repairedTips || removedTajjaRewards
-                ? "&a설정을 다시 불러왔습니다. 오래된 설정도 함께 정리했습니다."
-                : "&a설정을 다시 불러왔습니다.");
+                ? "&aKonfigurasi dimuat ulang. Konfigurasi lama juga dibersihkan."
+                : "&aKonfigurasi dimuat ulang.");
             return true;
         }
         if (sub.equals("update")) {
@@ -321,7 +321,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        plugin.messages().send(sender, "&c알 수 없는 명령어입니다. /" + PRIMARY_COMMAND_LABEL + " help");
+        plugin.messages().send(sender, "&cPerintah tidak dikenal. /" + PRIMARY_COMMAND_LABEL + " help");
         return true;
     }
 
@@ -346,7 +346,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean isHelpToken(String token) {
-        return token.equalsIgnoreCase("help") || token.equalsIgnoreCase("h") || token.equals("?") || token.equals("도움말");
+        return token.equalsIgnoreCase("help") || token.equalsIgnoreCase("h") || token.equals("?") || (token.equals("\ub3c4\uc6c0\ub9d0") || token.equals("bantuan"));
     }
 
     private void groupHelp(CommandSender sender, CommandTree.Group group, String path) {
@@ -356,28 +356,28 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void status(CommandSender sender) {
         sender.sendMessage("");
         line(sender);
-        sender.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + " NewGodWar 상태");
-        sender.sendMessage(ChatColor.GRAY + "  상태       " + ChatColor.YELLOW + gameManager.state());
-        sender.sendMessage(ChatColor.GRAY + "  진행 시간  " + ChatColor.YELLOW + runningElapsedText());
-        sender.sendMessage(ChatColor.GRAY + "  버전       " + ChatColor.YELLOW + plugin.versionSupport().minecraftVersion());
-        sender.sendMessage(ChatColor.GRAY + "  팀킬       " + state(plugin.getConfig().getBoolean("game.friendly-fire", false)));
-        sender.sendMessage(ChatColor.GRAY + "  우르프     " + urfStatus());
-        sender.sendMessage(ChatColor.GRAY + "  선택 맵    " + selectedMapStatus());
-        sender.sendMessage(ChatColor.GRAY + "  재추첨     " + ChatColor.YELLOW
-            + plugin.getConfig().getInt("game.ability-reroll-count", 1) + "회"
-            + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + "자동 Skip "
-            + ChatColor.YELLOW + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + "초");
-        sender.sendMessage(ChatColor.GRAY + "  종료 공개  " + state(plugin.getConfig().getBoolean("game.reveal-abilities-on-end", true)));
-        sender.sendMessage(ChatColor.GRAY + "  게임룰     " + state(plugin.getConfig().getBoolean("gamerules.enabled", true)));
-        sender.sendMessage(ChatColor.GRAY + "  플러그인   " + ChatColor.YELLOW + plugin.getDescription().getVersion() + updateStatusSuffix());
-        sender.sendMessage(ChatColor.GRAY + "  블랙리스트 " + ChatColor.YELLOW + abilityManager.blacklistedAbilityIds().size() + ChatColor.GRAY + "개");
-        sender.sendMessage(ChatColor.GRAY + "  원문       " + gameManager.statusLine());
+        sender.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + " Status NewGodWar");
+        sender.sendMessage(ChatColor.GRAY + "  Status       " + ChatColor.YELLOW + gameManager.state());
+        sender.sendMessage(ChatColor.GRAY + "  Durasi       " + ChatColor.YELLOW + runningElapsedText());
+        sender.sendMessage(ChatColor.GRAY + "  Versi        " + ChatColor.YELLOW + plugin.versionSupport().minecraftVersion());
+        sender.sendMessage(ChatColor.GRAY + "  Friendly fire" + state(plugin.getConfig().getBoolean("game.friendly-fire", false)));
+        sender.sendMessage(ChatColor.GRAY + "  URF          " + urfStatus());
+        sender.sendMessage(ChatColor.GRAY + "  Map dipilih  " + selectedMapStatus());
+        sender.sendMessage(ChatColor.GRAY + "  Reroll       " + ChatColor.YELLOW
+            + plugin.getConfig().getInt("game.ability-reroll-count", 1) + " kali"
+            + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + "Skip otomatis "
+            + ChatColor.YELLOW + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + " detik");
+        sender.sendMessage(ChatColor.GRAY + "  Ungkap akhir " + state(plugin.getConfig().getBoolean("game.reveal-abilities-on-end", true)));
+        sender.sendMessage(ChatColor.GRAY + "  Gamerule     " + state(plugin.getConfig().getBoolean("gamerules.enabled", true)));
+        sender.sendMessage(ChatColor.GRAY + "  Plugin       " + ChatColor.YELLOW + plugin.getDescription().getVersion() + updateStatusSuffix());
+        sender.sendMessage(ChatColor.GRAY + "  Blacklist    " + ChatColor.YELLOW + abilityManager.blacklistedAbilityIds().size() + ChatColor.GRAY + " buah");
+        sender.sendMessage(ChatColor.GRAY + "  Mentah       " + gameManager.statusLine());
         line(sender);
     }
 
     private String runningElapsedText() {
         if (!gameManager.isRunning()) {
-            return "진행 중 아님";
+            return "Tidak berjalan";
         }
         return formatSeconds(gameManager.runningElapsedSeconds());
     }
@@ -397,17 +397,17 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     }
 
     private String state(boolean enabled) {
-        return enabled ? ChatColor.GREEN + "켜짐" : ChatColor.RED + "꺼짐";
+        return enabled ? ChatColor.GREEN + "aktif" : ChatColor.RED + "mati";
     }
 
     private String urfStatus() {
-        return state(abilityManager.urfEnabled()) + ChatColor.GRAY + " / 쿨타임 감소 "
+        return state(abilityManager.urfEnabled()) + ChatColor.GRAY + " / Pengurangan cooldown "
             + ChatColor.YELLOW + abilityManager.urfCooldownPercent() + "%";
     }
 
     private String selectedMapStatus() {
         String map = selectedMapName();
-        return map == null ? ChatColor.RED + "미선택" : ChatColor.AQUA + map;
+        return map == null ? ChatColor.RED + "Belum dipilih" : ChatColor.AQUA + map;
     }
 
     private String updateStatusSuffix() {
@@ -415,81 +415,81 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (info == null || info.errorMessage() != null || !info.updateAvailable()) {
             return "";
         }
-        String suffix = ChatColor.GRAY + " | 최신 " + ChatColor.GREEN + info.latestVersion();
+        String suffix = ChatColor.GRAY + " | Terbaru " + ChatColor.GREEN + info.latestVersion();
         if (info.downloadedFile() != null) {
-            suffix += ChatColor.GRAY + " | 재시작 대기";
+            suffix += ChatColor.GRAY + " | Menunggu restart";
         }
         return suffix;
     }
 
     private void rerolls(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            plugin.messages().send(sender, "&e/gw rerolls <횟수>");
-            plugin.messages().send(sender, "&7현재 능력 재추첨 가능 횟수: &f"
-                + plugin.getConfig().getInt("game.ability-reroll-count", 1) + "회");
+            plugin.messages().send(sender, "&e/gw rerolls <jumlah>");
+            plugin.messages().send(sender, "&7Jumlah reroll kemampuan saat ini: &f"
+                + plugin.getConfig().getInt("game.ability-reroll-count", 1) + " kali");
             return;
         }
         Integer count = parseWholeNumber(args[1]);
         if (count == null || count.intValue() < 0) {
-            plugin.messages().send(sender, "&c횟수는 0 이상의 숫자여야 합니다.");
+            plugin.messages().send(sender, "&cJumlah harus berupa angka 0 atau lebih.");
             return;
         }
         plugin.getConfig().set("game.ability-reroll-count", Math.min(100, count.intValue()));
         plugin.saveConfig();
-        plugin.messages().send(sender, "&a능력 재추첨 가능 횟수를 &f"
-            + plugin.getConfig().getInt("game.ability-reroll-count", 1) + "회&a로 설정했습니다.");
+        plugin.messages().send(sender, "&aJumlah reroll kemampuan diatur menjadi &f"
+            + plugin.getConfig().getInt("game.ability-reroll-count", 1) + " kali&a.");
     }
 
     private void skipSeconds(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            plugin.messages().send(sender, "&e/gw skipseconds <초>");
-            plugin.messages().send(sender, "&7현재 능력 확정 자동/관리자 skip 초: &f"
-                + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + "초");
+            plugin.messages().send(sender, "&e/gw skipseconds <detik>");
+            plugin.messages().send(sender, "&7Detik skip otomatis/admin untuk konfirmasi kemampuan saat ini: &f"
+                + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + " detik");
             return;
         }
         Integer seconds = parseWholeNumber(args[1]);
         if (seconds == null || seconds.intValue() < 0) {
-            plugin.messages().send(sender, "&c초는 0 이상의 숫자여야 합니다.");
+            plugin.messages().send(sender, "&cDetik harus berupa angka 0 atau lebih.");
             return;
         }
         plugin.getConfig().set("game.skip-ready-countdown-seconds", Math.min(600, seconds.intValue()));
         plugin.saveConfig();
-        plugin.messages().send(sender, "&a능력 확정 자동/관리자 skip 초를 &f"
-            + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + "초&a로 설정했습니다.");
+        plugin.messages().send(sender, "&aDetik skip otomatis/admin untuk konfirmasi kemampuan diatur menjadi &f"
+            + plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5) + " detik&a.");
     }
 
     private void pickaxe(CommandSender sender, String[] args) {
         if (args.length < 2 || args[1].equalsIgnoreCase("status") || args[1].equalsIgnoreCase("list")
-            || args[1].equalsIgnoreCase("상태") || args[1].equalsIgnoreCase("목록")) {
+            || (args[1].equalsIgnoreCase("\uc0c1\ud0dc") || args[1].equalsIgnoreCase("status")) || (args[1].equalsIgnoreCase("\ubaa9\ub85d") || args[1].equalsIgnoreCase("daftar"))) {
             pickaxeStatus(sender);
             return;
         }
         PickaxeUnlockTarget target = pickaxeUnlockTarget(args[1]);
         if (target == null) {
-            plugin.messages().send(sender, "&c곡괭이는 wooden, stone, iron, diamond, all 중 하나여야 합니다.");
+            plugin.messages().send(sender, "&cPickaxe harus salah satu dari wooden, stone, iron, diamond, all.");
             return;
         }
         if (args.length < 3) {
-            plugin.messages().send(sender, "&e/gw pickaxe <wooden|stone|iron|diamond|all> <open|off|분>");
+            plugin.messages().send(sender, "&e/gw pickaxe <wooden|stone|iron|diamond|all> <open|off|menit>");
             return;
         }
         Integer seconds = parsePickaxeUnlockSeconds(args[2]);
         if (seconds == null) {
-            plugin.messages().send(sender, "&c시간은 open, off, 0 이상의 분 또는 초로 입력하세요. 예: open, off, 10, 300초");
+            plugin.messages().send(sender, "&cWaktu harus open, off, atau menit/detik 0 atau lebih. Contoh: open, off, 10, 300detik");
             return;
         }
         for (PickaxeUnlockTarget selected : pickaxeUnlockTargets(target)) {
             plugin.getConfig().set(selected.path, seconds.intValue());
         }
         plugin.saveConfig();
-        plugin.messages().send(sender, "&a곡괭이 허용 시간을 변경했습니다: &f"
+        plugin.messages().send(sender, "&aWaktu izin pickaxe diubah: &f"
             + pickaxeTargetLabel(target) + " &7-> &f" + pickaxeUnlockText(seconds.intValue()));
         pickaxeStatus(sender);
     }
 
     private void pickaxeStatus(CommandSender sender) {
-        plugin.messages().send(sender, "&e/gw pickaxe 상태");
-        plugin.messages().send(sender, "&7진행 시간: &f" + runningElapsedText());
+        plugin.messages().send(sender, "&e/gw pickaxe status");
+        plugin.messages().send(sender, "&7Waktu berjalan: &f" + runningElapsedText());
         for (PickaxeUnlockTarget target : pickaxeUnlockTargets(PickaxeUnlockTarget.ALL)) {
             int seconds = plugin.getConfig().getInt(target.path, -1);
             plugin.messages().send(sender, "&7" + target.label + ": &f" + pickaxeUnlockStateText(seconds));
@@ -501,7 +501,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (args.length > secondsIndex) {
             seconds = parseWholeNumber(args[secondsIndex]);
             if (seconds == null || seconds.intValue() < 0) {
-                plugin.messages().send(sender, "&c초는 0 이상의 숫자여야 합니다.");
+                plugin.messages().send(sender, "&cDetik harus berupa angka 0 atau lebih.");
                 return;
             }
         }
@@ -510,73 +510,73 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             : Math.min(600, seconds.intValue());
         int skipped = gameManager.skipAbilitySelection(countdown);
         Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.YELLOW
-            + "능력 확정 대기를 종료했습니다. 대상: " + skipped + "명, 시작까지 " + countdown + "초");
+            + "Penantian konfirmasi kemampuan diakhiri. Target: " + skipped + " orang, mulai dalam " + countdown + " detik");
     }
 
     private void join(CommandSender sender, String[] args) {
         if (!sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         if (args.length < 3) {
             plugin.messages().send(sender, "&e/gw join <team> <player>");
-            plugin.messages().send(sender, "&7가능한 팀: &f" + teamUsage());
+            plugin.messages().send(sender, "&7Tim yang tersedia: &f" + teamUsage());
             return;
         }
         GodTeam team = GodTeam.parse(args[1]);
         if (team == null) {
-            plugin.messages().send(sender, "&c팀은 " + teamUsage() + " 중 하나여야 합니다.");
+            plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ".");
             return;
         }
         if (!gameManager.isTeamEnabled(team)) {
-            plugin.messages().send(sender, "&c비활성화된 팀에는 배정할 수 없습니다.");
+            plugin.messages().send(sender, "&cTidak bisa ditempatkan ke tim yang dinonaktifkan.");
             return;
         }
         Player target = Bukkit.getPlayer(args[2]);
         if (target == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         if (gameManager.isRunning()) {
             try {
                 AbilityDefinition ability = gameManager.joinMidGame(target, team);
-                plugin.messages().send(sender, "&a" + target.getName() + " 님이 " + teamName(team)
-                    + " 팀으로 중간 참여했습니다. 능력: &f" + ability.name());
+                plugin.messages().send(sender, "&a" + target.getName() + " bergabung ke tim " + teamName(team)
+                    + " di tengah game. Kemampuan: &f" + ability.name());
             } catch (IllegalStateException ex) {
                 plugin.messages().send(sender, "&c" + ex.getMessage());
             }
             return;
         }
         gameManager.assign(target, team);
-        plugin.messages().send(sender, "&a" + target.getName() + " 님을 " + teamName(team) + " 팀으로 배정했습니다.");
+        plugin.messages().send(sender, "&a" + target.getName() + " ditempatkan di tim " + teamName(team) + ".");
     }
 
     private void changeTeam(CommandSender sender, String[] args) {
         if (!sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         if (args.length < 3) {
             plugin.messages().send(sender, "&e/gw changeteam <player> <team>");
-            plugin.messages().send(sender, "&7또는: &f/gw changeteam <team> <player>");
-            plugin.messages().send(sender, "&7가능한 팀: &f" + teamUsage());
+            plugin.messages().send(sender, "&7Atau: &f/gw changeteam <team> <player>");
+            plugin.messages().send(sender, "&7Tim yang tersedia: &f" + teamUsage());
             return;
         }
         GodTeam firstTeam = GodTeam.parse(args[1]);
         GodTeam team = firstTeam == null ? GodTeam.parse(args[2]) : firstTeam;
         Player target = Bukkit.getPlayer(firstTeam == null ? args[1] : args[2]);
         if (team == null) {
-            plugin.messages().send(sender, "&c팀은 " + teamUsage() + " 중 하나여야 합니다.");
+            plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ".");
             return;
         }
         if (target == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         try {
             gameManager.changeTeam(target, team);
-            plugin.messages().send(sender, "&a" + target.getName() + " 님의 팀을 "
-                + teamName(team) + " 팀으로 변경했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + " dipindahkan ke tim "
+                + teamName(team) + ".");
         } catch (IllegalStateException ex) {
             plugin.messages().send(sender, "&c" + ex.getMessage());
         }
@@ -584,7 +584,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void midJoin(CommandSender sender, String[] args) {
         if (!sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         if (args.length < 2) {
@@ -594,25 +594,25 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         Player player = Bukkit.getPlayer(args[1]);
         GodTeam team = null;
         if (player == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         if (args.length >= 3) {
             if (!isTeamOrAuto(args[2])) {
-                plugin.messages().send(sender, "&c팀은 " + teamUsage() + ", auto 중 하나여야 합니다.");
+                plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ", auto.");
                 return;
             }
             team = GodTeam.parse(args[2]);
             if (team != null && !gameManager.isTeamEnabled(team)) {
-                plugin.messages().send(sender, "&c비활성화된 팀에는 중간 참여할 수 없습니다.");
+                plugin.messages().send(sender, "&cTidak bisa bergabung di tengah game ke tim yang dinonaktifkan.");
                 return;
             }
         }
         try {
             AbilityDefinition ability = gameManager.joinMidGame(player, team);
-            plugin.messages().send(sender, "&a" + player.getName() + " 님이 "
-                + (team == null ? "&f자동 팀" : teamName(team) + " 팀")
-                + "으로 중간 참여했습니다. 능력: &f" + ability.name());
+            plugin.messages().send(sender, "&a" + player.getName() + " bergabung ke tim "
+                + (team == null ? "&fTim otomatis" : teamName(team) + " ")
+                + " bergabung di tengah game. Kemampuan: &f" + ability.name());
         } catch (IllegalStateException ex) {
             plugin.messages().send(sender, "&c" + ex.getMessage());
         }
@@ -620,7 +620,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void leave(CommandSender sender, String[] args) {
         if (!sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         if (args.length < 2) {
@@ -629,76 +629,76 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         Player target = Bukkit.getPlayer(args[1]);
         if (target == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         gameManager.leave(target);
-        plugin.messages().send(sender, "&a" + target.getName() + " 님의 팀 배정을 해제했습니다.");
+        plugin.messages().send(sender, "&a" + target.getName() + ": penempatan tim dibatalkan.");
     }
 
     private void setTemple(CommandSender sender, String[] args) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (args.length < 2) {
             plugin.messages().send(sender, "&e/gw settemple <team>");
-            plugin.messages().send(sender, "&7가능한 팀: &f" + teamUsage());
+            plugin.messages().send(sender, "&7Tim yang tersedia: &f" + teamUsage());
             return;
         }
         GodTeam team = GodTeam.parse(args[1]);
         if (team == null) {
-            plugin.messages().send(sender, "&c팀은 " + teamUsage() + " 중 하나여야 합니다.");
+            plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ".");
             return;
         }
         Block block = BukkitCompat.getTargetBlock(player, 8);
         if (block == null || block.getType() != Material.DIAMOND_BLOCK) {
-            plugin.messages().send(sender, "&c바라보는 블록이 다이아몬드 블록이어야 합니다.");
+            plugin.messages().send(sender, "&cBlok yang kamu lihat harus Diamond Block.");
             return;
         }
         if (gameManager.setTemple(team, block)) {
-            plugin.messages().send(sender, "&a" + teamName(team) + " 팀의 다이아 심장을 등록했습니다.");
+            plugin.messages().send(sender, "&a" + teamName(team) + " - Jantung Diamond tim berhasil didaftarkan.");
         } else {
-            plugin.messages().send(sender, "&c이미 다른 팀의 심장으로 등록된 블록입니다. 다른 다이아몬드 블록을 선택하세요.");
+            plugin.messages().send(sender, "&cBlok ini sudah terdaftar sebagai jantung tim lain. Pilih Diamond Block lain.");
         }
     }
 
     private void setSpawn(CommandSender sender, String[] args) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (args.length < 2) {
             plugin.messages().send(sender, "&e/gw setspawn <team>");
-            plugin.messages().send(sender, "&7가능한 팀: &f" + teamUsage());
+            plugin.messages().send(sender, "&7Tim yang tersedia: &f" + teamUsage());
             return;
         }
         GodTeam team = GodTeam.parse(args[1]);
         if (team == null) {
-            plugin.messages().send(sender, "&c팀은 " + teamUsage() + " 중 하나여야 합니다.");
+            plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ".");
             return;
         }
         gameManager.setSpawn(team, player.getLocation());
-        plugin.messages().send(sender, "&a현재 위치를 " + teamName(team) + " 팀 스폰으로 등록했습니다.");
+        plugin.messages().send(sender, "&aLokasi saat ini didaftarkan sebagai spawn tim " + teamName(team) + ".");
     }
 
     private void setLobby(CommandSender sender) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (gameManager.setLobby(player.getLocation())) {
-            plugin.messages().send(sender, "&a현재 위치를 접속/게임 종료 로비로 등록했습니다.");
+            plugin.messages().send(sender, "&aLokasi saat ini didaftarkan sebagai lobby untuk login/akhir game.");
         }
     }
 
     private void urf(CommandSender sender, String[] args) {
         if (args.length < 2) {
             plugin.messages().send(sender, "&e/gw urf <on|off|toggle|20%>");
-            plugin.messages().send(sender, "&7현재 우르프: " + urfStatus());
+            plugin.messages().send(sender, "&7URF saat ini: " + urfStatus());
             return;
         }
 
@@ -714,7 +714,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             plugin.saveConfig();
         } else {
             String percentText = value;
-            if ((value.equalsIgnoreCase("percent") || value.equalsIgnoreCase("rate") || value.equalsIgnoreCase("배율"))
+            if ((value.equalsIgnoreCase("percent") || value.equalsIgnoreCase("rate") || (value.equalsIgnoreCase("\ubc30\uc728") || value.equalsIgnoreCase("rasio")))
                 && args.length >= 3) {
                 percentText = args[2];
             }
@@ -727,7 +727,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
 
         gameManager.refreshAllPlayerDisplays();
-        plugin.messages().send(sender, "&a우르프 설정: " + urfStatus());
+        plugin.messages().send(sender, "&aPengaturan URF: " + urfStatus());
     }
 
     private void start(CommandSender sender) {
@@ -740,74 +740,74 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void dummy(CommandSender sender, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage("§c플레이어만 더미를 소환하거나 제거할 수 있습니다.");
+            sender.sendMessage("§cHanya pemain yang bisa memanggil atau menghapus dummy.");
             return;
         }
         String action = args.length == 1 ? "spawn" : args[1].toLowerCase(Locale.ROOT);
         Player player = (Player) sender;
-        if ((action.equals("team") || action.equals("팀") || action.equals("move") || action.equals("이동")
-            || action.equals("reset") || action.equals("초기화")) && configureDummy(player, action, args)) return;
-        if (args.length > 2 || !(action.equals("spawn") || action.equals("소환") || action.equals("remove") || action.equals("제거"))) {
-            sender.sendMessage("§e/gw dummy §7— 내 앞에 타깃 더미 소환 (기존 더미 교체)");
-            sender.sendMessage("§e/gw dummy team <ally|enemy|팀> §7— 아군 / 적군 / 지정 팀");
-            sender.sendMessage("§e/gw dummy move <on|off> §7— 끌어당김·밀치기 허용 / 고정");
-            sender.sendMessage("§e/gw dummy reset §7— 체력·피해 기록·상태 효과 초기화");
-            sender.sendMessage("§e/gw dummy remove §7— 내가 소환한 더미 제거");
+        if ((action.equals("team") || (action.equals("\ud300") || action.equals("tim")) || action.equals("move") || (action.equals("\uc774\ub3d9") || action.equals("pindah"))
+            || action.equals("reset") || (action.equals("\ucd08\uae30\ud654") || action.equals("reset"))) && configureDummy(player, action, args)) return;
+        if (args.length > 2 || !(action.equals("spawn") || (action.equals("\uc18c\ud658") || action.equals("panggil")) || action.equals("remove") || (action.equals("\uc81c\uac70") || action.equals("hapus")))) {
+            sender.sendMessage("§e/gw dummy §7— Panggil dummy target di depanmu (ganti dummy lama)");
+            sender.sendMessage("§e/gw dummy team <ally|enemy|tim> §7— Sekutu / musuh / tim tertentu");
+            sender.sendMessage("§e/gw dummy move <on|off> §7— Izinkan tarik/dorong / diam di tempat");
+            sender.sendMessage("§e/gw dummy reset §7— Reset HP, riwayat damage, dan efek status");
+            sender.sendMessage("§e/gw dummy remove §7— Hapus dummy yang kamu panggil");
             return;
         }
-        if (action.equals("remove") || action.equals("제거")) {
-            sender.sendMessage(plugin.trainingDummies().remove(player.getUniqueId()) ? "§a내 테스트 더미를 제거했습니다." : "§e소환한 테스트 더미가 없습니다.");
+        if (action.equals("remove") || (action.equals("\uc81c\uac70") || action.equals("hapus"))) {
+            sender.sendMessage(plugin.trainingDummies().remove(player.getUniqueId()) ? "§aDummy tesmu dihapus." : "§eKamu belum memanggil dummy tes.");
             return;
         }
         try {
             Player target = plugin.trainingDummies().spawn(player);
-            sender.sendMessage("§a플레이어형 테스트 더미를 소환했습니다. §f" + target.getName());
-            HelpChat.send(sender, "§b/x " + target.getName() + " §7— 더미를 능력 타깃으로 지정", "/x " + target.getName(), "클릭하면 타깃 지정 명령을 입력합니다.", false);
-            sender.sendMessage("§7체력·피해는 머리 위에 표시됩니다. 5초간 피해가 없으면 체력이 회복됩니다.");
-            sender.sendMessage("§7팀: /gw dummy team ally|enemy · 이동: /gw dummy move on|off · 초기화: /gw dummy reset");
+            sender.sendMessage("§aDummy tes bergaya pemain dipanggil. §f" + target.getName());
+            HelpChat.send(sender, "§b/x " + target.getName() + " §7— Jadikan dummy sebagai target kemampuan", "/x " + target.getName(), "Klik untuk mengisi perintah penentuan target.", false);
+            sender.sendMessage("§7HP dan damage ditampilkan di atas kepala. HP pulih jika tidak ada damage selama 5 detik.");
+            sender.sendMessage("§7Tim: /gw dummy team ally|enemy · Gerak: /gw dummy move on|off · Reset: /gw dummy reset");
         } catch (IllegalStateException ex) {
             sender.sendMessage("§c" + ex.getMessage());
         } catch (ReflectiveOperationException | RuntimeException ex) {
             plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not spawn a training dummy", ex);
-            sender.sendMessage("§c이 서버에서 플레이어형 더미를 생성하지 못했습니다. 서버 로그를 확인해주세요.");
+            sender.sendMessage("§cGagal membuat dummy bergaya pemain di server ini. Cek log server.");
         }
     }
 
     private boolean configureDummy(Player player, String action, String[] args) {
-        boolean reset = action.equals("reset") || action.equals("초기화");
+        boolean reset = action.equals("reset") || (action.equals("\ucd08\uae30\ud654") || action.equals("reset"));
         if (args.length != (reset ? 2 : 3)) return false;
         kr.newgodwar.game.TrainingDummyEntity dummy = plugin.trainingDummies().ownedBy(player);
         if (dummy == null) {
-            player.sendMessage("§e먼저 /gw dummy로 더미를 소환해주세요.");
+            player.sendMessage("§eSpawn dummy dulu dengan /gw dummy.");
             return true;
         }
         if (reset) {
             dummy.reset();
-            player.sendMessage("§a더미의 체력·피해 기록·상태 효과를 초기화했습니다.");
-        } else if (action.equals("move") || action.equals("이동")) {
+            player.sendMessage("§aHP, riwayat damage, dan efek status dummy telah direset.");
+        } else if (action.equals("move") || (action.equals("\uc774\ub3d9") || action.equals("pindah"))) {
             String value = args[2].toLowerCase(Locale.ROOT);
             if (!(value.equals("on") || value.equals("off"))) return false;
             dummy.movable(value.equals("on"));
-            player.sendMessage(value.equals("on") ? "§a더미가 끌어당김·밀치기에 반응합니다." : "§a더미를 현재 위치에 고정했습니다.");
+            player.sendMessage(value.equals("on") ? "§aDummy bereaksi terhadap tarikan dan dorongan." : "§aDummy dikunci di lokasi saat ini.");
         } else {
             String value = args[2].toLowerCase(Locale.ROOT);
             GodTeam team;
-            if (value.equals("enemy") || value.equals("적군")) team = null;
-            else if (value.equals("ally") || value.equals("아군")) {
+            if (value.equals("enemy") || (value.equals("\uc801\uad70") || value.equals("musuh"))) team = null;
+            else if (value.equals("ally") || (value.equals("\uc544\uad70") || value.equals("sekutu"))) {
                 team = plugin.game().teamOf(player);
                 if (team == null) {
-                    player.sendMessage("§e내 팀을 먼저 배정하거나 /gw dummy team <팀>으로 지정해주세요.");
+                    player.sendMessage("§eAtur timmu dulu atau tentukan dengan /gw dummy team <tim>.");
                     return true;
                 }
             } else {
                 team = GodTeam.parse(value);
                 if (team == null || !plugin.game().isTeamEnabled(team)) {
-                    player.sendMessage("§c활성화된 팀 이름 또는 ally / enemy를 입력해주세요.");
+                    player.sendMessage("§cMasukkan nama tim aktif atau ally / enemy.");
                     return true;
                 }
             }
             dummy.team(team);
-            player.sendMessage("§a더미의 팀 판정: " + (team == null ? "§c모두의 적" : team.coloredName()));
+            player.sendMessage("§aPenilaian tim dummy: " + (team == null ? "§cMusuh semua orang" : team.coloredName()));
         }
         return true;
     }
@@ -815,20 +815,20 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void test(CommandSender sender, String[] args) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         AbilityDefinition ability = null;
         if (args.length >= 2) {
             ability = abilityByToken(args[1]);
             if (ability == null) {
-                plugin.messages().send(sender, "&c능력을 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cKemampuan tidak ditemukan.");
                 return;
             }
         }
         try {
             AbilityDefinition assigned = gameManager.startTest(player, ability);
-            plugin.messages().send(sender, "&a테스트 모드를 시작했습니다. 능력: &f" + assigned.name()
+            plugin.messages().send(sender, "&aMode tes dimulai. Kemampuan: &f" + assigned.name()
                 + ChatColor.GRAY + " (" + assigned.id() + ")");
         } catch (IllegalStateException ex) {
             plugin.messages().send(sender, "&c" + ex.getMessage());
@@ -838,11 +838,11 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void ability(CommandSender sender, String[] args) {
         Player target = args.length >= 2 ? Bukkit.getPlayer(args[1]) : asPlayer(sender);
         if (target == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         if (!canViewAbility(sender, target)) {
-            plugin.messages().send(sender, "&c상대 팀 플레이어의 능력은 볼 수 없습니다.");
+            plugin.messages().send(sender, "&cKemampuan pemain tim lawan tidak bisa dilihat.");
             return;
         }
         Player viewer = asPlayer(sender);
@@ -852,11 +852,11 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         AbilityDefinition ability = abilityManager.get(target);
         if (ability == null) {
-            plugin.messages().send(sender, "&e" + target.getName() + " 님은 아직 능력이 없습니다.");
+            plugin.messages().send(sender, "&e" + target.getName() + " belum punya kemampuan.");
             return;
         }
-        plugin.messages().send(sender, "&a" + target.getName() + " 님의 능력: " + ability.name()
-            + ChatColor.GRAY + " | 등급 " + ChatColor.YELLOW + ability.gradeText()
+        plugin.messages().send(sender, "&a" + target.getName() + " - Kemampuan: " + ability.name()
+            + ChatColor.GRAY + " | Tier " + ChatColor.YELLOW + ability.gradeText()
             + ChatColor.GRAY + " - " + ability.description());
     }
 
@@ -878,7 +878,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void abilityShortcut(CommandSender sender) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         abilityGui.openCurrent(player, player);
@@ -889,7 +889,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (args.length >= 2) {
             team = GodTeam.parse(args[1]);
             if (team == null) {
-                plugin.messages().send(sender, "&c팀은 " + teamUsage() + " 중 하나여야 합니다.");
+                plugin.messages().send(sender, "&cTim harus salah satu dari " + teamUsage() + ".");
                 return;
             }
         } else {
@@ -899,7 +899,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (team == null) {
-            plugin.messages().send(sender, "&e소속 팀이 없습니다.");
+            plugin.messages().send(sender, "&eKamu tidak punya tim.");
             return;
         }
         sender.sendMessage(ChatColor.GREEN + "======  " + teamName(team) + ChatColor.GREEN + "  ======");
@@ -911,46 +911,46 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (count == 0) {
-            plugin.messages().send(sender, "&e해당 팀에 온라인 팀원이 없습니다.");
+            plugin.messages().send(sender, "&eTidak ada anggota tim yang online di tim itu.");
         }
     }
 
     private void confirmAbility(CommandSender sender) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (gameManager.confirmAbility(player)) {
             AbilityDefinition ability = abilityManager.get(player);
-            plugin.messages().send(sender, "&a능력을 확정했습니다: &f" + (ability == null ? "없음" : ability.name()));
-            Bukkit.broadcastMessage(ChatColor.DARK_AQUA + player.getName() + ChatColor.WHITE + " 님께서 능력을 확정하셨습니다.");
+            plugin.messages().send(sender, "&aKemampuan dikonfirmasi: &f" + (ability == null ? "tiada" : ability.name()));
+            Bukkit.broadcastMessage(ChatColor.DARK_AQUA + player.getName() + ChatColor.WHITE + " telah mengonfirmasi kemampuannya.");
             gameManager.completeAbilitySelectionIfReady();
             return;
         }
-        plugin.messages().send(sender, "&e현재 확정할 능력이 없습니다.");
+        plugin.messages().send(sender, "&eTidak ada kemampuan untuk dikonfirmasi saat ini.");
     }
 
     private void rerollAbility(CommandSender sender) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         AbilityDefinition ability = gameManager.rerollAbility(player);
         if (ability == null) {
-            plugin.messages().send(sender, "&e현재 다시 뽑을 능력이 없습니다.");
+            plugin.messages().send(sender, "&eTidak ada kemampuan untuk di-reroll saat ini.");
             return;
         }
         int remaining = gameManager.remainingAbilityRerolls(player);
-        plugin.messages().send(sender, "&a능력을 새로 뽑았습니다: &f" + ability.name()
-            + ChatColor.GRAY + " | 남은 재추첨: " + ChatColor.YELLOW + remaining + "회");
+        plugin.messages().send(sender, "&aKemampuan baru didapat: &f" + ability.name()
+            + ChatColor.GRAY + " | Sisa reroll: " + ChatColor.YELLOW + remaining + " kali");
         if (remaining <= 0) {
-            Bukkit.broadcastMessage(ChatColor.DARK_AQUA + player.getName() + ChatColor.WHITE + " 님께서 능력을 확정하셨습니다.");
+            Bukkit.broadcastMessage(ChatColor.DARK_AQUA + player.getName() + ChatColor.WHITE + " telah mengonfirmasi kemampuannya.");
             gameManager.completeAbilitySelectionIfReady();
         } else {
             Bukkit.broadcastMessage(ChatColor.DARK_AQUA + player.getName() + ChatColor.WHITE
-                + " 님께서 능력을 다시 뽑았습니다. 남은 재추첨: " + ChatColor.YELLOW + remaining + "회");
+                + " telah mereroll kemampuan. Sisa reroll: " + ChatColor.YELLOW + remaining + " kali");
         }
     }
 
@@ -960,58 +960,58 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return;
         }
         String targetName = args.length == 2 ? args[1] : "self";
-        if (targetName.equalsIgnoreCase("all") || targetName.equals("전체") || targetName.equals("*")) {
+        if (targetName.equalsIgnoreCase("all") || (targetName.equals("\uc804\uccb4") || targetName.equals("semua")) || targetName.equals("*")) {
             abilityManager.clearAllCooldowns();
             gameManager.refreshAllPlayerDisplays();
-            plugin.messages().send(sender, "&a모든 능력 쿨타임을 초기화했습니다.");
+            plugin.messages().send(sender, "&aSemua cooldown kemampuan direset.");
             return;
         }
-        boolean self = targetName.equalsIgnoreCase("self") || targetName.equals("본인");
+        boolean self = targetName.equalsIgnoreCase("self") || (targetName.equals("\ubcf8\uc778") || targetName.equals("diri"));
         Player target = self ? asPlayer(sender) : Bukkit.getPlayerExact(targetName);
         if (target == null) {
             plugin.messages().send(sender, self
-                ? "&e콘솔에서는 대상을 지정하세요: /gw ability cooldown reset <player|all>"
-                : "&c대상 플레이어를 찾을 수 없습니다: " + targetName);
+                ? "&eDi konsol, tentukan target: /gw ability cooldown reset <player|all>"
+                : "&cPemain target tidak ditemukan: " + targetName);
             return;
         }
         abilityManager.clearCooldowns(target);
         gameManager.refreshPlayerDisplay(target);
-        plugin.messages().send(sender, "&a" + target.getName() + " 님의 능력 쿨타임을 초기화했습니다.");
+        plugin.messages().send(sender, "&a" + target.getName() + ": cooldown kemampuan direset.");
     }
 
     private void listAssignedAbilities(CommandSender sender, String query) {
         List<AssignedAbilityView> assigned = assignedAbilityViews(query);
         if (assigned.isEmpty()) {
-            plugin.messages().send(sender, hasQuery(query) ? "&e검색 결과에 맞는 배정 능력이 없습니다." : "&e능력이 있는 플레이어가 없습니다.");
+            plugin.messages().send(sender, hasQuery(query) ? "&eTidak ada kemampuan terpasang yang cocok dengan pencarian." : "&eTidak ada pemain yang punya kemampuan.");
             return;
         }
 
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "배정된 능력"
-            + (hasQuery(query) ? ChatColor.GRAY + " | 검색: " + ChatColor.WHITE + query : ""));
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "Kemampuan terpasang"
+            + (hasQuery(query) ? ChatColor.GRAY + " | Cari: " + ChatColor.WHITE + query : ""));
         for (AssignedAbilityView view : assigned) {
             sender.sendMessage(ChatColor.WHITE + view.playerName + ChatColor.GRAY + " : "
                 + ChatColor.YELLOW + view.ability.name() + ChatColor.DARK_GRAY + " (" + view.ability.id() + ")"
-                + ChatColor.GRAY + " | 등급 " + ChatColor.YELLOW + view.ability.grade().symbol()
-                + (view.online ? "" : ChatColor.DARK_GRAY + " [오프라인]"));
+                + ChatColor.GRAY + " | Tier " + ChatColor.YELLOW + view.ability.grade().symbol()
+                + (view.online ? "" : ChatColor.DARK_GRAY + " [Offline]"));
         }
     }
 
     private void listParticipants(CommandSender sender, String query) {
         List<ParticipantView> participants = participantViews(query);
         if (participants.isEmpty()) {
-            plugin.messages().send(sender, hasQuery(query) ? "&e검색 결과에 맞는 참가자가 없습니다." : "&e참가자가 없습니다.");
+            plugin.messages().send(sender, hasQuery(query) ? "&eTidak ada peserta yang cocok dengan pencarian." : "&eTidak ada peserta.");
             return;
         }
 
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "참가자 / 능력 현황"
-            + (hasQuery(query) ? ChatColor.GRAY + " | 검색: " + ChatColor.WHITE + query : ""));
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "Peserta / Status kemampuan"
+            + (hasQuery(query) ? ChatColor.GRAY + " | Cari: " + ChatColor.WHITE + query : ""));
         int total = 0;
         for (GodTeam team : GodTeam.values()) {
             int count = 0;
             for (ParticipantView view : participants) {
                 if (team.equals(view.team)) {
                     if (count == 0) {
-                        sender.sendMessage(teamName(team) + ChatColor.GRAY + " 팀");
+                        sender.sendMessage(teamName(team) + ChatColor.GRAY + " ");
                     }
                     count++;
                     total++;
@@ -1024,27 +1024,27 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         for (ParticipantView view : participants) {
             if (view.team == null) {
                 if (noTeamCount == 0) {
-                    sender.sendMessage(ChatColor.GRAY + "미배정");
+                    sender.sendMessage(ChatColor.GRAY + "Belum ada tim");
                 }
                 noTeamCount++;
                 total++;
                 sendParticipantLine(sender, noTeamCount, view);
             }
         }
-        sender.sendMessage(ChatColor.DARK_GRAY + "총 " + total + "명");
+        sender.sendMessage(ChatColor.DARK_GRAY + "Total " + total + " orang");
     }
 
     private void sendParticipantLine(CommandSender sender, int count, ParticipantView view) {
         sender.sendMessage(ChatColor.YELLOW + "  " + count + ". " + ChatColor.WHITE + view.playerName
             + ChatColor.GRAY + " : " + abilityText(view.ability)
-            + ChatColor.DARK_GRAY + " | " + (view.online ? ChatColor.GREEN + "온라인" : ChatColor.DARK_GRAY + "오프라인")
-            + (view.observer ? ChatColor.DARK_GRAY + " | 옵저버" : "")
-            + (view.kills > 0 ? ChatColor.DARK_GRAY + " | " + ChatColor.GOLD + view.kills + "킬" : ""));
+            + ChatColor.DARK_GRAY + " | " + (view.online ? ChatColor.GREEN + "Online" : ChatColor.DARK_GRAY + "Offline")
+            + (view.observer ? ChatColor.DARK_GRAY + " | Observer" : "")
+            + (view.kills > 0 ? ChatColor.DARK_GRAY + " | " + ChatColor.GOLD + view.kills + " kill" : ""));
     }
 
     private String abilityText(AbilityDefinition ability) {
         if (ability == null) {
-            return ChatColor.GRAY + "미배정";
+            return ChatColor.GRAY + "Belum ada tim";
         }
         return ChatColor.YELLOW + ability.name() + ChatColor.DARK_GRAY + " (" + ability.id() + ")"
             + ChatColor.GRAY + " [" + ability.grade().symbol() + "]";
@@ -1062,15 +1062,15 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         List<AbilityDefinition> abilities = filteredAbilities(query);
         if (abilities.isEmpty()) {
-            plugin.messages().send(sender, "&e검색 결과에 맞는 능력이 없습니다.");
+            plugin.messages().send(sender, "&eTidak ada kemampuan yang cocok dengan pencarian.");
             return;
         }
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "등록된 신의 능력"
-            + (hasQuery(query) ? ChatColor.GRAY + " | 검색: " + ChatColor.WHITE + query : ""));
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "Kemampuan dewa terdaftar"
+            + (hasQuery(query) ? ChatColor.GRAY + " | Cari: " + ChatColor.WHITE + query : ""));
         for (AbilityDefinition ability : abilities) {
             boolean enabled = abilityManager.isEnabled(ability);
             ChatColor stateColor = enabled ? ChatColor.GREEN : ChatColor.RED;
-            String state = enabled ? "활성" : "비활성";
+            String state = enabled ? "Aktif" : "Nonaktif";
             sender.sendMessage(ChatColor.GOLD + ability.id() + ChatColor.GRAY + " | "
                 + ChatColor.WHITE + ability.name() + ChatColor.GRAY + " | "
                 + ChatColor.YELLOW + ability.gradeText() + ChatColor.GRAY + " | "
@@ -1086,27 +1086,27 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         Player target = Bukkit.getPlayer(args[1]);
         AbilityDefinition ability = abilityByToken(args[2]);
         if (target == null || ability == null) {
-            plugin.messages().send(sender, "&c플레이어 또는 능력을 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain atau kemampuan tidak ditemukan.");
             return;
         }
         abilityManager.set(target, ability);
-        plugin.nms().sendActionBar(target, ChatColor.GOLD + "능력 변경 · " + ability.name());
-        plugin.messages().send(sender, "&a능력을 지정했습니다.");
+        plugin.nms().sendActionBar(target, ChatColor.GOLD + "Kemampuan diubah · " + ability.name());
+        plugin.messages().send(sender, "&aKemampuan ditetapkan.");
     }
 
     private void randomAbility(CommandSender sender, String[] args) {
         if (args.length >= 2) {
             Player target = Bukkit.getPlayer(args[1]);
             if (target == null) {
-                plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
                 return;
             }
             AbilityDefinition ability = abilityManager.assignRandom(target);
             if (ability == null) {
-                plugin.messages().send(sender, "&c배정할 수 있는 능력이 없습니다.");
+                plugin.messages().send(sender, "&cTidak ada kemampuan yang bisa ditetapkan.");
                 return;
             }
-            plugin.messages().send(sender, "&a" + target.getName() + " 님에게 랜덤 능력 &f" + ability.name() + "&a을 배정했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + " mendapat kemampuan acak &f" + ability.name() + "&a.");
             return;
         }
 
@@ -1121,7 +1121,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         gameManager.refreshAllPlayerDisplays();
         Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.AQUA
-            + "관리자가 참가자 " + count + "명의 능력을 랜덤으로 배정했습니다.");
+            + "Admin membagikan kemampuan acak kepada " + count + " peserta.");
     }
 
     private void removeAbility(CommandSender sender, String[] args) {
@@ -1131,25 +1131,25 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         Player target = Bukkit.getPlayer(args[1]);
         if (target == null || !abilityManager.remove(target)) {
-            plugin.messages().send(sender, "&c플레이어 또는 능력을 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain atau kemampuan tidak ditemukan.");
             return;
         }
-        plugin.messages().send(sender, "&a" + target.getName() + " 님의 능력을 삭제했습니다.");
+        plugin.messages().send(sender, "&a" + target.getName() + ": kemampuan dihapus.");
     }
 
     private void resetAbilities(CommandSender sender, String[] args) {
         if (args.length >= 2) {
             Player target = Bukkit.getPlayer(args[1]);
             if (target == null || !abilityManager.remove(target)) {
-                plugin.messages().send(sender, "&c플레이어 또는 능력을 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cPemain atau kemampuan tidak ditemukan.");
                 return;
             }
-            plugin.messages().send(sender, "&a" + target.getName() + " 님의 능력을 초기화했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + ": kemampuan direset.");
             return;
         }
         abilityManager.clear();
         gameManager.refreshAllPlayerDisplays();
-        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.AQUA + "관리자가 모든 능력을 초기화했습니다.");
+        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.AQUA + "Admin mereset semua kemampuan.");
     }
 
     private void abilityGroup(CommandSender sender, String[] args, String label, boolean themachyRoot) {
@@ -1164,7 +1164,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         String action = args[1].toLowerCase(Locale.ROOT);
         if (requiresAbilityGroupAdmin(action, themachyRoot) && !sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         if (isAbilityListAction(action)) {
@@ -1205,7 +1205,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length >= 3 && abilityByToken(args[1]) != null) {
             if (!sender.hasPermission("newgodwar.admin")) {
-                plugin.messages().send(sender, "&c권한이 없습니다.");
+                plugin.messages().send(sender, "&cKamu tidak punya izin.");
                 return;
             }
             setAbility(sender, new String[] {"setability", args[2], args[1]});
@@ -1220,7 +1220,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (!sender.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(sender, "&c권한이 없습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya izin.");
             return;
         }
         setAbility(sender, new String[] {"setability", args[2], args[1]});
@@ -1235,10 +1235,10 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (args.length < 2 || args[1].equalsIgnoreCase("list")) {
             List<String> ids = abilityManager.blacklistedAbilityIds();
             if (ids.isEmpty()) {
-                plugin.messages().send(sender, "&e블랙리스트에 등록된 능력이 없습니다.");
+                plugin.messages().send(sender, "&eTidak ada kemampuan di blacklist.");
                 return;
             }
-            plugin.messages().send(sender, "&e능력 블랙리스트: &f" + join(ids));
+            plugin.messages().send(sender, "&eBlacklist kemampuan: &f" + join(ids));
             return;
         }
         if (args.length < 3) {
@@ -1249,23 +1249,23 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         String action = args[1].toLowerCase();
         AbilityDefinition ability = abilityManager.registry().get(args[2]);
         if (ability == null) {
-            plugin.messages().send(sender, "&c능력을 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cKemampuan tidak ditemukan.");
             return;
         }
         if (action.equals("add")) {
             abilityManager.setBlacklisted(ability.id(), true);
-            plugin.messages().send(sender, "&a" + ability.name() + " 능력을 블랙리스트에 추가했습니다.");
+            plugin.messages().send(sender, "&a" + ability.name() + " ditambahkan ke blacklist.");
             return;
         }
         if (action.equals("remove")) {
             abilityManager.setBlacklisted(ability.id(), false);
-            plugin.messages().send(sender, "&a" + ability.name() + " 능력을 블랙리스트에서 제거했습니다.");
+            plugin.messages().send(sender, "&a" + ability.name() + " dihapus dari blacklist.");
             return;
         }
         if (action.equals("toggle")) {
             abilityManager.toggleBlacklisted(ability.id());
-            String state = abilityManager.isBlacklisted(ability) ? "추가" : "제거";
-            plugin.messages().send(sender, "&a" + ability.name() + " 능력을 블랙리스트에서 " + state + "했습니다.");
+            String state = abilityManager.isBlacklisted(ability) ? "ditambahkan" : "hapus";
+            plugin.messages().send(sender, "&a" + ability.name() + " pada blacklist: " + state + ".");
             return;
         }
         plugin.messages().send(sender, "&e/gw blacklist <list|add|remove|toggle> [ability]");
@@ -1277,124 +1277,124 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (!plugin.versionSupport().paperServer()) {
-            plugin.messages().send(sender, "&c현재 서버는 Paper가 아닙니다. 오류 방지를 위해 게임룰 작업을 건너뛰었습니다. Paper 서버로 실행해 주세요.");
+            plugin.messages().send(sender, "&cServer saat ini bukan Paper. Pekerjaan gamerule dilewati untuk mencegah error. Jalankan dengan server Paper.");
             return;
         }
         if (args[1].equalsIgnoreCase("apply")) {
             gameManager.applyGameRules();
-            plugin.messages().send(sender, "&a설정된 게임룰을 모든 월드에 적용했습니다.");
+            plugin.messages().send(sender, "&aGamerule yang dikonfigurasi diterapkan ke semua world.");
             return;
         }
         if (args[1].equalsIgnoreCase("restore")) {
             gameManager.restoreGameRules();
-            plugin.messages().send(sender, "&a게임 시작 전 게임룰 값으로 복구했습니다.");
+            plugin.messages().send(sender, "&aGamerule dipulihkan ke nilai sebelum game dimulai.");
             return;
         }
         plugin.messages().send(sender, "&e/gw gamerule <apply|restore>");
     }
 
     private void world(CommandSender sender, String label, String[] args) {
-        if (args.length < 2 || args[1].equalsIgnoreCase("list") || args[1].equalsIgnoreCase("목록")) {
+        if (args.length < 2 || args[1].equalsIgnoreCase("list") || (args[1].equalsIgnoreCase("\ubaa9\ub85d") || args[1].equalsIgnoreCase("daftar"))) {
             listWorlds(sender);
             return;
         }
         String action = args[1].toLowerCase(Locale.ROOT);
-        if (action.equals("help") || action.equals("도움말") || action.equals("?")) {
+        if (action.equals("help") || (action.equals("\ub3c4\uc6c0\ub9d0") || action.equals("bantuan")) || action.equals("?")) {
             CommandHelp.show(sender, prependSubcommand("world", args, 2));
             return;
         }
-        if (action.equals("gui") || action.equals("settings") || action.equals("설정")) {
+        if (action.equals("gui") || action.equals("settings") || (action.equals("\uc124\uc815") || action.equals("setelan"))) {
             openWorldSettings(sender);
             return;
         }
-        if (action.equals("create") || action.equals("new") || action.equals("생성")) {
+        if (action.equals("create") || action.equals("new") || (action.equals("\uc0dd\uc131") || action.equals("buat"))) {
             createWorld(sender, args);
             return;
         }
-        if (action.equals("game") || action.equals("gameworld") || action.equals("게임")) {
+        if (action.equals("game") || action.equals("gameworld") || (action.equals("\uac8c\uc784") || action.equals("game"))) {
             gameWorld(sender, args);
             return;
         }
-        if (action.equals("load") || action.equals("로드")) {
+        if (action.equals("load") || (action.equals("\ub85c\ub4dc") || action.equals("muat"))) {
             loadWorld(sender, args);
             return;
         }
-        if (action.equals("copy") || action.equals("clone") || action.equals("복사")) {
+        if (action.equals("copy") || action.equals("clone") || (action.equals("\ubcf5\uc0ac") || action.equals("salin"))) {
             copyWorld(sender, args);
             return;
         }
-        if (action.equals("unload") || action.equals("언로드")) {
+        if (action.equals("unload") || (action.equals("\uc5b8\ub85c\ub4dc") || action.equals("bongkar"))) {
             unloadWorld(sender, args);
             return;
         }
-        if (action.equals("delete") || action.equals("remove") || action.equals("삭제")) {
+        if (action.equals("delete") || action.equals("remove") || (action.equals("\uc0ad\uc81c") || action.equals("hapus"))) {
             deleteWorld(sender, args);
             return;
         }
-        if (action.equals("backup") || action.equals("backups") || action.equals("백업")) {
+        if (action.equals("backup") || action.equals("backups") || (action.equals("\ubc31\uc5c5") || action.equals("backup"))) {
             worldBackup(sender, args);
             return;
         }
-        if (action.equals("tp") || action.equals("teleport") || action.equals("move") || action.equals("이동")) {
+        if (action.equals("tp") || action.equals("teleport") || action.equals("move") || (action.equals("\uc774\ub3d9") || action.equals("pindah"))) {
             if (args.length < 3) {
                 plugin.messages().send(sender, "&e/gw world tp <world> [player]");
                 return;
             }
             Player target = args.length >= 4 ? Bukkit.getPlayer(args[3]) : asPlayer(sender);
             if (target == null) {
-                plugin.messages().send(sender, "&c이동할 플레이어를 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cPemain yang akan dipindahkan tidak ditemukan.");
                 return;
             }
             World world = worldByName(args[2]);
             if (world == null) {
-                plugin.messages().send(sender, "&c월드를 찾을 수 없습니다: " + args[2]);
+                plugin.messages().send(sender, "&cWorld tidak ditemukan: " + args[2]);
                 return;
             }
             target.teleport(world.getSpawnLocation());
-            plugin.messages().send(sender, "&a" + target.getName() + " 님을 &f" + world.getName() + "&a 월드로 이동했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + " dipindahkan ke world &f" + world.getName() + "&a.");
             return;
         }
-        if (action.equals("lobby") || action.equals("로비")) {
+        if (action.equals("lobby") || (action.equals("\ub85c\ube44") || action.equals("lobby"))) {
             Player target = args.length >= 3 ? Bukkit.getPlayer(args[2]) : asPlayer(sender);
             if (target == null) {
-                plugin.messages().send(sender, "&c이동할 플레이어를 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cPemain yang akan dipindahkan tidak ditemukan.");
                 return;
             }
             if (!gameManager.teleportToLobby(target)) {
-                plugin.messages().send(sender, "&c로비 위치가 설정되지 않았습니다. /gw setlobby 를 먼저 실행하세요.");
+                plugin.messages().send(sender, "&cPosisi lobby belum diatur. Jalankan /gw setlobby dulu.");
                 return;
             }
-            plugin.messages().send(sender, "&a" + target.getName() + " 님을 로비로 이동했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + " dipindahkan ke lobby.");
             return;
         }
         World directWorld = worldByName(args[1]);
         if (directWorld != null) {
             Player target = args.length >= 3 ? Bukkit.getPlayer(args[2]) : asPlayer(sender);
             if (target == null) {
-                plugin.messages().send(sender, "&c이동할 플레이어를 찾을 수 없습니다.");
+                plugin.messages().send(sender, "&cPemain yang akan dipindahkan tidak ditemukan.");
                 return;
             }
             target.teleport(directWorld.getSpawnLocation());
-            plugin.messages().send(sender, "&a" + target.getName() + " 님을 &f" + directWorld.getName() + "&a 월드로 이동했습니다.");
+            plugin.messages().send(sender, "&a" + target.getName() + " dipindahkan ke world &f" + directWorld.getName() + "&a.");
             return;
         }
         plugin.messages().send(sender, "&e/gw world <list|game|create|load|copy|tp|lobby|unload|delete|backup>");
     }
 
     private void map(CommandSender sender, String label, String[] args) {
-        if (args.length < 2 || args[1].equalsIgnoreCase("list") || args[1].equalsIgnoreCase("목록")) {
+        if (args.length < 2 || args[1].equalsIgnoreCase("list") || (args[1].equalsIgnoreCase("\ubaa9\ub85d") || args[1].equalsIgnoreCase("daftar"))) {
             listMaps(sender, label);
             return;
         }
-        if (args[1].equalsIgnoreCase("help") || args[1].equalsIgnoreCase("도움말") || args[1].equals("?")) {
+        if (args[1].equalsIgnoreCase("help") || (args[1].equalsIgnoreCase("\ub3c4\uc6c0\ub9d0") || args[1].equalsIgnoreCase("bantuan")) || args[1].equals("?")) {
             CommandHelp.show(sender, prependSubcommand("map", args, 2));
             return;
         }
-        if (args[1].equalsIgnoreCase("clear") || args[1].equalsIgnoreCase("none") || args[1].equalsIgnoreCase("해제")) {
+        if (args[1].equalsIgnoreCase("clear") || args[1].equalsIgnoreCase("none") || (args[1].equalsIgnoreCase("\ud574\uc81c") || args[1].equalsIgnoreCase("lepas"))) {
             clearSelectedMap(sender);
             return;
         }
-        if ((args[1].equalsIgnoreCase("select") || args[1].equalsIgnoreCase("선택")) && args.length >= 3) {
+        if ((args[1].equalsIgnoreCase("select") || (args[1].equalsIgnoreCase("\uc120\ud0dd") || args[1].equalsIgnoreCase("pilih"))) && args.length >= 3) {
             selectMap(sender, args[2], true);
             return;
         }
@@ -1405,8 +1405,8 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void listMaps(CommandSender sender, String label) {
         String selected = selectedMapName();
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "게임 맵 목록");
-        sender.sendMessage(ChatColor.GRAY + "현재 선택: " + selectedMapStatus());
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "Daftar map game");
+        sender.sendMessage(ChatColor.GRAY + "Pilihan saat ini: " + selectedMapStatus());
         Set<String> listed = new HashSet<String>();
         for (World world : Bukkit.getWorlds()) {
             listed.add(world.getName().toLowerCase(Locale.ROOT));
@@ -1417,15 +1417,15 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(mapListLine(worldName, false, selected));
             }
         }
-        sender.sendMessage(ChatColor.GRAY + "선택: " + ChatColor.AQUA + "/" + label + " map <world>"
-            + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + "해제: " + ChatColor.AQUA + "/" + label + " map clear");
+        sender.sendMessage(ChatColor.GRAY + "Pilih: " + ChatColor.AQUA + "/" + label + " map <world>"
+            + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + "Batal pilih: " + ChatColor.AQUA + "/" + label + " map clear");
     }
 
     private String mapListLine(String worldName, boolean loaded, String selected) {
         boolean active = selected != null && selected.equalsIgnoreCase(worldName);
         return ChatColor.GRAY + "- " + (active ? ChatColor.GREEN : ChatColor.WHITE) + worldName
-            + ChatColor.DARK_GRAY + " | " + (loaded ? ChatColor.GRAY + "로드됨" : ChatColor.YELLOW + "폴더만 있음")
-            + (active ? ChatColor.DARK_GRAY + " | " + ChatColor.GREEN + "선택됨" : "");
+            + ChatColor.DARK_GRAY + " | " + (loaded ? ChatColor.GRAY + "Dimuat" : ChatColor.YELLOW + "Hanya folder")
+            + (active ? ChatColor.DARK_GRAY + " | " + ChatColor.GREEN + "Dipilih" : "");
     }
 
 
@@ -1433,7 +1433,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void openWorldSettings(CommandSender sender) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 GUI를 열 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa membuka GUI.");
             return;
         }
         settingsGui.openWorld(player);
@@ -1443,14 +1443,14 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (args.length < 3) {
             String configured = plugin.getConfig().getString("world.game-world", "");
             if (configured == null || configured.trim().length() == 0) {
-                plugin.messages().send(sender, "&e게임 월드가 지정되어 있지 않습니다. 자동 월드 초기화는 작동하지 않습니다.");
+                plugin.messages().send(sender, "&eWorld game belum ditentukan. Reset world otomatis tidak akan berjalan.");
             } else {
-                plugin.messages().send(sender, "&a현재 게임 월드: &f" + configured);
+                plugin.messages().send(sender, "&aWorld game saat ini: &f" + configured);
             }
             plugin.messages().send(sender, "&e/gw world game <world|clear>");
             return;
         }
-        if (args[2].equalsIgnoreCase("clear") || args[2].equalsIgnoreCase("none") || args[2].equalsIgnoreCase("해제")) {
+        if (args[2].equalsIgnoreCase("clear") || args[2].equalsIgnoreCase("none") || (args[2].equalsIgnoreCase("\ud574\uc81c") || args[2].equalsIgnoreCase("lepas"))) {
             clearSelectedMap(sender);
             return;
         }
@@ -1461,7 +1461,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         World world = worldByName(requestedWorldName);
         if (world == null) {
             if (!loadIfNeeded) {
-                plugin.messages().send(sender, "&c로드된 월드를 찾을 수 없습니다: " + requestedWorldName);
+                plugin.messages().send(sender, "&cWorld yang dimuat tidak ditemukan: " + requestedWorldName);
                 return;
             }
             world = loadMapWorld(sender, requestedWorldName);
@@ -1471,34 +1471,34 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         org.bukkit.Location lobby = gameManager.lobbyLocation();
         if (lobby != null && lobby.getWorld() != null && lobby.getWorld().equals(world)) {
-            plugin.messages().send(sender, "&c로비 월드는 게임 맵으로 선택할 수 없습니다.");
+            plugin.messages().send(sender, "&cWorld lobby tidak bisa dipilih sebagai map game.");
             return;
         }
         plugin.getConfig().set("world.game-world", world.getName());
         plugin.saveConfig();
         gameManager.reloadSettings();
-        plugin.messages().send(sender, "&a게임 맵을 선택했습니다: &f" + world.getName()
-            + "&7 | 시작 시 백업, 종료 시 자동 초기화됩니다.");
-        plugin.messages().send(sender, "&7맵별 스폰/심장 설정: &e/gw setspawn <team>&7, &e/gw settemple <team>");
+        plugin.messages().send(sender, "&aMap game dipilih: &f" + world.getName()
+            + "&7 | Dibackup saat mulai, direset otomatis saat selesai.");
+        plugin.messages().send(sender, "&7Atur spawn/jantung per map: &e/gw setspawn <team>&7, &e/gw settemple <team>");
     }
 
     private World loadMapWorld(CommandSender sender, String requestedWorldName) {
         String name = sanitizeWorldName(requestedWorldName);
         if (name == null) {
-            plugin.messages().send(sender, "&c월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cNama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
             return null;
         }
         if (!worldBackupManager.hasWorldFolder(name)) {
-            plugin.messages().send(sender, "&c로드된 월드나 월드 폴더를 찾을 수 없습니다: " + name);
+            plugin.messages().send(sender, "&cWorld yang dimuat atau folder world tidak ditemukan: " + name);
             return null;
         }
         World loaded = Bukkit.createWorld(WorldBackupManager.creator(name, managedWorldType(name)));
         if (loaded == null) {
-            plugin.messages().send(sender, "&c맵 월드를 로드하지 못했습니다: " + name);
+            plugin.messages().send(sender, "&cGagal memuat world map: " + name);
             return null;
         }
         saveManagedWorld(loaded.getName(), managedWorldType(loaded.getName()));
-        plugin.messages().send(sender, "&a맵 월드를 로드했습니다: &f" + loaded.getName());
+        plugin.messages().send(sender, "&aWorld map dimuat: &f" + loaded.getName());
         return loaded;
     }
 
@@ -1506,7 +1506,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         plugin.getConfig().set("world.game-world", "");
         plugin.saveConfig();
         gameManager.reloadSettings();
-        plugin.messages().send(sender, "&a게임 맵 선택을 해제했습니다. 자동 월드 초기화는 작동하지 않습니다.");
+        plugin.messages().send(sender, "&aPilihan map game dihapus. Reset world otomatis tidak akan berjalan.");
     }
 
     private String selectedMapName() {
@@ -1521,29 +1521,29 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         String name = sanitizeWorldName(args[2]);
         if (name == null) {
-            plugin.messages().send(sender, "&c월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cNama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
             return;
         }
         if (worldByName(name) != null || new File(Bukkit.getWorldContainer(), name).exists()) {
-            plugin.messages().send(sender, "&c이미 같은 이름의 월드가 있습니다: " + name);
+            plugin.messages().send(sender, "&cSudah ada world dengan nama yang sama: " + name);
             return;
         }
         WorldCreator creator = new WorldCreator(name);
         creator.environment(World.Environment.NORMAL);
-        if (args.length >= 4 && (args[3].equalsIgnoreCase("flat") || args[3].equalsIgnoreCase("평지"))) {
+        if (args.length >= 4 && (args[3].equalsIgnoreCase("flat") || (args[3].equalsIgnoreCase("\ud3c9\uc9c0") || args[3].equalsIgnoreCase("datar")))) {
             creator.type(WorldType.FLAT);
-        } else if (args.length >= 4 && (args[3].equalsIgnoreCase("void") || args[3].equalsIgnoreCase("empty") || args[3].equalsIgnoreCase("공허"))) {
+        } else if (args.length >= 4 && (args[3].equalsIgnoreCase("void") || args[3].equalsIgnoreCase("empty") || (args[3].equalsIgnoreCase("\uacf5\ud5c8") || args[3].equalsIgnoreCase("void")))) {
             creator.generator(new VoidWorldGenerator());
             creator.generateStructures(false);
         }
         World created = Bukkit.createWorld(creator);
         if (created == null) {
-            plugin.messages().send(sender, "&c월드를 생성하지 못했습니다: " + name);
+            plugin.messages().send(sender, "&cGagal membuat world: " + name);
             return;
         }
         created.save();
         saveManagedWorld(created.getName(), worldTypeToken(args, 3));
-        plugin.messages().send(sender, "&a월드를 생성하고 로드했습니다: &f" + created.getName());
+        plugin.messages().send(sender, "&aWorld dibuat dan dimuat: &f" + created.getName());
     }
 
     private void loadWorld(CommandSender sender, String[] args) {
@@ -1553,25 +1553,25 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         String name = sanitizeWorldName(args[2]);
         if (name == null) {
-            plugin.messages().send(sender, "&c월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cNama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
             return;
         }
         if (worldByName(name) != null) {
-            plugin.messages().send(sender, "&e이미 로드된 월드입니다: &f" + name);
+            plugin.messages().send(sender, "&eWorld sudah dimuat: &f" + name);
             return;
         }
         if (!worldBackupManager.hasWorldFolder(name)) {
-            plugin.messages().send(sender, "&c월드 폴더를 찾을 수 없습니다: " + name);
+            plugin.messages().send(sender, "&cFolder world tidak ditemukan: " + name);
             return;
         }
         String type = args.length >= 4 ? worldTypeToken(args, 3) : managedWorldType(name);
         World loaded = Bukkit.createWorld(WorldBackupManager.creator(name, type));
         if (loaded == null) {
-            plugin.messages().send(sender, "&c월드를 로드하지 못했습니다: " + name);
+            plugin.messages().send(sender, "&cGagal memuat world: " + name);
             return;
         }
         saveManagedWorld(loaded.getName(), type);
-        plugin.messages().send(sender, "&a월드를 로드했습니다: &f" + loaded.getName());
+        plugin.messages().send(sender, "&aWorld dimuat: &f" + loaded.getName());
     }
 
     private void copyWorld(CommandSender sender, String[] args) {
@@ -1582,20 +1582,20 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         String sourceName = sanitizeWorldName(args[2]);
         String targetName = sanitizeWorldName(args[3]);
         if (sourceName == null || targetName == null) {
-            plugin.messages().send(sender, "&c월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cNama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
             return;
         }
         if (worldByName(targetName) != null || worldBackupManager.hasWorldFolder(targetName)) {
-            plugin.messages().send(sender, "&c이미 같은 이름의 월드가 있습니다: " + targetName);
+            plugin.messages().send(sender, "&cSudah ada world dengan nama yang sama: " + targetName);
             return;
         }
         try {
             String type = args.length >= 5 ? worldTypeToken(args, 4) : inferWorldType(sourceName);
             World copied = worldBackupManager.copyWorld(sourceName, targetName, type);
             saveManagedWorld(copied.getName(), type);
-            plugin.messages().send(sender, "&a월드를 복사하고 로드했습니다: &f" + sourceName + " &7-> &f" + copied.getName());
+            plugin.messages().send(sender, "&aWorld disalin dan dimuat: &f" + sourceName + " &7-> &f" + copied.getName());
         } catch (IOException ex) {
-            plugin.messages().send(sender, "&c월드 복사 실패: " + ex.getMessage());
+            plugin.messages().send(sender, "&cGagal menyalin world: " + ex.getMessage());
         }
     }
 
@@ -1606,53 +1606,53 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         World world = worldByName(args[2]);
         if (world == null) {
-            plugin.messages().send(sender, "&c로드된 월드를 찾을 수 없습니다: " + args[2]);
+            plugin.messages().send(sender, "&cWorld yang dimuat tidak ditemukan: " + args[2]);
             return;
         }
         if (isProtectedWorld(world)) {
-            plugin.messages().send(sender, "&c기본 월드나 로비 월드는 언로드할 수 없습니다.");
+            plugin.messages().send(sender, "&cWorld default atau world lobby tidak bisa di-unload.");
             return;
         }
         if (!world.getPlayers().isEmpty()) {
-            plugin.messages().send(sender, "&c플레이어가 있는 월드는 언로드할 수 없습니다. 먼저 다른 월드로 이동시키세요.");
+            plugin.messages().send(sender, "&cWorld yang berisi pemain tidak bisa di-unload. Pindahkan mereka ke world lain dulu.");
             return;
         }
         boolean save = args.length < 4 || !args[3].equalsIgnoreCase("false");
         if (!Bukkit.unloadWorld(world, save)) {
-            plugin.messages().send(sender, "&c월드를 언로드하지 못했습니다: " + world.getName());
+            plugin.messages().send(sender, "&cGagal meng-unload world: " + world.getName());
             return;
         }
-        plugin.messages().send(sender, "&a월드를 언로드했습니다: &f" + world.getName());
+        plugin.messages().send(sender, "&aWorld di-unload: &f" + world.getName());
     }
 
     private void deleteWorld(CommandSender sender, String[] args) {
         if (args.length < 4 || !args[3].equalsIgnoreCase("confirm")) {
             plugin.messages().send(sender, "&e/gw world delete <world> confirm");
-            plugin.messages().send(sender, "&c주의: 월드 폴더를 영구 삭제합니다. 먼저 백업을 권장합니다.");
+            plugin.messages().send(sender, "&cPeringatan: folder world akan dihapus permanen. Disarankan backup dulu.");
             return;
         }
         String name = sanitizeWorldName(args[2]);
         if (name == null) {
-            plugin.messages().send(sender, "&c월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cNama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
             return;
         }
         World loaded = worldByName(name);
         File folder = loaded == null ? null : loaded.getWorldFolder();
         if (loaded != null) {
             if (isProtectedWorld(loaded)) {
-                plugin.messages().send(sender, "&c기본 월드나 로비 월드는 삭제할 수 없습니다.");
+                plugin.messages().send(sender, "&cWorld default atau world lobby tidak bisa dihapus.");
                 return;
             }
             if (isSharedWorldFolder(loaded, folder)) {
-                plugin.messages().send(sender, "&c다른 로드된 월드와 같은 폴더를 쓰는 월드는 삭제할 수 없습니다: " + folder.getPath());
+                plugin.messages().send(sender, "&cWorld yang berbagi folder dengan world lain yang dimuat tidak bisa dihapus: " + folder.getPath());
                 return;
             }
             if (!loaded.getPlayers().isEmpty()) {
-                plugin.messages().send(sender, "&c플레이어가 있는 월드는 삭제할 수 없습니다. 먼저 다른 월드로 이동시키세요.");
+                plugin.messages().send(sender, "&cWorld yang berisi pemain tidak bisa dihapus. Pindahkan mereka ke world lain dulu.");
                 return;
             }
             if (!Bukkit.unloadWorld(loaded, false)) {
-                plugin.messages().send(sender, "&c삭제 전 월드를 언로드하지 못했습니다: " + loaded.getName());
+                plugin.messages().send(sender, "&cGagal meng-unload world sebelum dihapus: " + loaded.getName());
                 return;
             }
         }
@@ -1661,12 +1661,12 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             removeManagedWorld(name);
             plugin.getConfig().set("world.game-world", gameWorldNameMatches(name) ? "" : plugin.getConfig().getString("world.game-world", ""));
             plugin.saveConfig();
-            plugin.messages().send(sender, "&e월드는 언로드했지만 삭제할 폴더를 찾지 못했습니다: &f" + name);
+            plugin.messages().send(sender, "&eWorld di-unload, tetapi folder yang akan dihapus tidak ditemukan: &f" + name);
             return;
         }
         for (File worldFolder : folders) {
             if (!isInsideWorldContainer(worldFolder)) {
-                plugin.messages().send(sender, "&c서버 월드 폴더 밖의 경로는 삭제할 수 없습니다: " + worldFolder.getPath());
+                plugin.messages().send(sender, "&cPath di luar folder world server tidak bisa dihapus: " + worldFolder.getPath());
                 return;
             }
         }
@@ -1679,36 +1679,36 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 plugin.getConfig().set("world.game-world", "");
                 plugin.saveConfig();
             }
-            plugin.messages().send(sender, "&a월드 폴더를 삭제했습니다: &f" + name + " &7(" + folders.size() + "개 경로)");
+            plugin.messages().send(sender, "&aFolder world dihapus: &f" + name + " &7(" + folders.size() + " path)");
         } catch (IOException ex) {
-            plugin.messages().send(sender, "&c월드 삭제 실패: " + ex.getMessage());
+            plugin.messages().send(sender, "&cGagal menghapus world: " + ex.getMessage());
         }
     }
 
     private void worldBackup(CommandSender sender, String[] args) {
         if (args.length < 3) {
-            plugin.messages().send(sender, "&e/gw world backup <create|list|load> [이름] [로드월드이름]");
-            plugin.messages().send(sender, "&7백업은 plugins/NewGodWar/world-backups/ 아래에 저장됩니다.");
+            plugin.messages().send(sender, "&e/gw world backup <create|list|load> [nama] [nama_world_muat]");
+            plugin.messages().send(sender, "&7Backup disimpan di plugins/NewGodWar/world-backups/.");
             return;
         }
         String action = args[2].toLowerCase(Locale.ROOT);
-        if (action.equals("list") || action.equals("목록")) {
+        if (action.equals("list") || (action.equals("\ubaa9\ub85d") || action.equals("daftar"))) {
             worldBackupManager.sendBackupList(sender);
             return;
         }
-        if (action.equals("create") || action.equals("save") || action.equals("생성") || action.equals("저장")) {
+        if (action.equals("create") || action.equals("save") || (action.equals("\uc0dd\uc131") || action.equals("buat")) || (action.equals("\uc800\uc7a5") || action.equals("simpan"))) {
             try {
                 WorldBackupManager.BackupResult result = worldBackupManager.createBackup(args.length >= 4 ? args[3] : null);
-                plugin.messages().send(sender, "&a월드 백업을 생성했습니다: &f" + result.name()
-                    + " &7(" + result.worlds().size() + "개 월드)");
+                plugin.messages().send(sender, "&aBackup world dibuat: &f" + result.name()
+                    + " &7(" + result.worlds().size() + " world)");
             } catch (IOException ex) {
-                plugin.messages().send(sender, "&c월드 백업 생성 실패: " + ex.getMessage());
+                plugin.messages().send(sender, "&cGagal membuat backup world: " + ex.getMessage());
             }
             return;
         }
-        if (action.equals("load") || action.equals("import") || action.equals("로드") || action.equals("불러오기")) {
+        if (action.equals("load") || action.equals("import") || (action.equals("\ub85c\ub4dc") || action.equals("muat")) || (action.equals("\ubd88\ub7ec\uc624\uae30") || action.equals("impor"))) {
             if (args.length < 4) {
-                plugin.messages().send(sender, "&e/gw world backup load <백업이름> [로드월드이름]");
+                plugin.messages().send(sender, "&e/gw world backup load <nama_backup> [nama_world_muat]");
                 return;
             }
             try {
@@ -1716,29 +1716,29 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 for (String worldName : result.worlds()) {
                     saveManagedWorld(worldName, "normal");
                 }
-                plugin.messages().send(sender, "&a월드 백업을 새 월드로 로드했습니다: &f" + result.backupName()
+                plugin.messages().send(sender, "&aBackup world dimuat sebagai world baru: &f" + result.backupName()
                     + " &7-> &f" + join(result.worlds()));
             } catch (IOException ex) {
-                plugin.messages().send(sender, "&c월드 백업 로드 실패: " + ex.getMessage());
+                plugin.messages().send(sender, "&cGagal memuat backup world: " + ex.getMessage());
             }
             return;
         }
-        plugin.messages().send(sender, "&e/gw world backup <create|list|load> [이름] [로드월드이름]");
+        plugin.messages().send(sender, "&e/gw world backup <create|list|load> [nama] [nama_world_muat]");
     }
 
     private void listWorlds(CommandSender sender) {
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "로드된 월드 목록");
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "World yang dimuat");
         Set<String> listed = new HashSet<String>();
         for (World world : Bukkit.getWorlds()) {
             listed.add(world.getName().toLowerCase(Locale.ROOT));
             sender.sendMessage(ChatColor.GRAY + "- " + ChatColor.WHITE + world.getName()
                 + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + world.getEnvironment().name()
-                + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + world.getPlayers().size() + "명"
+                + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + world.getPlayers().size() + " orang"
                 + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + world.getWorldFolder().getName());
         }
         List<String> unmanagedFolders = unloadedWorldNameSuggestions();
         if (!unmanagedFolders.isEmpty()) {
-            sender.sendMessage(ChatColor.YELLOW + "로드되지 않은 월드 폴더");
+            sender.sendMessage(ChatColor.YELLOW + "Folder world yang belum dimuat");
             for (String worldName : unmanagedFolders) {
                 if (!listed.contains(worldName.toLowerCase(Locale.ROOT))) {
                     sender.sendMessage(ChatColor.GRAY + "- " + ChatColor.WHITE + worldName
@@ -1747,9 +1747,9 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (gameManager.lobbyLocation() != null) {
-            sender.sendMessage(ChatColor.GRAY + "로비 이동: " + ChatColor.AQUA + "/gw world lobby");
+            sender.sendMessage(ChatColor.GRAY + "Ke lobby: " + ChatColor.AQUA + "/gw world lobby");
         } else {
-            sender.sendMessage(ChatColor.GRAY + "로비 위치 없음: " + ChatColor.AQUA + "/gw setlobby");
+            sender.sendMessage(ChatColor.GRAY + "Lokasi lobby belum ada: " + ChatColor.AQUA + "/gw setlobby");
         }
     }
 
@@ -1781,10 +1781,10 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return "normal";
         }
         String token = args[index].toLowerCase(Locale.ROOT);
-        if (token.equals("void") || token.equals("empty") || token.equals("공허")) {
+        if (token.equals("void") || token.equals("empty") || (token.equals("\uacf5\ud5c8") || token.equals("void"))) {
             return "void";
         }
-        if (token.equals("flat") || token.equals("평지")) {
+        if (token.equals("flat") || (token.equals("\ud3c9\uc9c0") || token.equals("datar"))) {
             return "flat";
         }
         return "normal";
@@ -1920,12 +1920,12 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 if (file.isDirectory()) {
                     deleteDirectory(file);
                 } else if (!file.delete()) {
-                    throw new IOException("파일을 삭제하지 못했습니다: " + file.getPath());
+                    throw new IOException("Gagal menghapus file: " + file.getPath());
                 }
             }
         }
         if (!directory.delete()) {
-            throw new IOException("폴더를 삭제하지 못했습니다: " + directory.getPath());
+            throw new IOException("Gagal menghapus folder: " + directory.getPath());
         }
     }
 
@@ -1948,7 +1948,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void target(CommandSender sender, String[] args) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (args.length < 2) {
@@ -1961,7 +1961,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private void targetShortcut(CommandSender sender, String[] args, String label) {
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         if (args.length < 1) {
@@ -1978,7 +1978,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         Player target = Bukkit.getPlayer(args[1]);
         if (target == null) {
-            plugin.messages().send(sender, "&c대상 플레이어를 찾을 수 없습니다.");
+            plugin.messages().send(sender, "&cPemain target tidak ditemukan.");
             return;
         }
         if (spectate) {
@@ -1986,12 +1986,12 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         } else {
             gameManager.unsetSpectator(target);
         }
-        plugin.messages().send(sender, "&a처리했습니다.");
+        plugin.messages().send(sender, "&aSelesai diproses.");
     }
 
     private void observer(CommandSender sender, String[] args) {
         if (args.length >= 2 && args[1].equalsIgnoreCase("list")) {
-            sender.sendMessage(ChatColor.DARK_AQUA + "옵저버 목록");
+            sender.sendMessage(ChatColor.DARK_AQUA + "Daftar observer");
             boolean found = false;
             for (Player player : BukkitCompat.onlinePlayers()) {
                 if (gameManager.isObserver(player)) {
@@ -2000,17 +2000,17 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
                 }
             }
             if (!found) {
-                plugin.messages().send(sender, "&e아무도 옵저버가 아닙니다.");
+                plugin.messages().send(sender, "&eTidak ada observer.");
             }
             return;
         }
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return;
         }
         boolean enabled = gameManager.toggleObserver(player);
-        plugin.messages().send(sender, enabled ? "&a옵저버 모드가 켜졌습니다." : "&a옵저버 모드가 해제되었습니다.");
+        plugin.messages().send(sender, enabled ? "&aMode observer aktif." : "&aMode observer dimatikan.");
     }
 
     private void openSettings(CommandSender sender, String[] args) {
@@ -2020,21 +2020,21 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         SettingsPage page = args.length >= 2 ? SettingsPage.parse(args[1]) : SettingsPage.MAIN;
         if (page == null) {
-            plugin.messages().send(sender, "&c설정 화면을 찾을 수 없습니다: " + args[1] + " &7(/gw gui help)");
+            plugin.messages().send(sender, "&cLayar pengaturan tidak ditemukan: " + args[1] + " &7(/gw gui help)");
             return;
         }
         if (args.length > 3 || (args.length == 3 && page != SettingsPage.TEAM)) {
-            plugin.messages().send(sender, "&e/gw gui <화면> &7또는 &e/gw gui team [team]");
+            plugin.messages().send(sender, "&e/gw gui <layar> &7atau &e/gw gui team [team]");
             return;
         }
         GodTeam team = args.length == 3 ? GodTeam.parse(args[2]) : null;
         if (args.length == 3 && team == null) {
-            plugin.messages().send(sender, "&c팀을 찾을 수 없습니다: " + args[2] + " &7가능한 팀: " + teamUsage());
+            plugin.messages().send(sender, "&cTim tidak ditemukan: " + args[2] + " &7Tim yang tersedia: " + teamUsage());
             return;
         }
         Player player = asPlayer(sender);
         if (player == null) {
-            plugin.messages().send(sender, "&c설정 화면은 플레이어만 열 수 있습니다. &7/gw gui help 로 화면 목록을 확인하세요.");
+            plugin.messages().send(sender, "&cLayar pengaturan hanya bisa dibuka pemain. &7Lihat daftar layar dengan /gw gui help.");
             return;
         }
         settingsGui.openPage(player, page, team);
@@ -2051,22 +2051,22 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void update(CommandSender sender, String[] args) {
         String action = args.length < 2 ? "check" : args[1].toLowerCase(Locale.ROOT);
-        boolean download = action.equals("download") || action.equals("install") || action.equals("auto") || action.equals("다운로드");
+        boolean download = action.equals("download") || action.equals("install") || action.equals("auto") || (action.equals("\ub2e4\uc6b4\ub85c\ub4dc") || action.equals("unduh"));
         if (!download
             && !action.equals("check")
             && !action.equals("status")
-            && !action.equals("확인")) {
+            && !(action.equals("\ud655\uc778") || action.equals("cek"))) {
             plugin.messages().send(sender, "&e/gw update [check|download]");
             return;
         }
 
         plugin.messages().send(sender, download
-            ? "&7최신 릴리즈를 확인하고 업데이트 jar를 다운로드합니다..."
-            : "&7최신 릴리즈를 확인합니다...");
+            ? "&7Mengecek rilis terbaru dan mengunduh jar update..."
+            : "&7Mengecek rilis terbaru...");
 
         boolean started = plugin.updater().checkNow(download, info -> plugin.updater().sendStatus(sender, info));
         if (!started) {
-            plugin.messages().send(sender, "&e이미 업데이트 확인이 진행 중입니다. 잠시 후 다시 시도하세요.");
+            plugin.messages().send(sender, "&ePengecekan update sedang berjalan. Coba lagi sebentar lagi.");
         }
     }
 
@@ -2080,9 +2080,9 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return;
         }
         String action = args[1].toLowerCase(Locale.ROOT);
-        if (action.equals("add") || action.equals("append") || action.equals("추가")) {
+        if (action.equals("add") || action.equals("append") || (action.equals("\ucd94\uac00") || action.equals("ditambahkan"))) {
             if (args.length < 3) {
-                plugin.messages().send(sender, "&e/gw defaultitems add hand|<material> [수량]");
+                plugin.messages().send(sender, "&e/gw defaultitems add hand|<material> [jumlah]");
                 return;
             }
             ItemStack item = defaultItemStack(sender, args, 2);
@@ -2092,24 +2092,24 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             List<Map<String, Object>> entries = StarterItems.copiedConfiguredEntries(plugin.getConfig());
             entries.add(defaultItemEntry(args[2], item));
             saveDefaultItems(entries);
-            plugin.messages().send(sender, "&a기본 지급 아이템 #" + entries.size() + "에 &f"
-                + item.getType().name() + " " + item.getAmount() + "개&a를 추가했습니다.");
+            plugin.messages().send(sender, "&aItem bawaan #" + entries.size() + " ditambahkan: &f"
+                + item.getType().name() + " " + item.getAmount() + "&a.");
             return;
         }
-        if (action.equals("set") || action.equals("replace") || action.equals("변경") || action.equals("교체")) {
+        if (action.equals("set") || action.equals("replace") || (action.equals("\ubcc0\uacbd") || action.equals("ubah")) || (action.equals("\uad50\uccb4") || action.equals("ganti"))) {
             if (args.length < 4) {
-                plugin.messages().send(sender, "&e/gw defaultitems set <번호> hand|<material> [수량]");
+                plugin.messages().send(sender, "&e/gw defaultitems set <nomor> hand|<material> [jumlah]");
                 return;
             }
             Integer number = parsePositiveInt(args[2]);
             if (number == null) {
-                plugin.messages().send(sender, "&c번호는 1 이상의 숫자여야 합니다.");
+                plugin.messages().send(sender, "&cNomor harus angka 1 atau lebih.");
                 return;
             }
             List<Map<String, Object>> entries = StarterItems.copiedConfiguredEntries(plugin.getConfig());
             int index = number.intValue() - 1;
             if (index < 0 || index >= entries.size()) {
-                plugin.messages().send(sender, "&c번호는 1-" + entries.size() + " 사이여야 합니다.");
+                plugin.messages().send(sender, "&cNomor harus antara 1-" + entries.size() + ".");
                 return;
             }
             ItemStack item = defaultItemStack(sender, args, 3);
@@ -2118,39 +2118,39 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             }
             entries.set(index, defaultItemEntry(args[3], item));
             saveDefaultItems(entries);
-            plugin.messages().send(sender, "&a기본 지급 아이템 #" + number + "을 &f"
-                + item.getType().name() + " " + item.getAmount() + "개&a로 변경했습니다.");
+            plugin.messages().send(sender, "&aItem bawaan #" + number + " diubah menjadi &f"
+                + item.getType().name() + " " + item.getAmount() + "&a.");
             return;
         }
-        if (action.equals("remove") || action.equals("delete") || action.equals("rm") || action.equals("삭제")) {
+        if (action.equals("remove") || action.equals("delete") || action.equals("rm") || (action.equals("\uc0ad\uc81c") || action.equals("hapus"))) {
             if (args.length < 3) {
-                plugin.messages().send(sender, "&e/gw defaultitems remove <번호>");
+                plugin.messages().send(sender, "&e/gw defaultitems remove <nomor>");
                 return;
             }
             Integer number = parsePositiveInt(args[2]);
             if (number == null) {
-                plugin.messages().send(sender, "&c번호는 1 이상의 숫자여야 합니다.");
+                plugin.messages().send(sender, "&cNomor harus angka 1 atau lebih.");
                 return;
             }
             List<Map<String, Object>> entries = StarterItems.copiedConfiguredEntries(plugin.getConfig());
             int index = number.intValue() - 1;
             if (index < 0 || index >= entries.size()) {
-                plugin.messages().send(sender, "&c번호는 1-" + entries.size() + " 사이여야 합니다.");
+                plugin.messages().send(sender, "&cNomor harus antara 1-" + entries.size() + ".");
                 return;
             }
             String removed = StarterItems.displayName(entries.remove(index));
             saveDefaultItems(entries);
-            plugin.messages().send(sender, "&a기본 지급 아이템 #" + number + "을 삭제했습니다: &f" + removed);
+            plugin.messages().send(sender, "&aItem bawaan #" + number + " dihapus: &f" + removed);
             return;
         }
-        if (action.equals("clear") || action.equals("empty") || action.equals("비우기")) {
+        if (action.equals("clear") || action.equals("empty") || (action.equals("\ube44\uc6b0\uae30") || action.equals("kosongkan"))) {
             saveDefaultItems(new ArrayList<Map<String, Object>>());
-            plugin.messages().send(sender, "&a기본 지급 아이템 목록을 비웠습니다.");
+            plugin.messages().send(sender, "&aDaftar item bawaan dikosongkan.");
             return;
         }
-        if (action.equals("reset") || action.equals("default") || action.equals("초기화")) {
+        if (action.equals("reset") || action.equals("default") || (action.equals("\ucd08\uae30\ud654") || action.equals("reset"))) {
             saveDefaultItems(StarterItems.defaultEntries());
-            plugin.messages().send(sender, "&a기본 지급 아이템을 기본 스카이블럭 세트로 초기화했습니다.");
+            plugin.messages().send(sender, "&aItem bawaan direset ke set skyblock default.");
             return;
         }
         plugin.messages().send(sender, "&e/gw defaultitems [gui|list|add|set|remove|clear|reset]");
@@ -2158,7 +2158,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void listDefaultItems(CommandSender sender) {
         List<Map<?, ?>> entries = StarterItems.configuredEntries(plugin.getConfig());
-        sender.sendMessage(ChatColor.GOLD + "기본 지급 아이템");
+        sender.sendMessage(ChatColor.GOLD + "Item bawaan");
         for (int i = 0; i < entries.size(); i++) {
             sender.sendMessage(ChatColor.GRAY + "  #" + (i + 1) + " " + ChatColor.WHITE + StarterItems.displayName(entries.get(i)));
         }
@@ -2168,15 +2168,15 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private ItemStack defaultItemStack(CommandSender sender, String[] args, int tokenIndex) {
         String token = args[tokenIndex];
         if (token.equalsIgnoreCase("hand") || token.equalsIgnoreCase("held") || token.equalsIgnoreCase("item")
-            || token.equalsIgnoreCase("손") || token.equalsIgnoreCase("손아이템")) {
+            || (token.equalsIgnoreCase("\uc190") || token.equalsIgnoreCase("tangan")) || (token.equalsIgnoreCase("\uc190\uc544\uc774\ud15c") || token.equalsIgnoreCase("itemtangan"))) {
             Player player = asPlayer(sender);
             if (player == null) {
-                plugin.messages().send(sender, "&c콘솔에서는 hand 대신 <material> [수량]을 사용하세요.");
+                plugin.messages().send(sender, "&cDi konsol, gunakan <material> [jumlah], bukan hand.");
                 return null;
             }
             ItemStack hand = player.getItemInHand();
             if (hand == null || hand.getType() == Material.AIR || hand.getAmount() <= 0) {
-                plugin.messages().send(sender, "&c손에 든 아이템이 없습니다.");
+                plugin.messages().send(sender, "&cKamu tidak memegang item.");
                 return null;
             }
             return hand.clone();
@@ -2184,14 +2184,14 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
         Material material = StarterItems.matchMaterial(token);
         if (material == null || material == Material.AIR) {
-            plugin.messages().send(sender, "&c알 수 없는 아이템입니다: " + token);
+            plugin.messages().send(sender, "&cItem tidak dikenal: " + token);
             return null;
         }
         int amount = 1;
         if (args.length > tokenIndex + 1) {
             Integer parsedAmount = parsePositiveInt(args[tokenIndex + 1]);
             if (parsedAmount == null) {
-                plugin.messages().send(sender, "&c수량은 숫자여야 합니다.");
+                plugin.messages().send(sender, "&cJumlah harus berupa angka.");
                 return null;
             }
             amount = Math.min(2304, parsedAmount.intValue());
@@ -2201,7 +2201,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private Map<String, Object> defaultItemEntry(String token, ItemStack item) {
         if (token.equalsIgnoreCase("hand") || token.equalsIgnoreCase("held") || token.equalsIgnoreCase("item")
-            || token.equalsIgnoreCase("손") || token.equalsIgnoreCase("손아이템")) {
+            || (token.equalsIgnoreCase("\uc190") || token.equalsIgnoreCase("tangan")) || (token.equalsIgnoreCase("\uc190\uc544\uc774\ud15c") || token.equalsIgnoreCase("itemtangan"))) {
             return StarterItems.fromItem(item);
         }
         return StarterItems.fromMaterial(item.getType(), item.getAmount());
@@ -2210,7 +2210,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     private boolean isListDefaultItemsAction(String token) {
         return token.equalsIgnoreCase("list")
             || token.equalsIgnoreCase("show")
-            || token.equalsIgnoreCase("목록");
+            || (token.equalsIgnoreCase("\ubaa9\ub85d") || token.equalsIgnoreCase("daftar"));
     }
 
     private boolean isOpenDefaultItemsAction(String token) {
@@ -2219,8 +2219,8 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             || token.equalsIgnoreCase("open")
             || token.equalsIgnoreCase("chest")
             || token.equalsIgnoreCase("warehouse")
-            || token.equalsIgnoreCase("창고")
-            || token.equalsIgnoreCase("열기");
+            || (token.equalsIgnoreCase("\ucc3d\uace0") || token.equalsIgnoreCase("gudang"))
+            || (token.equalsIgnoreCase("\uc5f4\uae30") || token.equalsIgnoreCase("buka"));
     }
 
     private void saveDefaultItems(List<Map<String, Object>> entries) {
@@ -2230,12 +2230,12 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
 
     private void gamblingReward(CommandSender sender, String[] args) {
         if (args.length < 4) {
-            plugin.messages().send(sender, "&e/gw gamblereward <normal> <번호|add> hand|message|<material> [값]");
+            plugin.messages().send(sender, "&e/gw gamblereward <normal> <nomor|add> hand|message|<material> [nilai]");
             return;
         }
         String path = gamblingRewardPath(args[1]);
         if (path == null) {
-            plugin.messages().send(sender, "&c종류는 normal 또는 일반이어야 합니다.");
+            plugin.messages().send(sender, "&cJenis harus normal atau biasa.");
             return;
         }
         boolean add = isAddRewardToken(args[2]);
@@ -2245,90 +2245,90 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         if (!add) {
             number = parsePositiveInt(args[2]);
             if (number == null) {
-                plugin.messages().send(sender, "&c상품 번호는 숫자이거나 add여야 합니다.");
+                plugin.messages().send(sender, "&cNomor hadiah harus angka atau add.");
                 return;
             }
             index = number.intValue() - 1;
             if (index < 0 || index >= size) {
-                plugin.messages().send(sender, "&c상품 번호는 1-" + size + " 사이여야 합니다.");
+                plugin.messages().send(sender, "&cNomor hadiah harus antara 1-" + size + ".");
                 return;
             }
         }
 
         String action = args[3].toLowerCase(Locale.ROOT);
-        if (action.equals("message") || action.equals("msg") || action.equals("ment") || action.equals("멘트") || action.equals("문구")) {
+        if (action.equals("message") || action.equals("msg") || action.equals("ment") || (action.equals("\uba58\ud2b8") || action.equals("pesan")) || (action.equals("\ubb38\uad6c") || action.equals("teks"))) {
             if (add) {
-                plugin.messages().send(sender, "&c멘트는 먼저 상품을 추가한 뒤 상품 번호로 수정하세요.");
+                plugin.messages().send(sender, "&cTambahkan hadiah dulu, lalu ubah pesannya dengan nomor hadiah.");
                 return;
             }
             if (args.length < 5) {
-                plugin.messages().send(sender, "&e/gw gamblereward " + args[1] + " " + number + " message <멘트>");
+                plugin.messages().send(sender, "&e/gw gamblereward " + args[1] + " " + number + " message <pesan>");
                 return;
             }
             String message = joinArguments(args, 4);
             setGamblingRewardMessage(path, index, message);
-            plugin.messages().send(sender, "&a도박 " + gamblingRewardLabel(path) + " 상품 #" + number + " 멘트를 변경했습니다: &f" + message);
+            plugin.messages().send(sender, "&aJudi " + gamblingRewardLabel(path) + " hadiah #" + number + " pesan diubah: &f" + message);
             return;
         }
         if (action.equals("hand") || action.equals("held") || action.equals("sethand")
-            || action.equals("item") || action.equals("손") || action.equals("손아이템")) {
+            || action.equals("item") || (action.equals("\uc190") || action.equals("tangan")) || (action.equals("\uc190\uc544\uc774\ud15c") || action.equals("itemtangan"))) {
             Player player = asPlayer(sender);
             if (player == null) {
-                plugin.messages().send(sender, "&c콘솔에서는 hand 대신 <material> [수량]을 사용하세요.");
+                plugin.messages().send(sender, "&cDi konsol, gunakan <material> [jumlah], bukan hand.");
                 return;
             }
             ItemStack hand = player.getItemInHand();
             if (hand == null || hand.getType() == Material.AIR || hand.getAmount() <= 0) {
-                plugin.messages().send(sender, "&c손에 든 아이템이 없습니다.");
+                plugin.messages().send(sender, "&cKamu tidak memegang item.");
                 return;
             }
             if (add) {
                 int added = addGamblingRewardItem(path, hand);
-                plugin.messages().send(sender, "&a도박 " + gamblingRewardLabel(path) + " 상품 #" + (added + 1) + "을 손 아이템으로 추가했습니다.");
+                plugin.messages().send(sender, "&aJudi " + gamblingRewardLabel(path) + " hadiah #" + (added + 1) + " ditambahkan sebagai item di tangan.");
                 return;
             }
             setGamblingRewardItem(path, index, hand);
-            plugin.messages().send(sender, "&a도박 " + gamblingRewardLabel(path) + " 상품 #" + number + " 아이템을 손 아이템으로 변경했습니다.");
+            plugin.messages().send(sender, "&aJudi " + gamblingRewardLabel(path) + " hadiah #" + number + " itemnya diubah ke item di tangan.");
             return;
         }
 
         Material material = matchRewardMaterial(args[3]);
         if (material == null || material == Material.AIR) {
-            plugin.messages().send(sender, "&c알 수 없는 아이템입니다: " + args[3]);
+            plugin.messages().send(sender, "&cItem tidak dikenal: " + args[3]);
             return;
         }
         int amount = 1;
         if (args.length >= 5) {
             Integer parsedAmount = parsePositiveInt(args[4]);
             if (parsedAmount == null) {
-                plugin.messages().send(sender, "&c수량은 숫자여야 합니다.");
+                plugin.messages().send(sender, "&cJumlah harus berupa angka.");
                 return;
             }
             amount = Math.min(2304, parsedAmount.intValue());
         }
         if (add) {
             int added = addGamblingRewardMaterial(path, material, amount);
-            plugin.messages().send(sender, "&a도박 " + gamblingRewardLabel(path) + " 상품 #" + (added + 1) + "을 "
-                + material.name() + " " + amount + "개로 추가했습니다.");
+            plugin.messages().send(sender, "&aJudi " + gamblingRewardLabel(path) + " hadiah #" + (added + 1) + " ditambahkan: "
+                + material.name() + " " + amount + ".");
             return;
         }
         setGamblingRewardMaterial(path, index, material, amount);
-        plugin.messages().send(sender, "&a도박 " + gamblingRewardLabel(path) + " 상품 #" + number + " 아이템을 "
-            + material.name() + " " + amount + "개로 변경했습니다.");
+        plugin.messages().send(sender, "&aJudi " + gamblingRewardLabel(path) + " hadiah #" + number + " item diubah menjadi "
+            + material.name() + " " + amount + ".");
     }
 
     private String gamblingRewardPath(String token) {
         if (token == null) {
             return null;
         }
-        if (token.equalsIgnoreCase("normal") || token.equalsIgnoreCase("일반")) {
+        if (token.equalsIgnoreCase("normal") || (token.equalsIgnoreCase("\uc77c\ubc18") || token.equalsIgnoreCase("biasa"))) {
             return "gambling.rewards.normal";
         }
         return null;
     }
 
     private String gamblingRewardLabel(String path) {
-        return "일반";
+        return "biasa";
     }
 
     private Material matchRewardMaterial(String token) {
@@ -2347,7 +2347,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             && (token.equalsIgnoreCase("add")
                 || token.equalsIgnoreCase("append")
                 || token.equalsIgnoreCase("new")
-                || token.equalsIgnoreCase("추가"));
+                || (token.equalsIgnoreCase("\ucd94\uac00") || token.equalsIgnoreCase("ditambahkan")));
     }
 
     private void setGamblingRewardItem(String path, int index, ItemStack item) {
@@ -2420,7 +2420,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         reward.put("material", material.name());
         reward.put("amount", amount);
-        reward.put("message", "&a도박 상품에 당첨되었습니다!");
+        reward.put("message", "&aKamu menang hadiah judi!");
         updated.add(reward);
         config.set(path, updated);
         plugin.saveConfig();
@@ -2525,13 +2525,13 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return Collections.emptyList();
         }
         if (sub.equals("dummy")) {
-            if (args.length == 2) return startsWith(Arrays.asList("spawn", "remove", "team", "move", "reset", "소환", "제거", "팀", "이동", "초기화"), args[1]);
-            if (args.length == 3 && (args[1].equalsIgnoreCase("team") || args[1].equals("팀"))) {
+            if (args.length == 2) return startsWith(Arrays.asList("spawn", "remove", "team", "move", "reset", "panggil", "hapus", "tim", "pindah", "reset"), args[1]);
+            if (args.length == 3 && (args[1].equalsIgnoreCase("team") || (args[1].equals("\ud300") || args[1].equals("tim")))) {
                 List<String> values = new ArrayList<String>(GodTeam.ids());
-                values.addAll(Arrays.asList("ally", "enemy", "아군", "적군"));
+                values.addAll(Arrays.asList("ally", "enemy", "sekutu", "musuh"));
                 return startsWith(values, args[2]);
             }
-            if (args.length == 3 && (args[1].equalsIgnoreCase("move") || args[1].equals("이동"))) return startsWith(Arrays.asList("on", "off"), args[2]);
+            if (args.length == 3 && (args[1].equalsIgnoreCase("move") || (args[1].equals("\uc774\ub3d9") || args[1].equals("pindah")))) return startsWith(Arrays.asList("on", "off"), args[2]);
             return Collections.emptyList();
         }
         if (args.length == 3 && (sub.equals("world") || sub.equals("map")) && isHelpToken(args[1])) {
@@ -2614,33 +2614,33 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return startsWith(values, args[1]);
         }
         if (args.length == 3 && sub.equals("map")
-            && (args[1].equalsIgnoreCase("select") || args[1].equalsIgnoreCase("선택"))) {
+            && (args[1].equalsIgnoreCase("select") || (args[1].equalsIgnoreCase("\uc120\ud0dd") || args[1].equalsIgnoreCase("pilih")))) {
             return startsWith(mapNameSuggestions(), args[2]);
         }
         if (args.length == 3 && sub.equals("world")) {
-            if (args[1].equalsIgnoreCase("tp") || args[1].equalsIgnoreCase("teleport") || args[1].equalsIgnoreCase("이동")) {
+            if (args[1].equalsIgnoreCase("tp") || args[1].equalsIgnoreCase("teleport") || (args[1].equalsIgnoreCase("\uc774\ub3d9") || args[1].equalsIgnoreCase("pindah"))) {
                 return startsWith(worldNameSuggestions(), args[2]);
             }
-            if (args[1].equalsIgnoreCase("load") || args[1].equalsIgnoreCase("로드")) {
+            if (args[1].equalsIgnoreCase("load") || (args[1].equalsIgnoreCase("\ub85c\ub4dc") || args[1].equalsIgnoreCase("muat"))) {
                 return startsWith(unloadedWorldNameSuggestions(), args[2]);
             }
-            if (args[1].equalsIgnoreCase("copy") || args[1].equalsIgnoreCase("clone") || args[1].equalsIgnoreCase("복사")) {
+            if (args[1].equalsIgnoreCase("copy") || args[1].equalsIgnoreCase("clone") || (args[1].equalsIgnoreCase("\ubcf5\uc0ac") || args[1].equalsIgnoreCase("salin"))) {
                 return startsWith(worldNameSuggestions(), args[2]);
             }
-            if (args[1].equalsIgnoreCase("create") || args[1].equalsIgnoreCase("new") || args[1].equalsIgnoreCase("생성")) {
+            if (args[1].equalsIgnoreCase("create") || args[1].equalsIgnoreCase("new") || (args[1].equalsIgnoreCase("\uc0dd\uc131") || args[1].equalsIgnoreCase("buat"))) {
                 return startsWith(Arrays.asList("game", "lobby", "arena"), args[2]);
             }
-            if (args[1].equalsIgnoreCase("game") || args[1].equalsIgnoreCase("gameworld") || args[1].equalsIgnoreCase("게임")) {
+            if (args[1].equalsIgnoreCase("game") || args[1].equalsIgnoreCase("gameworld") || (args[1].equalsIgnoreCase("\uac8c\uc784") || args[1].equalsIgnoreCase("game"))) {
                 List<String> values = new ArrayList<String>();
                 values.add("clear");
                 values.addAll(worldNameSuggestions());
                 return startsWith(values, args[2]);
             }
             if (args[1].equalsIgnoreCase("unload") || args[1].equalsIgnoreCase("delete") || args[1].equalsIgnoreCase("remove")
-                || args[1].equalsIgnoreCase("언로드") || args[1].equalsIgnoreCase("삭제")) {
+                || (args[1].equalsIgnoreCase("\uc5b8\ub85c\ub4dc") || args[1].equalsIgnoreCase("bongkar")) || (args[1].equalsIgnoreCase("\uc0ad\uc81c") || args[1].equalsIgnoreCase("hapus"))) {
                 return startsWith(worldNameSuggestions(), args[2]);
             }
-            if (args[1].equalsIgnoreCase("backup") || args[1].equalsIgnoreCase("backups") || args[1].equalsIgnoreCase("백업")) {
+            if (args[1].equalsIgnoreCase("backup") || args[1].equalsIgnoreCase("backups") || (args[1].equalsIgnoreCase("\ubc31\uc5c5") || args[1].equalsIgnoreCase("backup"))) {
                 return startsWith(Arrays.asList("create", "list", "load"), args[2]);
             }
             if (args[1].equalsIgnoreCase("lobby") || worldByName(args[1]) != null) {
@@ -2648,35 +2648,35 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (args.length == 4 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("tp") || args[1].equalsIgnoreCase("teleport") || args[1].equalsIgnoreCase("이동"))) {
+            && (args[1].equalsIgnoreCase("tp") || args[1].equalsIgnoreCase("teleport") || (args[1].equalsIgnoreCase("\uc774\ub3d9") || args[1].equalsIgnoreCase("pindah")))) {
             return startsWith(onlinePlayerNames(), args[3]);
         }
         if (args.length == 4 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("create") || args[1].equalsIgnoreCase("new") || args[1].equalsIgnoreCase("생성"))) {
+            && (args[1].equalsIgnoreCase("create") || args[1].equalsIgnoreCase("new") || (args[1].equalsIgnoreCase("\uc0dd\uc131") || args[1].equalsIgnoreCase("buat")))) {
             return startsWith(Arrays.asList("normal", "flat", "void"), args[3]);
         }
         if (args.length == 4 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("load") || args[1].equalsIgnoreCase("로드"))) {
+            && (args[1].equalsIgnoreCase("load") || (args[1].equalsIgnoreCase("\ub85c\ub4dc") || args[1].equalsIgnoreCase("muat")))) {
             return startsWith(Arrays.asList("normal", "flat", "void"), args[3]);
         }
         if (args.length == 5 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("copy") || args[1].equalsIgnoreCase("clone") || args[1].equalsIgnoreCase("복사"))) {
+            && (args[1].equalsIgnoreCase("copy") || args[1].equalsIgnoreCase("clone") || (args[1].equalsIgnoreCase("\ubcf5\uc0ac") || args[1].equalsIgnoreCase("salin")))) {
             return startsWith(Arrays.asList("normal", "flat", "void"), args[4]);
         }
         if (args.length == 4 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("delete") || args[1].equalsIgnoreCase("remove") || args[1].equalsIgnoreCase("삭제"))) {
+            && (args[1].equalsIgnoreCase("delete") || args[1].equalsIgnoreCase("remove") || (args[1].equalsIgnoreCase("\uc0ad\uc81c") || args[1].equalsIgnoreCase("hapus")))) {
             return startsWith(Arrays.asList("confirm"), args[3]);
         }
         if (args.length == 4 && sub.equals("world")
-            && (args[1].equalsIgnoreCase("backup") || args[1].equalsIgnoreCase("backups") || args[1].equalsIgnoreCase("백업"))
-            && (args[2].equalsIgnoreCase("load") || args[2].equalsIgnoreCase("로드"))) {
+            && (args[1].equalsIgnoreCase("backup") || args[1].equalsIgnoreCase("backups") || (args[1].equalsIgnoreCase("\ubc31\uc5c5") || args[1].equalsIgnoreCase("backup")))
+            && (args[2].equalsIgnoreCase("load") || (args[2].equalsIgnoreCase("\ub85c\ub4dc") || args[2].equalsIgnoreCase("muat")))) {
             return startsWith(backupNameSuggestions(), args[3]);
         }
         if (args.length == 2 && sub.equals("urf")) {
             return startsWith(Arrays.asList("on", "off", "toggle", "20%", "50%", "100%", "percent"), args[1]);
         }
         if (args.length == 2 && sub.equals("gamblereward")) {
-            return startsWith(Arrays.asList("normal", "일반"), args[1]);
+            return startsWith(Arrays.asList("normal", "biasa"), args[1]);
         }
         if (args.length == 3 && sub.equals("gamblereward")) {
             return startsWith(gamblingRewardIndexes(args[1]), args[2]);
@@ -2690,11 +2690,11 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return startsWith(Arrays.asList("gui", "list", "add", "set", "remove", "clear", "reset"), args[1]);
         }
         if (args.length == 3 && sub.equals("defaultitems")
-            && (args[1].equalsIgnoreCase("add") || args[1].equalsIgnoreCase("추가"))) {
+            && (args[1].equalsIgnoreCase("add") || (args[1].equalsIgnoreCase("\ucd94\uac00") || args[1].equalsIgnoreCase("ditambahkan")))) {
             return startsWith(defaultItemMaterialSuggestions(), args[2]);
         }
         if (args.length == 3 && sub.equals("defaultitems")
-            && (args[1].equalsIgnoreCase("set") || args[1].equalsIgnoreCase("remove") || args[1].equalsIgnoreCase("삭제"))) {
+            && (args[1].equalsIgnoreCase("set") || args[1].equalsIgnoreCase("remove") || (args[1].equalsIgnoreCase("\uc0ad\uc81c") || args[1].equalsIgnoreCase("hapus")))) {
             return startsWith(defaultItemIndexes(), args[2]);
         }
         if (args.length == 4 && sub.equals("defaultitems") && args[1].equalsIgnoreCase("set")) {
@@ -2713,17 +2713,17 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return startsWith(Arrays.asList("status", "wooden", "stone", "iron", "diamond", "all"), args[1]);
         }
         if (args.length == 3 && sub.equals("pickaxe")) {
-            return startsWith(Arrays.asList("open", "off", "0", "5", "10", "15", "20", "30", "300초"), args[2]);
+            return startsWith(Arrays.asList("open", "off", "0", "5", "10", "15", "20", "30", "300detik"), args[2]);
         }
         if (args.length == 3 && sub.equals("urf")
-            && (args[1].equalsIgnoreCase("percent") || args[1].equalsIgnoreCase("rate") || args[1].equalsIgnoreCase("배율"))) {
+            && (args[1].equalsIgnoreCase("percent") || args[1].equalsIgnoreCase("rate") || (args[1].equalsIgnoreCase("\ubc30\uc728") || args[1].equalsIgnoreCase("rasio")))) {
             return startsWith(Arrays.asList("0%", "20%", "50%", "100%"), args[2]);
         }
         if (args.length == 2 && sub.equals("test")) {
             return startsWith(abilityIdSuggestions(), args[1]);
         }
         if (args.length == 2 && sub.equals("clear")) {
-            List<String> values = new ArrayList<String>(Arrays.asList("self", "all", "본인", "전체"));
+            List<String> values = new ArrayList<String>(Arrays.asList("self", "all", "diri", "semua"));
             values.addAll(onlinePlayerNames());
             return startsWith(values, args[1]);
         }
@@ -2871,7 +2871,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         if (includeAuto) {
             teams.add("auto");
-            teams.add("자동");
+            teams.add("otomatis");
         }
         return teams;
     }
@@ -2965,7 +2965,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             && (token.equalsIgnoreCase("auto")
                 || token.equalsIgnoreCase("random")
                 || token.equalsIgnoreCase("balanced")
-                || token.equalsIgnoreCase("자동"));
+                || (token.equalsIgnoreCase("\uc790\ub3d9") || token.equalsIgnoreCase("otomatis")));
     }
 
     private boolean isThemachyAbilityAction(String token) {
@@ -2986,7 +2986,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             && (token.equalsIgnoreCase("list")
                 || token.equalsIgnoreCase("assigned")
                 || token.equalsIgnoreCase("assignments")
-                || token.equalsIgnoreCase("배정"));
+                || (token.equalsIgnoreCase("\ubc30\uc815") || token.equalsIgnoreCase("atur")));
     }
 
     private boolean isAbilityCatalogAction(String token) {
@@ -2994,7 +2994,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             && (token.equalsIgnoreCase("catalog")
                 || token.equalsIgnoreCase("book")
                 || token.equalsIgnoreCase("all")
-                || token.equalsIgnoreCase("도감"));
+                || (token.equalsIgnoreCase("\ub3c4\uac10") || token.equalsIgnoreCase("katalog")));
     }
 
     private String join(List<String> values) {
@@ -3037,7 +3037,7 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     }
 
     private String stoneCost(int cost) {
-        return cost <= 0 ? "없음" : cost + "개";
+        return cost <= 0 ? "tiada" : cost + " buah";
     }
 
     private Integer parsePercent(String text) {
@@ -3060,8 +3060,11 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return null;
         }
         String normalized = text.trim();
-        if (normalized.endsWith("초") || normalized.endsWith("회")) {
-            normalized = normalized.substring(0, normalized.length() - 1).trim();
+        for (String suffix : new String[] {"detik", "kali", "\uCD08", "\uD68C"}) {
+            if (normalized.endsWith(suffix)) {
+                normalized = normalized.substring(0, normalized.length() - suffix.length()).trim();
+                break;
+            }
         }
         try {
             return Integer.valueOf(Integer.parseInt(normalized));
@@ -3076,11 +3079,11 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         }
         String normalized = text.trim().toLowerCase(Locale.ROOT);
         if (normalized.equals("open") || normalized.equals("now") || normalized.equals("on")
-            || normalized.equals("열기") || normalized.equals("해제") || normalized.equals("켜기")) {
+            || (normalized.equals("\uc5f4\uae30") || normalized.equals("buka")) || (normalized.equals("\ud574\uc81c") || normalized.equals("lepas")) || (normalized.equals("\ucf1c\uae30") || normalized.equals("nyalakan"))) {
             return Integer.valueOf(0);
         }
-        if (normalized.equals("off") || normalized.equals("disable") || normalized.equals("닫기")
-            || normalized.equals("꺼짐") || normalized.equals("끄기")) {
+        if (normalized.equals("off") || normalized.equals("disable") || (normalized.equals("\ub2eb\uae30") || normalized.equals("tutup"))
+            || (normalized.equals("\uaebc\uc9d0") || normalized.equals("mati")) || (normalized.equals("\ub044\uae30") || normalized.equals("matikan"))) {
             return Integer.valueOf(-1);
         }
         int multiplier = 60;
@@ -3096,7 +3099,10 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         } else if (normalized.endsWith("sec")) {
             multiplier = 1;
             normalized = normalized.substring(0, normalized.length() - "sec".length()).trim();
-        } else if (normalized.endsWith("s") || normalized.endsWith("초")) {
+        } else if (normalized.endsWith("detik") || normalized.endsWith("\uCD08")) {
+            multiplier = 1;
+            normalized = normalized.substring(0, normalized.length() - (normalized.endsWith("detik") ? 5 : 1)).trim();
+        } else if (normalized.endsWith("s")) {
             multiplier = 1;
             normalized = normalized.substring(0, normalized.length() - 1).trim();
         } else if (normalized.endsWith("minutes")) {
@@ -3107,7 +3113,9 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             normalized = normalized.substring(0, normalized.length() - "mins".length()).trim();
         } else if (normalized.endsWith("min")) {
             normalized = normalized.substring(0, normalized.length() - "min".length()).trim();
-        } else if (normalized.endsWith("m") || normalized.endsWith("분")) {
+        } else if (normalized.endsWith("menit") || normalized.endsWith("\ubd84")) {
+            normalized = normalized.substring(0, normalized.length() - (normalized.endsWith("menit") ? 5 : 1)).trim();
+        } else if (normalized.endsWith("m")) {
             normalized = normalized.substring(0, normalized.length() - 1).trim();
         }
         try {
@@ -3127,19 +3135,19 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
             return null;
         }
         String normalized = token.toLowerCase(Locale.ROOT).trim();
-        if (normalized.equals("wood") || normalized.equals("wooden") || normalized.equals("나무")) {
+        if (normalized.equals("wood") || normalized.equals("wooden") || (normalized.equals("\ub098\ubb34") || normalized.equals("kayu"))) {
             return PickaxeUnlockTarget.WOODEN;
         }
-        if (normalized.equals("stone") || normalized.equals("돌")) {
+        if (normalized.equals("stone") || (normalized.equals("\ub3cc") || normalized.equals("batu"))) {
             return PickaxeUnlockTarget.STONE;
         }
-        if (normalized.equals("iron") || normalized.equals("철")) {
+        if (normalized.equals("iron") || (normalized.equals("\ucca0") || normalized.equals("besi"))) {
             return PickaxeUnlockTarget.IRON;
         }
-        if (normalized.equals("diamond") || normalized.equals("dia") || normalized.equals("다이아")) {
+        if (normalized.equals("diamond") || normalized.equals("dia") || (normalized.equals("\ub2e4\uc774\uc544") || normalized.equals("diamond"))) {
             return PickaxeUnlockTarget.DIAMOND;
         }
-        if (normalized.equals("all") || normalized.equals("전체")) {
+        if (normalized.equals("all") || (normalized.equals("\uc804\uccb4") || normalized.equals("semua"))) {
             return PickaxeUnlockTarget.ALL;
         }
         return null;
@@ -3157,29 +3165,29 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
     }
 
     private String pickaxeTargetLabel(PickaxeUnlockTarget target) {
-        return target == PickaxeUnlockTarget.ALL ? "전체" : target.label;
+        return target == PickaxeUnlockTarget.ALL ? "semua" : target.label;
     }
 
     private String pickaxeUnlockStateText(int seconds) {
         if (seconds < 0) {
-            return "자동 해제 안 함";
+            return "Tidak dibuka otomatis";
         }
         if (!gameManager.isRunning()) {
             return pickaxeUnlockText(seconds);
         }
         long elapsed = gameManager.runningElapsedSeconds();
         if (elapsed >= seconds) {
-            return pickaxeUnlockText(seconds) + ChatColor.GREEN + " (열림)";
+            return pickaxeUnlockText(seconds) + ChatColor.GREEN + " (Terbuka)";
         }
-        return pickaxeUnlockText(seconds) + ChatColor.GRAY + " (남은 시간 " + formatSeconds(seconds - elapsed) + ")";
+        return pickaxeUnlockText(seconds) + ChatColor.GRAY + " (sisa waktu " + formatSeconds(seconds - elapsed) + ")";
     }
 
     private String pickaxeUnlockText(int seconds) {
         if (seconds < 0) {
-            return "자동 해제 안 함";
+            return "Tidak dibuka otomatis";
         }
         if (seconds == 0) {
-            return "즉시 열림";
+            return "Langsung terbuka";
         }
         return formatSeconds(seconds);
     }
@@ -3189,20 +3197,20 @@ public final class GodWarCommand implements CommandExecutor, TabCompleter {
         long minutes = safeSeconds / 60L;
         long remain = safeSeconds % 60L;
         if (minutes <= 0L) {
-            return remain + "초";
+            return remain + " detik";
         }
         if (remain == 0L) {
-            return minutes + "분";
+            return minutes + "menit";
         }
-        return minutes + "분 " + remain + "초";
+        return minutes + " menit " + remain + " detik";
     }
 
     private enum PickaxeUnlockTarget {
-        WOODEN("나무", "core.pickaxe-unlock.wooden-seconds"),
-        STONE("돌", "core.pickaxe-unlock.stone-seconds"),
-        IRON("철", "core.pickaxe-unlock.iron-seconds"),
-        DIAMOND("다이아", "core.pickaxe-unlock.diamond-seconds"),
-        ALL("전체", null);
+        WOODEN("kayu", "core.pickaxe-unlock.wooden-seconds"),
+        STONE("batu", "core.pickaxe-unlock.stone-seconds"),
+        IRON("besi", "core.pickaxe-unlock.iron-seconds"),
+        DIAMOND("diamond", "core.pickaxe-unlock.diamond-seconds"),
+        ALL("semua", null);
 
         private final String label;
         private final String path;

@@ -7,18 +7,18 @@ import java.util.Locale;
 
 /** Public navigation destinations; confirmation dialogs are intentionally not destinations. */
 public enum SettingsPage {
-    MAIN("main", "설정 메인", "전체 설정 메뉴", SettingsView.MAIN, "home", "메인"),
-    GAME("game", "게임 진행", "시작 조건, 능력 추첨, 지급, 시작/종료", SettingsView.GAME, "게임", "진행"),
-    TEAM("team", "팀", "팀 배정과 스폰·심장 등록", SettingsView.TEAM, "teams", "팀"),
-    WORLD("world", "월드", "게임 월드, 초기화, 시간, 난이도", SettingsView.WORLD, "월드", "맵"),
-    CORE("core", "심장 보호", "심장 파괴 조건과 보호 해제 시간", SettingsView.WORLD_CORE, "코어", "심장"),
-    RULES("rules", "월드 게임룰", "사망 시 아이템, 시간·날씨, 위치 표시", SettingsView.WORLD_RULES, "gamerule", "게임룰"),
-    PROTECTION("protection", "코어 보호", "곡괭이별 심장 파괴 허용 시간", SettingsView.PICKAXE_UNLOCK, "pickaxe", "보호", "곡괭이"),
-    DISPLAY("display", "화면 / 연출", "메뉴 텍스처, 메시지, 능력 효과", SettingsView.DISPLAY, "표시", "화면", "연출"),
-    COMBAT("combat", "전투 / 부활", "우르프, 킬타임, 팀킬, 부활·탈락", SettingsView.COMBAT, "urf", "전투", "부활", "우르프"),
-    GAMBLING("gambling", "도박", "도박 사용, 가격, 보상", SettingsView.GAMBLING, "gamble", "도박"),
-    REWARDS("rewards", "도박 확률", "상품별 당첨 확률 바꾸기", SettingsView.GAMBLING_NORMAL, "reward", "chance", "보상", "확률"),
-    ITEMS("items", "기본 지급 아이템", "시작 아이템 창고", null, "kit", "starteritems", "기본템", "시작템");
+    MAIN("main", "Pengaturan Utama", "Seluruh menu pengaturan", SettingsView.MAIN, "home", "utama"),
+    GAME("game", "Jalannya Game", "Syarat mulai, undian kemampuan, pemberian item, mulai/akhiri", SettingsView.GAME, "game", "progres"),
+    TEAM("team", "tim", "Pembagian tim dan registrasi spawn·jantung", SettingsView.TEAM, "teams", "tim"),
+    WORLD("world", "world", "World game, reset, waktu, kesulitan", SettingsView.WORLD, "world", "map"),
+    CORE("core", "Proteksi Jantung", "Syarat hancur jantung dan waktu pelepasan proteksi", SettingsView.WORLD_CORE, "core", "jantung"),
+    RULES("rules", "Gamerule World", "Item saat mati, waktu·cuaca, tampilan koordinat", SettingsView.WORLD_RULES, "gamerule", "aturangame"),
+    PROTECTION("protection", "Proteksi Core", "Waktu izin hancur jantung per pickaxe", SettingsView.PICKAXE_UNLOCK, "pickaxe", "proteksi", "beliung"),
+    DISPLAY("display", "Tampilan / Efek", "Tekstur menu, pesan, efek kemampuan", SettingsView.DISPLAY, "tampilan", "layar", "efek"),
+    COMBAT("combat", "Tempur / Respawn", "URF, kill time, team kill, respawn·eliminasi", SettingsView.COMBAT, "urf", "tempur", "respawn", "urf"),
+    GAMBLING("gambling", "judi", "Penggunaan judi, harga, hadiah", SettingsView.GAMBLING, "gamble", "judi"),
+    REWARDS("rewards", "Peluang Judi", "Ubah peluang menang tiap hadiah", SettingsView.GAMBLING_NORMAL, "reward", "chance", "hadiah", "peluang"),
+    ITEMS("items", "Item bawaan", "Penyimpanan item awal", null, "kit", "starteritems", "itemdasar", "itemawal");
 
     private final String id;
     private final String title;

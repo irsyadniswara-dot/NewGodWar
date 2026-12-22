@@ -16,10 +16,10 @@ public final class AbilityUsageTest {
             checkUsage(ability.id(), ability.advancedSkill());
         }
         AbilityDefinition voodoo = registry.get("voodoo");
-        assertTrue(voodoo.normalSkill().contains("팻말을 좌클릭"));
-        assertTrue(voodoo.passiveSkill().contains("7초"));
-        assertTrue(registry.get("counter").normalSkill().contains("/x <플레이어>"));
-        assertTrue(registry.get("hecate").advancedSkill().contains("/x <플레이어>"));
+        assertTrue(voodoo.normalSkill().contains("klik kiri papan"));
+        assertTrue(voodoo.passiveSkill().contains("7 detik"));
+        assertTrue(registry.get("counter").normalSkill().contains("/x <pemain>"));
+        assertTrue(registry.get("hecate").advancedSkill().contains("/x <pemain>"));
     }
 
     @Test
@@ -34,8 +34,8 @@ public final class AbilityUsageTest {
     }
 
     private void checkUsage(String id, String skill) {
-        if (skill.isEmpty() || "없음".equals(skill)) return;
+        if (skill.isEmpty() || "tiada".equals(skill)) return;
         assertTrue(id + ": missing input instructions: " + skill,
-            skill.contains("클릭") || skill.contains("채팅"));
+            skill.contains("klik") || skill.contains("chat"));
     }
 }

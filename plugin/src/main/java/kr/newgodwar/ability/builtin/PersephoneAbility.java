@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "persephone",
-    name = "페르세포네",
-    description = "봄의 회복과 저승의 뿌리로 전장을 보조합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 18블록 안에서 바라보는 적에게 8초 동안 감속 IV와 약화를 줍니다.",
+    name = "Persephone",
+    description = "Mendukung medan perang dengan pemulihan musim semi dan akar dunia bawah.",
+    normalSkill = "Klik kiri Blaze Rod: Memberi musuh yang kamu lihat dalam 18 blok Slowness IV dan Weakness selama 8 detik.",
     normalStoneCost = 12,
     normalCooldownSeconds = 55,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 반경 7블록 아군의 체력을 4 회복하고 8초 재생을 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Memulihkan 4 HP kamu dan sekutu radius 7 blok serta memberi Regeneration 8 detik.",
     advancedStoneCost = 22,
     advancedCooldownSeconds = 115,
-    passiveSkill = "피해를 받아 체력이 8(하트 4칸) 이하가 되면 30% 확률로 8초 재생을 얻습니다. 발동 후 60초 동안은 다시 발동하지 않습니다.",
+    passiveSkill = "Saat menerima damage dan HP menjadi 8 (4 hati) atau kurang, ada peluang 30% mendapat Regeneration 8 detik. Setelah aktif, tidak aktif lagi selama 60 detik.",
     grade = AbilityGrade.A
 )
 final class PersephoneAbility extends BaseAbility {
@@ -81,7 +81,7 @@ final class PersephoneAbility extends BaseAbility {
         if (rollChance(3, 10)) {
             bloomReadyAt = now + context.plugin().abilities().scaleCooldownMillis(60 * 1000L);
             effect(context, player, PotionEffectType.REGENERATION, 8, 0);
-            player.sendMessage(ChatColor.GREEN + "페르세포네의 봄기운이 잠시 피어납니다.");
+            player.sendMessage(ChatColor.GREEN + "Aura musim semi Persephone mekar sejenak.");
         }
     }
 }

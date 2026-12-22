@@ -14,7 +14,7 @@ public final class Messages {
     }
 
     public String prefix() {
-        return color(plugin.getConfig().getString("messages.prefix", "&6[신들의 전쟁]&r "));
+        return color(plugin.getConfig().getString("messages.prefix", "&6[Perang Dewa]&r "));
     }
 
     public String get(String path) {

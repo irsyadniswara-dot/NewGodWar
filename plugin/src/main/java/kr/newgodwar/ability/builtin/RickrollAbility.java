@@ -14,15 +14,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "rickroll",
-    name = "릭롤",
-    description = "예상 밖의 공연으로 적의 움직임과 시야를 흔듭니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 8블록 적에게 9초 동안 혼란, 감속 II, 약화를 줍니다.",
+    name = "Rickroll",
+    description = "Mengacaukan gerakan dan pandangan musuh dengan pertunjukan tak terduga.",
+    normalSkill = "Klik kiri Blaze Rod: memberi musuh dalam radius 8 blok Nausea, Slowness II, dan Weakness selama 9 detik.",
     normalStoneCost = 14,
     normalCooldownSeconds = 60,
-    advancedSkill = "블레이즈 막대기 우클릭: 22블록 안에서 바라보는 적을 자신의 바로 앞으로 끌어오고 실명 7초와 혼란 8초를 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: menarik musuh yang kamu tatap dalam jarak 22 blok tepat ke depanmu, lalu memberi Blindness 7 detik dan Nausea 8 detik.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 115,
-    passiveSkill = "공격받으면 20% 확률로 공격자에게 8초 혼란을 줍니다.",
+    passiveSkill = "Saat diserang, ada peluang 20% memberi penyerang Nausea selama 8 detik.",
     grade = AbilityGrade.B
 )
 final class RickrollAbility extends BaseAbility {
@@ -40,7 +40,7 @@ final class RickrollAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 8, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useNormal(context, player)) {
@@ -49,7 +49,7 @@ final class RickrollAbility extends BaseAbility {
                 effect(context, target, "SLOWNESS", "SLOW", 9, 1);
                 effect(context, target, PotionEffectType.WEAKNESS, 9, 0);
             }
-            player.sendMessage(ChatColor.LIGHT_PURPLE + "예상 밖의 공연이 시작됩니다.");
+            player.sendMessage(ChatColor.LIGHT_PURPLE + "Pertunjukan tak terduga dimulai.");
         }
     }
 

@@ -65,7 +65,7 @@ public final class EffectArtPack implements Listener {
         if (send == null || !player.isOnline()) return;
         loaded.remove(player.getUniqueId());offered.add(player.getUniqueId());
         try {
-            if (eventId != null) send.invoke(player,id,url,hash,"NewGodWar 메뉴 아이콘 · 능력 빛·문양·잔상",false);
+            if (eventId != null) send.invoke(player,id,url,hash,"Ikon menu NewGodWar · cahaya, pola, dan jejak efek kemampuan",false);
             else send.invoke(player,url,hash);
         }
         catch (Exception error) { offered.remove(player.getUniqueId());plugin.getLogger().warning("Could not offer ability art pack: "+error.getMessage()); }

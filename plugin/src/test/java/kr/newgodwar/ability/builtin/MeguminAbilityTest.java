@@ -26,7 +26,7 @@ public final class MeguminAbilityTest {
         assertTrue(restored.cooldownRemainingMillis(1) > 40000L);
         assertTrue(restored.cooldownRemainingMillis(1) <= 42000L);
         assertTrue(restored.cooldownRemainingMillis(2) > 15000L);
-        assertTrue(restored.activeTimerLines().stream().noneMatch(line -> line.contains("폭렬 발동")));
+        assertTrue(restored.activeTimerLines().stream().noneMatch(line -> line.contains("meledak")));
         assertFalse(restored.isSkillConsumed(1));
     }
 }

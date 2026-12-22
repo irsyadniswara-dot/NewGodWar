@@ -39,7 +39,7 @@ final class HelpChat {
     static void header(CommandSender sender, String title, int page, int pages, int count) {
         sender.sendMessage("");
         sender.sendMessage(ChatColor.GOLD + "§l NewGodWar §r§8› §f" + title
-            + (count < 0 ? "" : " §8| §e" + page + "/" + pages + " §7· " + count + "개"));
+            + (count < 0 ? "" : " §8| §e" + page + "/" + pages + " §7· " + count + " buah"));
     }
 
     static void section(CommandSender sender, String title, boolean admin) {
@@ -52,7 +52,7 @@ final class HelpChat {
         for (int index = 0; index < namesAndTopics.length; index += 2) {
             String name = namesAndTopics[index];
             String command = "/gw help " + namesAndTopics[index + 1];
-            append(navigation, link("§e[" + name + "] ", command, "§f" + command + "\n§7" + name + " 보기", true));
+            append(navigation, link("§e[" + name + "] ", command, "§f" + command + "\n§7" + name + " (lihat)", true));
             if (index > 0) fallback.append(" §8| §7");
             fallback.append(name).append(": §f").append(command);
         }
@@ -66,23 +66,23 @@ final class HelpChat {
     }
 
     static void footer(CommandSender sender, String prefix, int page, int pages) {
-        String home = "§e[기본 명령]";
-        String previous = "§b[이전]";
-        String next = "§b[다음]";
+        String home = "§e[Perintah Dasar]";
+        String previous = "§b[Sebelumnya]";
+        String next = "§b[Berikutnya]";
         if (!(sender instanceof Player)) {
-            sender.sendMessage("§7 기본 명령: /gw" + (page > 1 ? " | 이전: " + prefix + " " + (page - 1) : "")
-                + (page < pages ? " | 다음: " + prefix + " " + (page + 1) : ""));
+            sender.sendMessage("§7 Perintah dasar: /gw" + (page > 1 ? " | Sebelumnya: " + prefix + " " + (page - 1) : "")
+                + (page < pages ? " | Berikutnya: " + prefix + " " + (page + 1) : ""));
             return;
         }
         TextComponent navigation = new TextComponent("  ");
-        if (page > 1) append(navigation, link(previous + "  ", prefix + " " + (page - 1), "이전 페이지", true));
-        append(navigation, link(home + "  ", "/gw", "자주 쓰는 명령어로 돌아가기", true));
-        if (page < pages) append(navigation, link(next, prefix + " " + (page + 1), "다음 페이지", true));
+        if (page > 1) append(navigation, link(previous + "  ", prefix + " " + (page - 1), "Halaman sebelumnya", true));
+        append(navigation, link(home + "  ", "/gw", "Kembali ke perintah yang sering dipakai", true));
+        if (page < pages) append(navigation, link(next, prefix + " " + (page + 1), "Halaman berikutnya", true));
         try {
             Player.Spigot spigot = ((Player) sender).spigot();
             if (spigot != null) { spigot.sendMessage(navigation); return; }
         } catch (LinkageError | UnsupportedOperationException ignored) { }
-        sender.sendMessage("§7 기본 명령: /gw | 페이지: " + prefix + " <1-" + pages + ">");
+        sender.sendMessage("§7 Perintah dasar: /gw | Halaman: " + prefix + " <1-" + pages + ">");
     }
 
     private static void append(TextComponent parent, BaseComponent[] children) {

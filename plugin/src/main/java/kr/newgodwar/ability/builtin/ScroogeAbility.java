@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "scrooge",
-    name = "스크루지",
-    description = "팀 전체의 능력 조약돌 비용을 절반으로 낮춥니다.",
-    normalSkill = "없음",
+    name = "Scrooge",
+    description = "Mengurangi biaya Cobblestone kemampuan seluruh tim hingga setengahnya.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "자신을 포함한 같은 팀 전원의 능력 조약돌 비용이 절반(내림)이 됩니다. 철괴 같은 다른 재료는 그대로입니다.",
+    passiveSkill = "Biaya Cobblestone kemampuan seluruh anggota tim yang sama, termasuk dirimu, menjadi setengah (dibulatkan ke bawah). Bahan lain seperti Iron Ingot tidak berubah.",
     grade = AbilityGrade.S
 )
 final class ScroogeAbility extends BaseAbility {
@@ -39,6 +39,6 @@ final class ScroogeAbility extends BaseAbility {
 
     @Override
     public void onAssign(AbilityPlayerContext context) {
-        feedback.passive(context, "팀 조약돌 비용 50% 절감");
+        feedback.passive(context, "Biaya Cobblestone tim turun 50%");
     }
 }

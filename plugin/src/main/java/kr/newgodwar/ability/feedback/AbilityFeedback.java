@@ -86,12 +86,12 @@ public final class AbilityFeedback {
     }
 
     public static String label(AbilityDefinition ability, boolean advanced) {
-        return ability.name() + " · " + (advanced ? "고급" : "일반");
+        return ability.name() + " · " + (advanced ? "lanjutan" : "biasa");
     }
 
     public static String summary(AbilityDefinition ability, boolean advanced) {
         String skill = advanced ? ability.advancedSkill() : ability.normalSkill();
-        if (skill == null || skill.isEmpty() || "없음".equals(skill)) return ability.description();
+        if (skill == null || skill.isEmpty() || "tiada".equals(skill)) return ability.description();
         int colon = skill.indexOf(':');
         return colon < 0 ? skill : skill.substring(colon + 1).trim();
     }
@@ -102,8 +102,8 @@ public final class AbilityFeedback {
         AbilityTheme theme = style().theme();
         String label = label(context.ability(), advanced);
         if (!compact(context)) {
-            chat(context, player, "success", theme.color() + "✦ " + label + ChatColor.WHITE + " 사용!");
-            actionBar(context, player, theme.color() + "✦ " + label + " 발동");
+            chat(context, player, "success", theme.color() + "✦ " + label + ChatColor.WHITE + " digunakan!");
+            actionBar(context, player, theme.color() + "✦ " + label + " aktif");
         }
         queueCue(context, player, style().cast(advanced), false, null);
     }
@@ -420,7 +420,7 @@ public final class AbilityFeedback {
     }
 
     public void ready(AbilityPlayerContext context, boolean advanced) {
-        String message = ChatColor.GREEN + "✓ " + (advanced ? "고급" : "일반") + " 능력 준비됨";
+        String message = ChatColor.GREEN + "✓ " + (advanced ? "lanjutan" : "biasa") + " · kemampuan siap";
         important(context, context.player(), message);
         sound(context, context.player().getLocation(), Collections.singletonList(context.player()),
             AbilityTheme.sound("ENTITY_EXPERIENCE_ORB_PICKUP"), 0.45F, advanced ? 1.6F : 1.3F);

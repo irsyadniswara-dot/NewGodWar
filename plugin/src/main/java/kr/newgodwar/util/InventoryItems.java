@@ -56,7 +56,7 @@ public final class InventoryItems {
         }
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(copies.toArray(new ItemStack[copies.size()]));
         if (leftovers.isEmpty()) return;
-        player.sendMessage(ChatColor.YELLOW + "인벤토리가 꽉 찼습니다. 들어가지 못한 아이템을 발밑에 떨어뜨립니다.");
+        player.sendMessage(ChatColor.YELLOW + "Inventaris penuh. Item yang tidak muat dijatuhkan di dekat kakimu.");
         for (ItemStack leftover : leftovers.values()) {
             if (leftover != null && leftover.getType() != Material.AIR && leftover.getAmount() > 0) {
                 player.getWorld().dropItemNaturally(player.getLocation(), leftover.clone());

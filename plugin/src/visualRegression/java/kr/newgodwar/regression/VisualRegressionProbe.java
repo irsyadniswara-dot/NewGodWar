@@ -121,7 +121,7 @@ public final class VisualRegressionProbe extends JavaPlugin {
         for(Class<?> nested:ability.getClass().getDeclaredClasses()) if(nested.getSimpleName().equals("BuffKind")) kind=nested;
         if(kind==null) throw new IllegalStateException("Missing food catalogue");
         Method create=ability.getClass().getDeclaredMethod("createFood",Player.class,boolean.class,kind);create.setAccessible(true);
-        org.bukkit.inventory.Inventory gallery=Bukkit.createInventory(null,27,"식신 · 여섯 성찬");
+        org.bukkit.inventory.Inventory gallery=Bukkit.createInventory(null,27,"Shokushin · Enam Hidangan");
         List<Object> details=new ArrayList<Object>();int i=0;
         player.closeInventory();
         for(Object buff:kind.getEnumConstants()) {

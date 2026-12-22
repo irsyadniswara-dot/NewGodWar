@@ -2,15 +2,15 @@ package kr.newgodwar.ability.feedback;
 
 /** Geometry describes the action, not an arbitrary emblem attached to an ability's name. */
 public enum EffectCue {
-    NONE(0, "추가 입자 없음"), HIT(20, "타격 파편"), SLASH(35, "단일 검격"),
-    HEAL(80, "상승하는 회복 하트"), CLEANSE(85, "정화 빛"), POISON(65, "독 기운"),
-    ROOT(60, "발목을 감는 뿌리"), SLOW(40, "발목 속박"), GUARD(55, "전방 방패"),
-    FIRE(50, "화염"), STEALTH(70, "사라지는 연기"), BLIND(65, "눈앞의 어둠"), WIND(35, "발뒤 바람"),
-    ITEM(30, "손의 생성 반짝임"), FORGE(40, "손의 단조 불꽃"), PORTAL(70, "이동 관문"),
-    MUSIC(65, "음표"), CHARGE(40, "주먹의 전하"), WINGS(40, "등의 깃털 날개"),
-    SUN(40, "머리 위 태양"), MOON(40, "머리 위 초승달"), FROST(50, "눈 결정"),
-    SLEEP(70, "수면 표시"), SEAL(75, "봉인 자물쇠"), WATER(45, "낮은 물보라"),
-    ARCANE(30, "손끝 주문"), BLOOM(45, "새싹"), HUNGER(25, "허기 연기"), HASTE(30, "손목의 성급함 톱니"), WEAKNESS(25, "약화 파편");
+    NONE(0, "Tanpa partikel tambahan"), HIT(20, "Serpihan pukulan"), SLASH(35, "Tebasan tunggal"),
+    HEAL(80, "Hati pemulih yang naik"), CLEANSE(85, "Cahaya penyucian"), POISON(65, "Aura racun"),
+    ROOT(60, "Akar yang melilit pergelangan kaki"), SLOW(40, "Belenggu pergelangan kaki"), GUARD(55, "Perisai depan"),
+    FIRE(50, "Api"), STEALTH(70, "Asap yang menghilang"), BLIND(65, "Kegelapan di depan mata"), WIND(35, "Angin di belakang kaki"),
+    ITEM(30, "Kilau penciptaan di tangan"), FORGE(40, "Percikan tempa di tangan"), PORTAL(70, "Gerbang perpindahan"),
+    MUSIC(65, "Not musik"), CHARGE(40, "Muatan di kepalan"), WINGS(40, "Sayap bulu di punggung"),
+    SUN(40, "Matahari di atas kepala"), MOON(40, "Bulan sabit di atas kepala"), FROST(50, "Kristal salju"),
+    SLEEP(70, "Tanda tidur"), SEAL(75, "Gembok segel"), WATER(45, "Percikan air rendah"),
+    ARCANE(30, "Mantra ujung jari"), BLOOM(45, "Tunas"), HUNGER(25, "Asap kelaparan"), HASTE(30, "Roda gigi ketergesaan di pergelangan"), WEAKNESS(25, "Serpihan pelemahan");
 
     public enum Ink { CRIT, SWEEP, HEART, LIGHT, WITCH, SMOKE, FLAME, CLOUD, SPARK, PORTAL, NOTE, SNOW, WATER, ENCHANT, LEAF, COLOR, ELEMENT }
     public interface PointSink { void point(Ink ink, double x, double y, double z, int rgb); }

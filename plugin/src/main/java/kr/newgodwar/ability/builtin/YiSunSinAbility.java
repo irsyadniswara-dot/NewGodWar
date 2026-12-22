@@ -17,15 +17,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "yisunsin",
-    name = "이순신",
-    description = "학익진으로 전열을 세우고 거북선 포격으로 적진을 무너뜨립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 6블록 적을 밀쳐내고 저항 5초, 공격력 증가 4초를 얻습니다. 주변에 적이 없어도 진입을 준비할 수 있습니다.",
+    name = "Yi Sun-sin",
+    description = "Menegakkan barisan depan dengan formasi Hakikjin dan menghancurkan markas musuh dengan tembakan kapal kura-kura.",
+    normalSkill = "Blaze Rod klik kiri: mendorong musuh dalam radius 6 blok, lalu kamu dapat Resistance 5 detik dan Strength 4 detik. Kamu bisa bersiap maju meski tidak ada musuh di sekitar.",
     normalStoneCost = 12,
     normalCooldownSeconds = 30,
-    advancedSkill = "블레이즈 막대기 우클릭: 32블록 안에서 바라보는 적에게 위력 2 포격 폭발과 피해 8을 주고 11초 동안 감속 III와 약화를 줍니다.",
+    advancedSkill = "Blaze Rod klik kanan: musuh yang kamu lihat dalam 32 blok terkena ledakan tembakan berkekuatan 2 dan damage 8, serta Slowness III dan Weakness selama 11 detik.",
     advancedStoneCost = 64,
     advancedCooldownSeconds = 320,
-    passiveSkill = "능력을 받으면 철 검을 받습니다. 폭발 피해를 55% 줄입니다. 체력이 10 이하면 공격 피해가 25%, 6 이하면 45% 늘어납니다.",
+    passiveSkill = "Saat mendapat kemampuan ini kamu menerima Iron Sword. Damage ledakan berkurang 55 persen. Jika HP 10 atau kurang, damage serangan naik 25 persen; jika 6 atau kurang, naik 45 persen.",
     grade = AbilityGrade.S
 )
 final class YiSunSinAbility extends BaseAbility {
@@ -53,7 +53,7 @@ final class YiSunSinAbility extends BaseAbility {
         if (!targets.isEmpty()) push(context, player, targets, 1.4D, 5L);
         effect(context, player, "RESISTANCE", "DAMAGE_RESISTANCE", 5, 0);
         effect(context, player, "STRENGTH", "INCREASE_DAMAGE", 4, 0);
-        player.sendMessage(ChatColor.AQUA + "학익진으로 전열을 뒤흔들었습니다.");
+        player.sendMessage(ChatColor.AQUA + "Barisan depan musuh diguncang oleh formasi Hakikjin.");
     }
 
     @Override
@@ -69,7 +69,7 @@ final class YiSunSinAbility extends BaseAbility {
         damage(context, target, 8.0D, player);
         effect(context, target, "SLOWNESS", "SLOW", 11, 2);
         effect(context, target, PotionEffectType.WEAKNESS, 11, 0);
-        target.sendMessage(ChatColor.RED + "거북선 포격이 전장을 뒤덮었습니다.");
+        target.sendMessage(ChatColor.RED + "Tembakan kapal kura-kura menyelimuti medan perang.");
     }
 
     @Override

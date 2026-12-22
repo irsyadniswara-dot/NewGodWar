@@ -60,7 +60,7 @@ public final class TrainingDummyManager implements Listener {
             if (!candidate.getBlock().getType().isSolid() && !candidate.clone().add(0, 1, 0).getBlock().getType().isSolid()
                 && candidate.clone().subtract(0, 1, 0).getBlock().getType().isSolid()) return candidate;
         }
-        throw new IllegalStateException("앞쪽 1~3블록에 더미를 세울 빈 공간과 바닥이 필요합니다.");
+        throw new IllegalStateException("Butuh ruang kosong dan lantai untuk dummy di 1~3 blok di depanmu.");
     }
 
     public boolean isDummy(Entity entity) { return entity != null && byId.containsKey(entity.getUniqueId()); }

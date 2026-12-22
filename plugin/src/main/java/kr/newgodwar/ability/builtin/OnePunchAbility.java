@@ -14,15 +14,15 @@ import org.bukkit.util.Vector;
 
 @AbilityInfo(
     id = "onepunch",
-    name = "원펀치",
-    description = "맨손 한 방을 크게 강화하고 짧은 돌진으로 거리를 좁힙니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 8초 안의 다음 맨손 공격에 피해 14를 더하고 크게 밀쳐냅니다. 적중하면 자신은 8초 동안 약화를 받습니다.",
+    name = "One Punch",
+    description = "Sangat memperkuat satu pukulan tangan kosong dan memperpendek jarak dengan terjangan singkat.",
+    normalSkill = "Klik kiri Blaze Rod: Serangan tangan kosong berikutnya dalam 8 detik menambah damage 14 dan menghempaskan jauh. Jika mengenai, kamu terkena Weakness selama 8 detik.",
     normalStoneCost = 24,
     normalCooldownSeconds = 95,
-    advancedSkill = "블레이즈 막대기 우클릭: 바라보는 방향으로 도약하고 8초 동안 공격력 증가를 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Melompat ke arah yang kamu lihat dan mendapat Strength selama 8 detik.",
     advancedStoneCost = 18,
     advancedCooldownSeconds = 55,
-    passiveSkill = "맨손으로 공격하면 적을 조금 더 밀쳐냅니다.",
+    passiveSkill = "Menyerang dengan tangan kosong mendorong musuh sedikit lebih jauh.",
     grade = AbilityGrade.A
 )
 final class OnePunchAbility extends BaseAbility {
@@ -43,13 +43,13 @@ final class OnePunchAbility extends BaseAbility {
     @Override
     protected void onStaffLeft(final AbilityPlayerContext context, final Player player, PlayerInteractEvent event) {
         if (punchReady) {
-            player.sendMessage(ChatColor.YELLOW + "이미 한 방이 준비되어 있습니다.");
+            player.sendMessage(ChatColor.YELLOW + "Satu pukulan sudah siap.");
             return;
         }
         if (useNormal(context, player)) {
             punchReady = true;
-            player.sendMessage(ChatColor.RED + "다음 맨손 공격이 한 방으로 강화됩니다.");
-            laterCleanup(context, 8, "원펀치 준비 해제", "원펀치 준비 해제", () -> punchReady = false);
+            player.sendMessage(ChatColor.RED + "Serangan tangan kosong berikutnya diperkuat menjadi satu pukulan.");
+            laterCleanup(context, 8, "Persiapan One Punch dibatalkan", "Persiapan One Punch dibatalkan", () -> punchReady = false);
         }
     }
 
@@ -80,10 +80,10 @@ final class OnePunchAbility extends BaseAbility {
             event.setDamage(event.getDamage() + 14.0D);
             opponent.setVelocity(vector.normalize().multiply(1.9D));
             effect(context, player, PotionEffectType.WEAKNESS, 8, 0);
-            player.sendMessage(ChatColor.RED + "원펀치!");
-            feedback.passive(context, "원펀치 적중!");
+            player.sendMessage(ChatColor.RED + "One Punch!");
+            feedback.passive(context, "One Punch kena!");
             confirmedAttack(context, event, opponent);
-            feedback.notice(context, opponent, "원펀치 · 강화 타격 / 밀쳐내기", true);
+            feedback.notice(context, opponent, "One Punch · Pukulan kuat / Hempasan", true);
         } else {
             opponent.setVelocity(vector.normalize().multiply(0.7D));
         }

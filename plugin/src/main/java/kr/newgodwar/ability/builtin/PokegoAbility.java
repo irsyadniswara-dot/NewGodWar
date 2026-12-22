@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "pokego",
-    name = "포켓몬고",
-    description = "빠르게 전장을 탐험하고 새로운 지역을 발견하면 다른 능력을 얻습니다.",
-    normalSkill = "없음",
+    name = "Pokémon GO",
+    description = "Menjelajahi medan perang dengan cepat dan mendapatkan kemampuan lain saat menemukan area baru.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "탐험 중 신속 I을 받습니다. 서로 다른 4×4블록 구역 16곳을 방문하면 무작위 능력으로 바뀝니다. 같은 곳을 왕복하거나 순간이동·비행하는 것은 탐험에 포함되지 않습니다. 탐험 기록은 사망해도 유지됩니다.",
+    passiveSkill = "Mendapat Speed I selama menjelajah. Mengunjungi 16 zona berbeda berukuran 4×4 blok akan mengubahmu menjadi kemampuan acak. Bolak-balik di tempat yang sama, teleportasi, atau terbang tidak dihitung sebagai penjelajahan. Catatan penjelajahan tetap tersimpan meski kamu mati.",
     grade = AbilityGrade.C
 )
 final class PokegoAbility extends BaseAbility {
@@ -76,10 +76,10 @@ final class PokegoAbility extends BaseAbility {
         if (distance <= 0.01D || distance > 16.0D) return;
         boolean discovered = visit(event.getFrom());
         discovered |= visit(event.getTo());
-        if (discovered) feedback.progress(context, "새 지역 발견 · 탐험 " + visited.size() + "/16");
+        if (discovered) feedback.progress(context, "Area baru ditemukan · Eksplorasi " + visited.size() + "/16");
         if (visited.size() >= 16) {
             context.plugin().abilities().assignRandom(context.player());
-            context.player().sendMessage(ChatColor.AQUA + "탐험을 마치고 새 능력을 잡았습니다!");
+            context.player().sendMessage(ChatColor.AQUA + "Penjelajahan selesai, kamu mendapat kemampuan baru!");
         }
     }
 
@@ -91,7 +91,7 @@ final class PokegoAbility extends BaseAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = new java.util.ArrayList<String>(super.activeTimerLines());
-        lines.add(ChatColor.AQUA + "탐험 " + visited.size() + "/16 구역");
+        lines.add(ChatColor.AQUA + "Eksplorasi " + visited.size() + "/16 zona");
         return lines;
     }
 }

@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "zet",
-    name = "제트기관",
-    description = "화염 피해를 받으면 높은 속도로 가속합니다.",
-    normalSkill = "없음",
+    name = "Mesin Jet",
+    description = "Saat terkena damage api, kamu melaju dengan kecepatan tinggi.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "신속이 없을 때 화염 피해를 받으면 50% 확률로 8초 동안 신속 II를 얻습니다.",
+    passiveSkill = "Jika terkena damage api saat tidak punya Speed, ada peluang 50 persen mendapat Speed II selama 8 detik.",
     grade = AbilityGrade.B
 )
 final class ZetAbility extends BaseAbility {
@@ -42,7 +42,7 @@ final class ZetAbility extends BaseAbility {
     public void onGenericDamage(AbilityPlayerContext context, EntityDamageEvent event) {
         if (fire(event.getCause()) && !context.player().hasPotionEffect(PotionEffectType.SPEED) && RANDOM.nextBoolean()) {
             if (appliedEffect(context, context.player(), PotionEffectType.SPEED, 8, 1))
-                feedback.passive(context, "제트 추진 · 신속 II");
+                feedback.passive(context, "Dorongan Jet · Speed II");
         }
     }
 }

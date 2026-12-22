@@ -49,19 +49,19 @@ public final class WorldBackupManager {
     public BackupResult createBackup(String requestedName) throws IOException {
         String name = sanitizeBackupName(requestedName);
         if (requestedName != null && requestedName.trim().length() > 0 && name == null) {
-            throw new IOException("백업 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            throw new IOException("Nama backup hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
         }
         if (name == null) {
             name = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date());
         }
         File destination = new File(backupRoot(), name);
         if (destination.exists()) {
-            throw new IOException("이미 같은 이름의 백업이 있습니다: " + name);
+            throw new IOException("Backup dengan nama yang sama sudah ada: " + name);
         }
 
         List<World> worlds = new ArrayList<World>(Bukkit.getWorlds());
         if (worlds.isEmpty()) {
-            throw new IOException("백업할 월드가 없습니다.");
+            throw new IOException("Tidak ada world untuk dibackup.");
         }
 
         Bukkit.savePlayers();
@@ -72,7 +72,7 @@ public final class WorldBackupManager {
 
         File worldsRoot = new File(destination, "worlds");
         if (!worldsRoot.mkdirs() && !worldsRoot.isDirectory()) {
-            throw new IOException("백업 폴더를 만들 수 없습니다: " + worldsRoot.getPath());
+            throw new IOException("Tidak bisa membuat folder backup: " + worldsRoot.getPath());
         }
 
         List<String> copiedWorlds = new ArrayList<String>();
@@ -117,18 +117,18 @@ public final class WorldBackupManager {
     public LoadResult loadBackup(String backupName, String requestedPrefix) throws IOException {
         String name = sanitizeBackupName(backupName);
         if (name == null) {
-            throw new IOException("백업 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            throw new IOException("Nama backup hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
         }
         File backup = new File(backupRoot(), name);
         File worldsRoot = new File(backup, "worlds");
         File[] sourceWorlds = worldsRoot.listFiles(File::isDirectory);
         if (sourceWorlds == null || sourceWorlds.length == 0) {
-            throw new IOException("백업을 찾을 수 없거나 백업 안에 월드가 없습니다: " + name);
+            throw new IOException("Backup tidak ditemukan atau tidak ada world di dalamnya: " + name);
         }
 
         String prefix = sanitizeWorldName(requestedPrefix);
         if (requestedPrefix != null && requestedPrefix.trim().length() > 0 && prefix == null) {
-            throw new IOException("로드 월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            throw new IOException("Nama world yang dimuat hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
         }
         if (prefix == null) {
             prefix = "ngw-" + name;
@@ -140,7 +140,7 @@ public final class WorldBackupManager {
             String targetName = sourceWorlds.length == 1 ? prefix : prefix + "-" + sourceWorld.getName();
             File target = targetWorldFolder(targetName);
             if (Bukkit.getWorld(targetName) != null || hasWorldFolder(targetName)) {
-                throw new IOException("로드 대상 월드가 이미 있습니다: " + targetName);
+                throw new IOException("World target sudah ada: " + targetName);
             }
             copyDirectory(sourceWorld.toPath(), target.toPath(), false);
             prepareCopiedWorldFolder(target);
@@ -148,7 +148,7 @@ public final class WorldBackupManager {
             World world = Bukkit.createWorld(new WorldCreator(targetName));
             if (world == null) {
                 deleteDirectory(target);
-                throw new IOException("월드를 로드하지 못했습니다: " + targetName);
+                throw new IOException("Gagal memuat world: " + targetName);
             }
             loadedWorlds.add(world.getName());
         }
@@ -159,18 +159,18 @@ public final class WorldBackupManager {
         String sourceName = sanitizeWorldName(sourceWorldName);
         String targetName = sanitizeWorldName(targetWorldName);
         if (sourceName == null || targetName == null) {
-            throw new IOException("월드 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            throw new IOException("Nama world hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
         }
         if (Bukkit.getWorld(targetName) != null) {
-            throw new IOException("복사 대상 월드가 이미 로드되어 있습니다: " + targetName);
+            throw new IOException("World target salinan sudah dimuat: " + targetName);
         }
         File source = worldFolder(sourceName);
         if (source == null || !source.isDirectory()) {
-            throw new IOException("복사할 월드 폴더를 찾을 수 없습니다: " + sourceName);
+            throw new IOException("Folder world yang akan disalin tidak ditemukan: " + sourceName);
         }
         File target = targetWorldFolder(targetName);
         if (hasWorldFolder(targetName)) {
-            throw new IOException("복사 대상 월드 폴더가 이미 있습니다: " + targetName);
+            throw new IOException("Folder world target salinan sudah ada: " + targetName);
         }
 
         World loadedSource = Bukkit.getWorld(sourceName);
@@ -184,7 +184,7 @@ public final class WorldBackupManager {
         World copied = Bukkit.createWorld(creator(targetName, worldType));
         if (copied == null) {
             deleteDirectory(target);
-            throw new IOException("복사한 월드를 로드하지 못했습니다: " + targetName);
+            throw new IOException("Gagal memuat world salinan: " + targetName);
         }
         saveWorld(copied);
         return copied;
@@ -192,17 +192,17 @@ public final class WorldBackupManager {
 
     public void saveWorldSnapshot(World world, String snapshotName) throws IOException {
         if (world == null) {
-            throw new IOException("스냅샷을 만들 월드를 찾을 수 없습니다.");
+            throw new IOException("World untuk snapshot tidak ditemukan.");
         }
         String name = sanitizeBackupName(snapshotName);
         if (name == null) {
-            throw new IOException("스냅샷 이름은 영문, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.");
+            throw new IOException("Nama snapshot hanya boleh berisi huruf Inggris, angka, titik, garis bawah, dan tanda hubung.");
         }
         saveWorld(world);
         flushPendingWorldWrites();
         File destination = new File(snapshotRoot(), name);
         if (destination.exists()) {
-            throw new IOException("기존 월드 스냅샷은 덮어쓸 수 없습니다: " + name);
+            throw new IOException("Snapshot world yang ada tidak bisa ditimpa: " + name);
         }
         File staging = new File(snapshotRoot(), name + ".tmp-" + UUID.randomUUID());
         try {
@@ -218,7 +218,7 @@ public final class WorldBackupManager {
     public void validateWorldSnapshot(String snapshotName) throws IOException {
         String name = sanitizeBackupName(snapshotName);
         if (name == null || !new File(new File(snapshotRoot(), name), SNAPSHOT_COMPLETE).isFile()) {
-            throw new IOException("유효한 월드 스냅샷을 찾을 수 없습니다: " + snapshotName);
+            throw new IOException("Snapshot world yang valid tidak ditemukan: " + snapshotName);
         }
     }
 
@@ -258,9 +258,9 @@ public final class WorldBackupManager {
         String safeWorldName = sanitizeWorldName(worldName);
         String safeSnapshotName = sanitizeBackupName(snapshotName);
         if (safeWorldName == null || safeSnapshotName == null) {
-            throw new IOException("월드 이름 또는 스냅샷 이름이 올바르지 않습니다.");
+            throw new IOException("Nama world atau nama snapshot tidak valid.");
         }
-        if (Bukkit.getWorld(safeWorldName) != null) throw new IOException("로드된 월드는 복원할 수 없습니다: " + safeWorldName);
+        if (Bukkit.getWorld(safeWorldName) != null) throw new IOException("World yang sedang dimuat tidak bisa dipulihkan: " + safeWorldName);
         validateWorldSnapshot(safeSnapshotName);
         File source = new File(snapshotRoot(), safeSnapshotName);
         File target = targetWorldFolder(safeWorldName);
@@ -300,13 +300,13 @@ public final class WorldBackupManager {
     public void sendBackupList(CommandSender sender) {
         List<BackupInfo> backups = listBackups();
         if (backups.isEmpty()) {
-            plugin.messages().send(sender, "&e저장된 월드 백업이 없습니다.");
+            plugin.messages().send(sender, "&eTidak ada backup world tersimpan.");
             return;
         }
-        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "월드 백업 목록");
+        sender.sendMessage(plugin.messages().prefix() + ChatColor.YELLOW + "Daftar Backup World");
         for (BackupInfo backup : backups) {
             sender.sendMessage(ChatColor.GRAY + "- " + ChatColor.WHITE + backup.name
-                + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + backup.worlds.size() + "개 월드"
+                + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + backup.worlds.size() + " world"
                 + ChatColor.DARK_GRAY + " | " + ChatColor.GRAY + formatDate(backup.createdAtMillis));
         }
     }
@@ -461,7 +461,7 @@ public final class WorldBackupManager {
 
     private String formatDate(long millis) {
         if (millis <= 0L) {
-            return "날짜 없음";
+            return "Tanpa tanggal";
         }
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(new Date(millis));
     }
@@ -499,7 +499,7 @@ public final class WorldBackupManager {
 
     private void deleteIfExists(File file) throws IOException {
         if (file.exists() && !file.delete()) {
-            throw new IOException("월드 로드 준비 중 파일을 삭제하지 못했습니다: " + file.getPath());
+            throw new IOException("Gagal menghapus file saat menyiapkan pemuatan world: " + file.getPath());
         }
     }
 
@@ -510,12 +510,12 @@ public final class WorldBackupManager {
                 if (file.isDirectory()) {
                     deleteDirectory(file);
                 } else if (!file.delete()) {
-                    throw new IOException("파일을 삭제하지 못했습니다: " + file.getPath());
+                    throw new IOException("Gagal menghapus file: " + file.getPath());
                 }
             }
         }
         if (!directory.delete()) {
-            throw new IOException("폴더를 삭제하지 못했습니다: " + directory.getPath());
+            throw new IOException("Gagal menghapus folder: " + directory.getPath());
         }
     }
 

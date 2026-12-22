@@ -15,15 +15,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "sus",
-    name = "수상한녀석",
-    description = "의심스러운 움직임으로 숨어들고 적을 교란합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 10초 동안 투명화하고 신속을 얻습니다.",
+    name = "Orang Mencurigakan",
+    description = "Menyelinap dengan gerak-gerik mencurigakan dan mengacaukan musuh.",
+    normalSkill = "Klik kiri Blaze Rod: tak terlihat selama 10 detik dan mendapat Speed.",
     normalStoneCost = 16,
     normalCooldownSeconds = 70,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 10블록 적 중 무작위 한 명과 위치를 바꿉니다. 그 적은 8초, 자신은 5초 동안 실명됩니다.",
+    advancedSkill = "Klik kanan Blaze Rod: bertukar posisi dengan satu musuh acak dalam radius 10 blok. Musuh itu buta selama 8 detik, dan kamu 5 detik.",
     advancedStoneCost = 22,
     advancedCooldownSeconds = 105,
-    passiveSkill = "공격받으면 20% 확률로 7초 동안 투명화합니다.",
+    passiveSkill = "Saat diserang, ada peluang 20% menjadi tak terlihat selama 7 detik.",
     grade = AbilityGrade.B
 )
 final class SusAbility extends BaseAbility {
@@ -51,7 +51,7 @@ final class SusAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 10, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {

@@ -13,9 +13,9 @@ import java.util.Map;
 
 public final class GodTeam {
 
-    public static final GodTeam RED = new GodTeam("red", "RED", "빨강", ChatColor.RED, 0);
-    public static final GodTeam BLUE = new GodTeam("blue", "BLUE", "파랑", ChatColor.BLUE, 1);
-    public static final GodTeam GREEN = new GodTeam("green", "GREEN", "초록", ChatColor.GREEN, 2);
+    public static final GodTeam RED = new GodTeam("red", "RED", "Merah", ChatColor.RED, 0);
+    public static final GodTeam BLUE = new GodTeam("blue", "BLUE", "Biru", ChatColor.BLUE, 1);
+    public static final GodTeam GREEN = new GodTeam("green", "GREEN", "Hijau", ChatColor.GREEN, 2);
 
     private static final GodTeam[] DEFAULTS = new GodTeam[] { RED, BLUE, GREEN };
     private static final Map<String, GodTeam> TEAMS = new LinkedHashMap<String, GodTeam>();
@@ -201,7 +201,7 @@ public final class GodTeam {
 
     private static String defaultNameFor(String id) {
         if (id.startsWith("team")) {
-            return "팀" + id.substring(4);
+            return "tim" + id.substring(4);
         }
         return id;
     }

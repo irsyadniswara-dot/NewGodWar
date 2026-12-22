@@ -15,15 +15,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "yugwansun",
-    name = "유관순",
-    description = "만세의 함성으로 아군의 사기를 끌어올리고 적을 흔듭니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신과 반경 12블록 아군에게 신속 II 12초, 공격력 증가 10초, 저항 9초를 주고 반경 12블록 적에게 10초 동안 약화와 감속 II를 줍니다.",
+    name = "Yu Gwan-sun",
+    description = "Teriakan Manse membangkitkan semangat sekutu dan mengguncang musuh.",
+    normalSkill = "Blaze Rod klik kiri: memberi dirimu dan sekutu radius 12 blok Speed II 12 detik, Strength 10 detik, dan Resistance 9 detik, serta memberi musuh radius 12 blok Weakness dan Slowness II selama 10 detik.",
     normalStoneCost = 44,
     normalCooldownSeconds = 190,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 반경 14블록 아군에게 흡수 II, 재생 II, 저항을 주고 접속 중인 모든 생존 적에게 실명·혼란·약화와 6초 화염을 줍니다. 적은 거리·월드 제한이 없습니다.",
+    advancedSkill = "Blaze Rod klik kanan: memberi dirimu dan sekutu radius 14 blok Absorption II, Regeneration II, dan Resistance, serta memberi semua musuh hidup yang sedang online Blindness, Nausea, Weakness, dan api 6 detik. Musuh tidak dibatasi jarak atau world.",
     advancedStoneCost = 64,
     advancedCooldownSeconds = 280,
-    passiveSkill = "피해를 받아 체력이 8(하트 4칸) 이하가 되면 흡수 II, 저항 II, 재생 II를 얻습니다. 발동 후 90초 동안은 다시 발동하지 않습니다.",
+    passiveSkill = "Jika terkena damage hingga HP 8 (4 hati) atau kurang, kamu mendapat Absorption II, Resistance II, dan Regeneration II. Setelah aktif, tidak akan aktif lagi selama 90 detik.",
     grade = AbilityGrade.S
 )
 final class YuGwanSunAbility extends BaseAbility {
@@ -57,7 +57,7 @@ final class YuGwanSunAbility extends BaseAbility {
             effect(context, enemy, PotionEffectType.WEAKNESS, 10, 0);
             effect(context, enemy, "SLOWNESS", "SLOW", 10, 1);
         }
-        player.sendMessage(ChatColor.AQUA + "만세의 함성이 전장에 울려 퍼졌습니다.");
+        player.sendMessage(ChatColor.AQUA + "Teriakan Manse menggema di medan perang.");
     }
 
     @Override
@@ -65,7 +65,7 @@ final class YuGwanSunAbility extends BaseAbility {
         List<Player> allies = nearbyPlayers(context, player, 14, true);
         List<Player> enemies = enemyPlayers(context, player);
         if (enemies.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         allies.add(player);
@@ -83,7 +83,7 @@ final class YuGwanSunAbility extends BaseAbility {
             effect(context, enemy, PotionEffectType.CONFUSION, 9, 0);
             effect(context, enemy, PotionEffectType.WEAKNESS, 9, 0);
         }
-        player.sendMessage(ChatColor.GOLD + "독립의 횃불이 적진을 흔들었습니다.");
+        player.sendMessage(ChatColor.GOLD + "Obor kemerdekaan mengguncang markas musuh.");
     }
 
     @Override
@@ -99,6 +99,6 @@ final class YuGwanSunAbility extends BaseAbility {
         effect(context, player, "ABSORPTION", "ABSORPTION", 12, 1);
         effect(context, player, "RESISTANCE", "DAMAGE_RESISTANCE", 8, 1);
         effect(context, player, PotionEffectType.REGENERATION, 8, 1);
-        player.sendMessage(ChatColor.AQUA + "꺼지지 않는 의지가 위기를 버티게 합니다.");
+        player.sendMessage(ChatColor.AQUA + "Tekad yang tak pernah padam membuatmu bertahan di saat genting.");
     }
 }

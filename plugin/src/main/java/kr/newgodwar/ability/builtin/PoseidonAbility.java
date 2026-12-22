@@ -22,15 +22,15 @@ import java.util.Map;
 
 @AbilityInfo(
     id = "poseidon",
-    name = "포세이돈",
-    description = "물을 만들어 전장을 바꾸고 물가에서 전투 능력이 크게 올라갑니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 10블록 안의 바라보는 위치에 8초 동안 3x3 실제 물을 만들고 자신은 신속 II 8초와 재생 7초를 얻습니다. 물은 아군과 적 모두에게 영향을 줍니다.",
+    name = "Poseidon",
+    description = "Menciptakan air untuk mengubah medan perang, dan kekuatan tempurmu meningkat pesat di dekat air.",
+    normalSkill = "Klik kiri Blaze Rod: membuat air asli 3x3 selama 8 detik di tempat yang kamu tatap dalam jarak 10 blok, lalu kamu mendapat Speed II 8 detik dan Regeneration 7 detik. Air memengaruhi sekutu dan musuh.",
     normalStoneCost = 12,
     normalCooldownSeconds = 45,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 12블록 적에게 피해 4를 주고 밀쳐내며 감속 III·약화 10초와 혼란 8초를 줍니다. 주변에 6초 동안 물이 생깁니다.",
+    advancedSkill = "Klik kanan Blaze Rod: memberi musuh dalam radius 12 blok damage 4, mendorong mereka, serta memberi Slowness III dan Weakness selama 10 detik dan Nausea 8 detik. Air muncul di sekitarmu selama 6 detik.",
     advancedStoneCost = 28,
     advancedCooldownSeconds = 115,
-    passiveSkill = "익사하지 않습니다. 물에 닿아 있으면 신속 II, 재생, 저항을 얻고 화염 피해가 절반이 됩니다. 자신이나 적이 물에 닿아 있으면 공격 피해가 25% 늘고 25% 확률로 감속을 줍니다.",
+    passiveSkill = "Tidak tenggelam. Saat menyentuh air kamu mendapat Speed II, Regeneration, dan Resistance, dan damage api berkurang setengah. Jika kamu atau musuh menyentuh air, damage serangan naik 25% dan ada peluang 25% memberi Slowness.",
     grade = AbilityGrade.S
 )
 final class PoseidonAbility extends BaseAbility {
@@ -64,11 +64,11 @@ final class PoseidonAbility extends BaseAbility {
         Block base = targetBlock(player, 10);
         Location center = base.getLocation().add(0, 1, 0);
         if (!canPlaceWater(center.getBlock())) {
-            player.sendMessage(ChatColor.RED + "물을 만들 공간이 없습니다.");
+            player.sendMessage(ChatColor.RED + "Tidak ada ruang untuk membuat air.");
             return;
         }
         if (useNormal(context, player)) {
-            createTemporarySea(context, center, SEA_RADIUS, SEA_DURATION_SECONDS, "해역 소멸", "해역 소멸");
+            createTemporarySea(context, center, SEA_RADIUS, SEA_DURATION_SECONDS, "Laut menghilang", "Laut menghilang");
             effect(context, player, PotionEffectType.SPEED, 8, 1);
             effect(context, player, PotionEffectType.REGENERATION, 7, 0);
         }
@@ -78,15 +78,15 @@ final class PoseidonAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, TIDAL_RANGE, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {
-            createTemporarySea(context, player.getLocation(), 2, 6, "해일 소멸", "해일 소멸");
+            createTemporarySea(context, player.getLocation(), 2, 6, "Ombak menghilang", "Ombak menghilang");
             push(context, player, targets, 2.6D, 6L);
             for (Player target : targets) {
                 damage(context, target, TIDAL_DAMAGE, player);
-                createTemporarySea(context, target.getLocation(), 1, 6, "해일 소멸", "해일 소멸");
+                createTemporarySea(context, target.getLocation(), 1, 6, "Ombak menghilang", "Ombak menghilang");
                 effect(context, target, "SLOWNESS", "SLOW", 10, 2);
                 effect(context, target, PotionEffectType.WEAKNESS, 10, 0);
                 effect(context, target, PotionEffectType.CONFUSION, 8, 0);

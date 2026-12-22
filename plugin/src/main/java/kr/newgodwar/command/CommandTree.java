@@ -13,63 +13,63 @@ final class CommandTree {
     private static final Map<String, Group> ROOTS = new LinkedHashMap<String, Group>();
 
     static {
-        Group game = root("game", "게임 진행", null, "게임");
-        game.action("status", "현재 게임 상태", "status", "상태");
-        game.action("tips", "서버 플레이 팁", "tips", "팁");
-        game.action("start", "게임 시작", "start", "시작");
-        game.action("stop", "게임 종료", "stop", "종료");
-        game.action("test", "[ability] 혼자 능력 테스트", "test", "테스트");
-        game.action("skip", "[초] 능력 선택 대기 종료", "skip", "스킵");
-        game.action("dummy", "[spawn|remove|team|move|reset] 체력·팀·이동 테스트 더미", "dummy", "더미");
+        Group game = root("game", "Jalannya Game", null, "game");
+        game.action("status", "Status game saat ini", "status", "status");
+        game.action("tips", "Tips bermain server", "tips", "kiat");
+        game.action("start", "Mulai game", "start", "mulai");
+        game.action("stop", "Akhiri game", "stop", "akhiri");
+        game.action("test", "[ability] Tes kemampuan sendirian", "test", "tes");
+        game.action("skip", "[detik] Akhiri tunggu pemilihan kemampuan", "skip", "lewati");
+        game.action("dummy", "[spawn|remove|team|move|reset] Dummy uji HP·tim·gerak", "dummy", "dummy");
 
-        Group team = root("team", "팀 / 참가자", null, "teams", "팀");
-        team.action("info", "[team] 팀원 확인", "info", "정보");
-        team.action("auto", "자동 팀 배정", "autoteam", "자동");
-        team.action("join", "<team> <player> 팀 배정", "join", "배정");
-        team.action("change", "<player> <team> 능력을 유지한 팀 변경", "changeteam", "변경");
-        team.action("midjoin", "<player> [team|auto] 중간 참여", "midjoin", "cutin", "중간참여");
-        team.action("leave", "<player> 팀 배정 해제", "leave", "해제");
-        team.action("list", "[검색어|팀] 참가자 현황", "participants", "players", "목록");
-        team.action("spectate", "<player> 관전 전환", "spectate", "관전");
-        team.action("unspectate", "<player> 관전 해제", "unspectate", "관전해제");
-        team.action("observer", "[list] 옵저버 전환 / 목록", "observer", "옵저버");
+        Group team = root("team", "Tim / Peserta", null, "teams", "tim");
+        team.action("info", "[team] Lihat anggota tim", "info", "informasi");
+        team.action("auto", "Bagi tim otomatis", "autoteam", "otomatis");
+        team.action("join", "<team> <player> Masukkan ke tim", "join", "atur");
+        team.action("change", "<player> <team> Ganti tim dengan mempertahankan kemampuan", "changeteam", "ubah");
+        team.action("midjoin", "<player> [team|auto] Gabung di tengah game", "midjoin", "cutin", "gabungtengah");
+        team.action("leave", "<player> Lepas penugasan tim", "leave", "lepas");
+        team.action("list", "[kata kunci|tim] Status peserta", "participants", "players", "daftar");
+        team.action("spectate", "<player> Alihkan ke observer", "spectate", "tonton");
+        team.action("unspectate", "<player> Lepas observer", "unspectate", "berhentitonton");
+        team.action("observer", "[list] Alihkan observer / daftar", "observer", "observer");
 
-        Group ability = root("ability", "능력", "ability", "a", "능력");
-        ability.action("show", "[player] 능력 확인", "ability", "보기");
-        ability.action("catalog", "[검색어] 능력 도감", "abilities", "book", "all", "도감");
-        ability.action("confirm", "내 능력 확정", "yes", "yes", "확정");
-        ability.action("reroll", "내 능력 다시 뽑기", "no", "no", "다시뽑기");
-        ability.action("target", "<player> 타깃형 능력 대상 지정", "target", "대상");
-        ability.action("list", "[검색어] 배정 능력 목록", "assignedabilities", "assigned", "assignments", "배정");
-        ability.action("set", "<player> <ability> 능력 지정", "setability", "assign", "지정");
-        ability.action("random", "[player] 랜덤 능력 배정 (생략 시 전체 참가자)", "randomability", "랜덤");
-        ability.action("remove", "<player> 능력 삭제", "removeability", "삭제");
-        ability.action("reset", "[player] 능력 배정 초기화 (생략 시 전체)", "resetabilities", "초기화");
-        ability.action("skip", "[초] 능력 선택 대기 종료", "skip", "스킵");
-        ability.action("cutin", "<player> [team|auto] 중간 참여", "midjoin", "중간참여");
-        Group cooldown = root("cooldown", "능력 쿨타임", null, "쿨타임");
-        cooldown.action("reset", "[player|self|all] 쿨타임 초기화 (생략 시 본인, 콘솔은 대상 필수)", "clear", "clear", "초기화");
-        ability.group("cooldown", cooldown, "cd", "쿨타임");
+        Group ability = root("ability", "kemampuan", "ability", "a", "kemampuan");
+        ability.action("show", "[player] Lihat kemampuan", "ability", "lihat");
+        ability.action("catalog", "[kata kunci] Katalog kemampuan", "abilities", "book", "all", "katalog");
+        ability.action("confirm", "Konfirmasi kemampuanku", "yes", "yes", "konfirmasi");
+        ability.action("reroll", "Acak ulang kemampuanku", "no", "no", "kocokulang");
+        ability.action("target", "<player> Pilih target kemampuan tipe target", "target", "sasaran");
+        ability.action("list", "[kata kunci] Daftar kemampuan yang dibagikan", "assignedabilities", "assigned", "assignments", "atur");
+        ability.action("set", "<player> <ability> Tentukan kemampuan", "setability", "assign", "tetapkan");
+        ability.action("random", "[player] Bagikan kemampuan acak (semua peserta jika dikosongkan)", "randomability", "acak");
+        ability.action("remove", "<player> Hapus kemampuan", "removeability", "hapus");
+        ability.action("reset", "[player] Reset penugasan kemampuan (semua jika dikosongkan)", "resetabilities", "reset");
+        ability.action("skip", "[detik] Akhiri tunggu pemilihan kemampuan", "skip", "lewati");
+        ability.action("cutin", "<player> [team|auto] Gabung di tengah game", "midjoin", "gabungtengah");
+        Group cooldown = root("cooldown", "Cooldown Kemampuan", null, "cooldown");
+        cooldown.action("reset", "[player|self|all] Reset cooldown (dikosongkan = diri sendiri, konsol wajib target)", "clear", "clear", "reset");
+        ability.group("cooldown", cooldown, "cd", "cooldown");
 
-        Group settings = root("settings", "게임 설정", "settings", "setting", "config", "설정");
-        settings.action("open", "[화면] [team] 설정 화면 바로 열기", "settings", "gui", "열기");
-        settings.action("items", "[gui|list|add|set|remove|clear|reset] 기본 지급 아이템", "defaultitems", "kit", "기본템");
-        settings.action("rerolls", "<횟수> 재추첨 횟수 설정", "rerolls", "재추첨");
-        settings.action("skipseconds", "<초> 기본 시작 카운트다운", "skipseconds", "스킵시간");
-        settings.action("pickaxe", "[종류|all] [open|off|분] 곡괭이 허용 시간", "pickaxe", "곡괭이");
-        settings.action("urf", "[on|off|toggle|80%] 우르프 설정", "urf", "우르프");
-        settings.action("blacklist", "<list|add|remove|toggle> [ability] 제외 능력", "blacklist", "블랙리스트");
-        settings.action("gamerule", "<apply|restore> 게임룰", "gamerule", "게임룰");
-        settings.action("rewards", "<normal> <번호|add> <hand|message|material> [값] 도박 보상", "gamblereward", "보상");
+        Group settings = root("settings", "Pengaturan Game", "settings", "setting", "config", "setelan");
+        settings.action("open", "[layar] [team] Buka layar pengaturan langsung", "settings", "gui", "buka");
+        settings.action("items", "[gui|list|add|set|remove|clear|reset] Item dasar yang dibagikan", "defaultitems", "kit", "itemdasar");
+        settings.action("rerolls", "<jumlah> Atur jumlah acak ulang", "rerolls", "undianulang");
+        settings.action("skipseconds", "<detik> Hitung mundur mulai default", "skipseconds", "waktuskip");
+        settings.action("pickaxe", "[jenis|all] [open|off|menit] Waktu izin Pickaxe", "pickaxe", "beliung");
+        settings.action("urf", "[on|off|toggle|80%] Pengaturan URF", "urf", "urf");
+        settings.action("blacklist", "<list|add|remove|toggle> [ability] Kemampuan yang dikecualikan", "blacklist", "daftarhitam");
+        settings.action("gamerule", "<apply|restore> Gamerule", "gamerule", "aturangame");
+        settings.action("rewards", "<normal> <nomor|add> <hand|message|material> [nilai] Hadiah judi", "gamblereward", "hadiah");
 
-        Group setup = root("setup", "맵 위치 등록", null, "위치설정");
-        setup.action("spawn", "<team> 현재 위치를 팀 스폰으로 등록", "setspawn", "스폰");
-        setup.action("temple", "<team> 바라보는 다이아 블록을 심장으로 등록", "settemple", "심장");
-        setup.action("lobby", "현재 위치를 로비로 등록", "setlobby", "로비");
+        Group setup = root("setup", "Daftar Lokasi Map", null, "aturlokasi");
+        setup.action("spawn", "<team> Daftarkan lokasi saat ini sebagai spawn tim", "setspawn", "spawn");
+        setup.action("temple", "<team> Daftarkan blok Diamond yang dilihat sebagai jantung", "settemple", "jantung");
+        setup.action("lobby", "Daftarkan lokasi saat ini sebagai lobby", "setlobby", "lobby");
 
-        Group server = root("server", "서버 관리", null, "admin", "서버");
-        server.action("reload", "설정 다시 불러오기", "reload", "리로드");
-        server.action("update", "[check|download] 업데이트 관리", "update", "업데이트");
+        Group server = root("server", "Kelola Server", null, "admin", "server");
+        server.action("reload", "Muat ulang konfigurasi", "reload", "muatulang");
+        server.action("update", "[check|download] Kelola pembaruan", "update", "pembaruan");
     }
 
     private CommandTree() { }
@@ -127,7 +127,7 @@ final class CommandTree {
             if (index == args.length - 1) {
                 List<String> values = new ArrayList<String>();
                 if (!group.visible(admin)) return values;
-                values.addAll(Arrays.asList("help", "도움말"));
+                values.addAll(Arrays.asList("help", "bantuan"));
                 for (Map.Entry<String, Action> entry : group.actions.entrySet()) {
                     if (entry.getValue().visible(admin)) values.add(entry.getKey());
                 }
@@ -162,7 +162,7 @@ final class CommandTree {
     }
 
     private static boolean isHelp(String value) {
-        return value.equals("help") || value.equals("h") || value.equals("?") || value.equals("도움말");
+        return value.equals("help") || value.equals("h") || value.equals("?") || (value.equals("\ub3c4\uc6c0\ub9d0") || value.equals("bantuan"));
     }
 
     private static String[] replacePrefix(String target, String[] args, int start) {
@@ -196,7 +196,7 @@ final class CommandTree {
             put(new Action(name, description, target, CommandCatalog.requiresAdmin(target), null), aliases);
         }
         void group(String name, Group child, String... aliases) {
-            put(new Action(name, child.title + " 관리", null, true, child), aliases);
+            put(new Action(name, child.title + " (kelola)", null, true, child), aliases);
         }
         void put(Action action, String[] aliases) {
             actions.put(action.name, action);

@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "teleporter",
-    name = "텔레포터",
-    description = "바라보는 안전한 위치로 이동하거나 시야 안의 아군과 위치를 바꿉니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 25블록 안의 바라보는 안전한 위치로 이동합니다.",
+    name = "Teleporter",
+    description = "Berpindah ke tempat aman yang kamu tatap atau bertukar posisi dengan sekutu dalam pandangan.",
+    normalSkill = "Klik kiri Blaze Rod: Berpindah ke posisi aman yang kamu lihat dalam 25 blok.",
     normalStoneCost = 15,
     normalCooldownSeconds = 40,
-    advancedSkill = "블레이즈 막대기 우클릭: 30블록 안의 바라보는 아군과 위치를 바꿉니다.",
+    advancedSkill = "Klik kanan Blaze Rod: bertukar posisi dengan sekutu yang kamu tatap dalam jarak 30 blok.",
     advancedStoneCost = 25,
     advancedCooldownSeconds = 60,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class TeleporterAbility extends BaseAbility {
@@ -57,7 +57,7 @@ final class TeleporterAbility extends BaseAbility {
             if (player.teleport(second)) feedback.castCue(context, player, kr.newgodwar.ability.feedback.EffectCue.PORTAL);
             if (target.teleport(first)) {
                 feedback.cue(context, target, kr.newgodwar.ability.feedback.EffectCue.PORTAL);
-                feedback.affected(context, target, "아군과 위치 교환", false, true);
+                feedback.affected(context, target, "Bertukar posisi dengan sekutu", false, true);
             }
         }
     }

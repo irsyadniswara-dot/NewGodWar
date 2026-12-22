@@ -3,8 +3,8 @@ package kr.newgodwar.game;
 import java.util.Locale;
 
 public enum KilltimeMode {
-    PLAYER_COMBAT("player-combat", "유저 간 공격 차단"),
-    CORE_ONLY("core-only", "코어 파괴 차단");
+    PLAYER_COMBAT("player-combat", "Larang serangan antar pemain"),
+    CORE_ONLY("core-only", "Larang penghancuran Core");
 
     private final String configValue;
     private final String displayName;

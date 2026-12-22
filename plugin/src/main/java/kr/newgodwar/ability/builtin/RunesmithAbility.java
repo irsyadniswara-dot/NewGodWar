@@ -18,13 +18,13 @@ import java.util.Map;
 import static kr.newgodwar.ability.feedback.ModelParts.*;
 
 @AbilityInfo(
-    id = "runesmith", name = "룬 세공사",
-    description = "화염과 서리 룬을 새겨 두고, 원하는 순간 터뜨립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 발밑에 20초 동안 유지되는 룬을 설치합니다(최대 3개). 웅크린 채 좌클릭하면 비용 없이 화염/서리 모드를 바꿉니다.",
+    id = "runesmith", name = "Runesmith",
+    description = "Mengukir rune api dan es, lalu meledakkannya kapan pun kamu mau.",
+    normalSkill = "Klik kiri Blaze Rod: memasang rune di bawah kakimu yang bertahan 20 detik (maksimal 3). Klik kiri sambil sneak mengganti mode api/es tanpa biaya.",
     normalStoneCost = 6, normalCooldownSeconds = 7,
-    advancedSkill = "블레이즈 막대기 우클릭: 같은 월드의 24블록 안에 있는 룬을 0.5초 뒤 터뜨립니다. 범위는 룬마다 반경 3블록입니다. 화염은 피해 4, 서리는 피해 2와 감속 3초를 줍니다. 겹친 피해는 최대 8입니다.",
+    advancedSkill = "Klik kanan Blaze Rod: meledakkan rune dalam jarak 24 blok di world yang sama setelah 0,5 detik. Area tiap rune radius 3 blok. Api memberi damage 4, es memberi damage 2 dan Slowness 3 detik. Damage yang bertumpuk maksimal 8.",
     advancedStoneCost = 16, advancedCooldownSeconds = 40,
-    passiveSkill = "룬은 지형을 바꾸지 않으며 모드를 바꾸어도 이미 설치한 룬의 속성은 유지됩니다.",
+    passiveSkill = "Rune tidak mengubah terrain, dan sifat rune yang sudah dipasang tetap sama walau mode diganti.",
     grade = AbilityGrade.B
 )
 final class RunesmithAbility extends TransientAbility {
@@ -44,11 +44,11 @@ final class RunesmithAbility extends TransientAbility {
         if (player.isSneaking()) {
             if (!feedback.allow("rune-mode", 250L)) return;
             frost = !frost;
-            feedback.progress(context, "다음 룬: " + (frost ? "서리" : "화염"));
+            feedback.progress(context, "Rune berikutnya: " + (frost ? "Es" : "Api"));
             return;
         }
         if (runes.size() >= 3) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "룬은 최대 3개입니다. 우클릭으로 기폭하세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Maksimal 3 rune. Ledakkan dengan klik kanan.");
             return;
         }
         if (!useNormal(context, player)) return;
@@ -74,7 +74,7 @@ final class RunesmithAbility extends TransientAbility {
                 && player.getLocation().distanceSquared(rune.center) <= 24 * 24) selected.add(rune);
         }
         if (selected.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "24블록 안에 설치된 룬이 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Tidak ada rune terpasang dalam jarak 24 blok.");
             return;
         }
         if (!useAdvanced(context, player)) return;
@@ -117,7 +117,7 @@ final class RunesmithAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        lines.add(ChatColor.GOLD + "룬 " + runes.size() + "/3 · " + (frost ? "서리" : "화염"));
+        lines.add(ChatColor.GOLD + "Rune " + runes.size() + "/3 · " + (frost ? "Es" : "Api"));
         return lines;
     }
 

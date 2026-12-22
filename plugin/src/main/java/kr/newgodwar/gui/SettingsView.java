@@ -3,19 +3,19 @@ package kr.newgodwar.gui;
 import org.bukkit.ChatColor;
 
 enum SettingsView {
-    MAIN(ChatColor.BLACK + "설정 메인"),
-    STOP_CONFIRM(ChatColor.BLACK + "게임 종료 확인"),
-    GAME(ChatColor.BLACK + "게임 진행 설정"),
-    TEAM(ChatColor.BLACK + "팀 설정"),
-    TEAM_DETAIL(ChatColor.BLACK + "팀 상세 설정"),
-    WORLD(ChatColor.BLACK + "월드 설정"),
-    WORLD_CORE(ChatColor.BLACK + "심장 보호 설정"),
-    WORLD_RULES(ChatColor.BLACK + "월드 게임룰 설정"),
-    PICKAXE_UNLOCK(ChatColor.BLACK + "코어 보호 설정"),
-    DISPLAY(ChatColor.BLACK + "화면 / 연출 설정"),
-    COMBAT(ChatColor.BLACK + "전투 / 부활 설정"),
-    GAMBLING(ChatColor.BLACK + "도박 설정"),
-    GAMBLING_NORMAL(ChatColor.BLACK + "도박 확률");
+    MAIN(ChatColor.BLACK + "Pengaturan Utama"),
+    STOP_CONFIRM(ChatColor.BLACK + "Konfirmasi Akhiri Game"),
+    GAME(ChatColor.BLACK + "Pengaturan Jalannya Game"),
+    TEAM(ChatColor.BLACK + "Pengaturan Tim"),
+    TEAM_DETAIL(ChatColor.BLACK + "Pengaturan Detail Tim"),
+    WORLD(ChatColor.BLACK + "Pengaturan World"),
+    WORLD_CORE(ChatColor.BLACK + "Pengaturan Proteksi Jantung"),
+    WORLD_RULES(ChatColor.BLACK + "Pengaturan Gamerule World"),
+    PICKAXE_UNLOCK(ChatColor.BLACK + "Pengaturan Proteksi Core"),
+    DISPLAY(ChatColor.BLACK + "Pengaturan Tampilan / Efek"),
+    COMBAT(ChatColor.BLACK + "Pengaturan Tempur / Respawn"),
+    GAMBLING(ChatColor.BLACK + "Pengaturan Judi"),
+    GAMBLING_NORMAL(ChatColor.BLACK + "Peluang Judi");
 
     final String title;
 

@@ -8,15 +8,15 @@ final class GuiTitle {
 
     static String panel(String title, int size) {
         if (size != 45 && size != 54) return title;
-        String glyph = size == 45 ? (ChatColor.stripColor(title).equals("능력 상세") ? "\uE109" : "\uE101")
+        String glyph = size == 45 ? (ChatColor.stripColor(title).equals("Detail Kemampuan") ? "\uE109" : "\uE101")
             : SettingsView.MAIN.title.equals(title) ? "\uE104"
-            : ChatColor.stripColor(title).equals("능력 목록") ? "\uE108"
-            : ChatColor.stripColor(title).equals("보상과 확률") ? "\uE107" : "\uE102";
+            : ChatColor.stripColor(title).equals("Daftar Kemampuan") ? "\uE108"
+            : ChatColor.stripColor(title).equals("Hadiah dan Peluang") ? "\uE107" : "\uE102";
         return painted(title, glyph);
     }
 
     static String gambling(int balance, int cost) {
-        return painted("보유 " + balance + " · 1회 " + cost, balance >= cost ? "\uE105" : "\uE106");
+        return painted("Punya " + balance + " · 1x " + cost, balance >= cost ? "\uE105" : "\uE106");
     }
 
     private static String painted(String title, String glyph) {

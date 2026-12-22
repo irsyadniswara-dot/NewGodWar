@@ -15,15 +15,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "thisisfine",
-    name = "괜찮아",
-    description = "불타는 상황에서도 태연하게 버티고 주변을 태웁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 12초 동안 화염 저항을 얻고 반경 7블록 적을 5초 동안 불태웁니다.",
+    name = "Baik-Baik Saja",
+    description = "Tetap tenang bertahan di tengah api dan membakar sekitar.",
+    normalSkill = "Klik kiri Blaze Rod: mendapat Fire Resistance 12 detik dan membakar musuh dalam radius 7 blok selama 5 detik.",
     normalStoneCost = 12,
     normalCooldownSeconds = 55,
-    advancedSkill = "블레이즈 막대기 우클릭: 불을 끄고 체력을 6 회복하며 8초 동안 저항을 얻습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: memadamkan api, memulihkan 6 HP, dan mendapat Resistance 8 detik.",
     advancedStoneCost = 20,
     advancedCooldownSeconds = 95,
-    passiveSkill = "화염 피해를 무시하고, 불에 닿으면 6초 동안 신속을 얻습니다.",
+    passiveSkill = "Mengabaikan damage api, dan saat terkena api kamu mendapat Speed 6 detik.",
     grade = AbilityGrade.B
 )
 final class ThisIsFineAbility extends BaseAbility {
@@ -43,7 +43,7 @@ final class ThisIsFineAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 7, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useNormal(context, player)) {
@@ -51,7 +51,7 @@ final class ThisIsFineAbility extends BaseAbility {
             for (Player target : targets) {
                 ignite(context, target, 100);
             }
-            player.sendMessage(ChatColor.GOLD + "괜찮아. 다 괜찮아.");
+            player.sendMessage(ChatColor.GOLD + "Baik-baik saja. Semuanya baik-baik saja.");
         }
     }
 

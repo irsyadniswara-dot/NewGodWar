@@ -9,7 +9,7 @@ import static org.junit.Assert.*;
 public final class GuiTextTest {
     @Test
     public void koreanTooltipWrapsWithoutLosingTextOrColors() {
-        String text = "블레이즈 막대기를 들고 좌클릭하면 바라보는 위치에 번개가 떨어집니다. 필요한 조약돌을 준비하세요.";
+        String text = "Klik kiri sambil memegang Blaze Rod untuk menjatuhkan petir di tempat yang kamu lihat. Siapkan Cobblestone yang dibutuhkan.";
         List<String> lines = GuiText.wrap(Arrays.asList(ChatColor.AQUA + text));
         assertTrue(lines.size() > 1);
         StringBuilder restored = new StringBuilder();
@@ -24,26 +24,26 @@ public final class GuiTextTest {
 
     @Test
     public void keepsExplicitParagraphsAndSupplementaryCharacters() {
-        String text = "도감\n\n" + new String(Character.toChars(0x1F30D)) + " 월드";
-        assertEquals(Arrays.asList("도감", "", "🌍 월드"), GuiText.wrap(Arrays.asList(text)));
+        String text = "Katalog\n\n" + new String(Character.toChars(0x1F30D)) + " World";
+        assertEquals(Arrays.asList("katalog", "", "🌍 World"), GuiText.wrap(Arrays.asList(text)));
     }
 
     @Test
     public void wrapsAtWordsAndKeepsColorsAfterTheBreak() {
-        String first = ChatColor.GRAY + "조약돌 10개를 모아서 주변의 아군에게 ";
-        List<String> lines = GuiText.wrap(Arrays.asList(first + ChatColor.AQUA + "재생효과를줘요."));
+        String first = ChatColor.GRAY + "Kumpulkan 10 Cobblestone untuk memberi sekutu di sekitar ";
+        List<String> lines = GuiText.wrap(Arrays.asList(first + ChatColor.AQUA + "efekregenerasi."));
         assertEquals(first, lines.get(0));
         assertTrue(lines.get(1).startsWith(ChatColor.GRAY.toString() + ChatColor.AQUA));
-        assertEquals("재생효과를줘요.", ChatColor.stripColor(lines.get(1)));
+        assertEquals("efekregenerasi.", ChatColor.stripColor(lines.get(1)));
     }
 
     @Test
     public void skillLayoutPreservesControlsNumbersAndConditions() {
-        List<String> lines = GuiText.skill("블레이즈 막대기 좌클릭: 0.75초 뒤 피해 2를 줘요. 1.5블록 밖이면 빗나가요.");
+        List<String> lines = GuiText.skill("Klik kiri Blaze Rod: 0,75 detik kemudian beri damage 2. Meleset jika lebih dari 1,5 blok.");
         assertEquals(3, lines.size());
-        assertEquals("블레이즈 막대기 좌클릭", ChatColor.stripColor(lines.get(0)));
-        assertEquals("0.75초 뒤 피해 2를 줘요.", ChatColor.stripColor(lines.get(1)));
-        assertEquals("1.5블록 밖이면 빗나가요.", ChatColor.stripColor(lines.get(2)));
-        assertEquals(Arrays.asList(ChatColor.WHITE + "채팅으로 정답을 맞히세요."), GuiText.skill("채팅으로 정답을 맞히세요."));
+        assertEquals("Klik kiri Blaze Rod", ChatColor.stripColor(lines.get(0)));
+        assertEquals("0,75 detik kemudian beri damage 2.", ChatColor.stripColor(lines.get(1)));
+        assertEquals("Meleset jika lebih dari 1,5 blok.", ChatColor.stripColor(lines.get(2)));
+        assertEquals(Arrays.asList(ChatColor.WHITE + "Jawab dengan benar lewat chat."), GuiText.skill("Jawab dengan benar lewat chat."));
     }
 }

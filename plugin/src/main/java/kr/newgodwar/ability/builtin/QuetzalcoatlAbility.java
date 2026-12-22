@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "quetzalcoatl",
-    name = "케찰코아틀",
-    description = "섬 사이를 넘나드는 도약과 광역 밀치기로 공중전을 장악합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 방향으로 크게 도약합니다.",
+    name = "Quetzalcoatl",
+    description = "Menguasai pertarungan udara dengan lompatan antar pulau dan dorongan area luas.",
+    normalSkill = "Klik kiri Blaze Rod: melompat jauh ke arah yang kamu tatap.",
     normalStoneCost = 10,
     normalCooldownSeconds = 45,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 9블록 적을 공중으로 띄워 밀쳐내고 7초 감속을 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: melontarkan musuh dalam radius 9 blok ke udara, mendorong mereka, dan memberi Slowness selama 7 detik.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 120,
-    passiveSkill = "낙하 피해를 무시합니다.",
+    passiveSkill = "Kebal damage jatuh.",
     grade = AbilityGrade.A
 )
 final class QuetzalcoatlAbility extends BaseAbility {
@@ -56,7 +56,7 @@ final class QuetzalcoatlAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 9, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {

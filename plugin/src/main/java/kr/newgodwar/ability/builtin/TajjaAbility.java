@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "tajja",
-    name = "타짜",
-    description = "검을 숨겨 두고 맨손 공격을 검처럼 씁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 인벤토리의 검 하나를 소모해 숨깁니다.",
+    name = "Card Shark",
+    description = "Menyembunyikan pedang dan memakai serangan tangan kosong seperti pedang.",
+    normalSkill = "Klik kiri Blaze Rod: menggunakan satu pedang di inventaris untuk disembunyikan.",
     normalStoneCost = 10,
     normalCooldownSeconds = 60,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "숨긴 뒤 맨손 공격 10회는 숨긴 검의 피해로 들어갑니다. 다시 숨기면 새 검으로 바뀝니다.",
+    passiveSkill = "Setelah disembunyikan, 10 serangan tangan kosong memberi damage sebesar pedang yang disembunyikan. Menyembunyikan lagi akan menggantinya dengan pedang baru.",
     grade = AbilityGrade.B
 )
 final class TajjaAbility extends BaseAbility {
@@ -50,7 +50,7 @@ final class TajjaAbility extends BaseAbility {
             if (item != null && isSword(item.getType())) { hasSword = true; break; }
         }
         if (!hasSword) {
-            sendAbilityMessage(context, player, "failure", "소비할 검이 인벤토리에 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada pedang untuk dipakai di inventaris.");
             return;
         }
         if (useNormal(context, player)) {
@@ -78,10 +78,10 @@ final class TajjaAbility extends BaseAbility {
                 ItemStack consumed = item.clone();
                 consumed.setAmount(1);
                 player.getInventory().removeItem(consumed);
-                player.sendMessage("손은 눈보다 빠르다.");
+                player.sendMessage("Tangan lebih cepat daripada mata.");
                 return;
             }
         }
-        player.sendMessage("소비할 검이 인벤토리에 없습니다.");
+        player.sendMessage("Tidak ada pedang untuk dipakai di inventaris.");
     }
 }

@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "ra",
-    name = "라",
-    description = "태양을 불러 자신을 강화하고 주변 적을 불태웁니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 시간을 낮으로 바꾸고 신속 10초, 공격력 증가 8초를 얻습니다.",
+    name = "Ra",
+    description = "Memanggil matahari untuk memperkuat diri dan membakar musuh di sekitar.",
+    normalSkill = "Klik kiri Blaze Rod: mengubah waktu menjadi siang dan memberi Speed 10 detik serta Strength 8 detik.",
     normalStoneCost = 10,
     normalCooldownSeconds = 50,
-    advancedSkill = "블레이즈 막대기 우클릭: 반경 8블록 적을 5초 동안 불태우고 7초 실명을 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: membakar musuh dalam radius 8 blok selama 5 detik dan memberi Blindness 7 detik.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 115,
-    passiveSkill = "화염 피해를 무시합니다.",
+    passiveSkill = "Kebal damage api.",
     grade = AbilityGrade.A
 )
 final class RaAbility extends BaseAbility {
@@ -53,7 +53,7 @@ final class RaAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 8, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {

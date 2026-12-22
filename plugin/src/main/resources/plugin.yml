@@ -2,90 +2,90 @@ name: NewGodWar
 main: kr.newgodwar.NewGodWarPlugin
 version: ${version}
 author: minjae9010
-description: 신들의 전쟁 스타일 팀 기반 미니게임 플러그인
+description: Plugin minigame berbasis tim bergaya Perang Dewa
 commands:
   godwar:
-    aliases: [gw, godswar, 신들의전쟁]
-    description: 신들의 전쟁 게임을 관리합니다.
+    aliases: [gw, godswar, perangdewa, 신들의전쟁]
+    description: Mengelola game Perang Dewa.
     usage: /gw help
   t:
-    description: Themachy 스타일 신들의 전쟁 호환 명령어입니다.
+    description: Perintah kompatibel gaya Themachy untuk Perang Dewa.
     usage: /t help
   teamchat:
-    aliases: [tc, 팀채팅]
-    description: 팀원에게만 채팅을 보내거나 팀 채팅 모드를 전환합니다.
-    usage: /teamchat [message]
+    aliases: [tc, timchat, 팀채팅]
+    description: Kirim chat hanya ke anggota tim atau ganti mode chat tim.
+    usage: /teamchat [pesan]
   x:
-    description: 타깃형 능력의 대상을 지정합니다.
-    usage: /x <player>
+    description: Menentukan target untuk kemampuan berbasis target.
+    usage: /x <pemain>
   a:
-    aliases: [ability, 능력]
-    description: 능력 확인 및 능력 관리 명령어입니다.
+    aliases: [ability, kemampuan, 능력]
+    description: Perintah untuk melihat dan mengelola kemampuan.
     usage: /a [player|help|catalog|set|random|reset|cooldown]
   ghelp:
-    description: 신들의 전쟁 명령어 도움말과 검색입니다.
-    usage: /ghelp [분류|검색어|페이지] [페이지]
+    description: Bantuan dan pencarian perintah Perang Dewa.
+    usage: /ghelp [kategori|kata kunci|halaman] [halaman]
   gstatus:
-    description: 게임 상태를 확인합니다.
+    description: Melihat status game.
     usage: /gstatus
   gconfirm:
-    description: 현재 능력을 확정합니다.
+    description: Mengonfirmasi kemampuan saat ini.
     usage: /gconfirm
   greroll:
-    description: 현재 능력을 다시 뽑습니다.
+    description: Mengacak ulang kemampuan saat ini.
     usage: /greroll
   gstart:
-    description: 게임을 시작합니다.
+    description: Memulai game.
     usage: /gstart
     permission: newgodwar.admin
   gstop:
-    description: 게임을 종료합니다.
+    description: Mengakhiri game.
     usage: /gstop
     permission: newgodwar.admin
   gskip:
-    description: 능력 선택 대기를 종료하고 시작 카운트다운을 지정합니다.
-    usage: /gskip [초]
+    description: Mengakhiri masa tunggu pemilihan kemampuan dan menentukan hitung mundur mulai.
+    usage: /gskip [detik]
     permission: newgodwar.admin
   gautoteam:
-    description: 온라인 플레이어를 자동 팀 배정합니다.
+    description: Membagi pemain online ke tim secara otomatis.
     usage: /gautoteam
     permission: newgodwar.admin
   gjoin:
-    description: 플레이어를 팀에 배정합니다.
+    description: Menempatkan pemain ke sebuah tim.
     usage: /gjoin <team> <player>
     permission: newgodwar.admin
   gplayers:
-    description: 참가자의 팀과 능력 현황을 확인합니다.
-    usage: /gplayers [검색어|팀]
+    description: Melihat tim dan kemampuan para peserta.
+    usage: /gplayers [kata kunci|tim]
     permission: newgodwar.admin
   gmap:
-    description: 게임 맵을 선택합니다.
+    description: Memilih map game.
     usage: /gmap [world|clear|help]
     permission: newgodwar.admin
   gworld:
-    description: 게임 월드를 관리합니다.
+    description: Mengelola world game.
     usage: /gworld help
     permission: newgodwar.admin
   gcd:
-    description: 본인, 지정 플레이어 또는 전체의 능력 쿨타임을 초기화합니다.
+    description: Mereset cooldown kemampuan diri sendiri, pemain tertentu, atau semua pemain.
     usage: /gcd [player|self|all]
     permission: newgodwar.admin
   gmenu:
-    description: 원하는 관리자 설정 화면을 바로 엽니다.
-    usage: /gmenu [화면] [team]
+    description: Langsung membuka layar pengaturan admin yang diinginkan.
+    usage: /gmenu [layar] [team]
     permission: newgodwar.admin
   gkit:
-    description: 기본 지급 아이템 창고를 열거나 관리합니다.
+    description: Membuka atau mengelola gudang item awal.
     usage: /gkit [gui|list|add|set|remove|clear|reset]
     permission: newgodwar.admin
   gamble:
-    aliases: [도박]
-    description: 신들의 전쟁 도박 GUI를 엽니다.
-    usage: /도박
+    aliases: [judi, 도박]
+    description: Membuka GUI judi Perang Dewa.
+    usage: /judi
 permissions:
   newgodwar.admin:
-    description: 신들의 전쟁 관리자 명령어 권한
+    description: Izin perintah admin Perang Dewa
     default: op
   newgodwar.play:
-    description: 신들의 전쟁 참여 권한
+    description: Izin bermain Perang Dewa
     default: true

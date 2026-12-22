@@ -54,7 +54,7 @@ public final class TrainingDummyEntity {
     }
 
     public static TrainingDummyEntity spawn(Location location, String name) throws ReflectiveOperationException {
-        if (Bukkit.getPlayerExact(name) != null) throw new IllegalStateException("이미 사용 중인 더미 이름입니다.");
+        if (Bukkit.getPlayerExact(name) != null) throw new IllegalStateException("Nama dummy sudah dipakai.");
         String craftPackage = Bukkit.getServer().getClass().getPackage().getName();
         String suffix = craftPackage.substring(craftPackage.lastIndexOf('.') + 1);
         String legacy = "net.minecraft.server." + suffix + ".";
@@ -117,7 +117,7 @@ public final class TrainingDummyEntity {
             catch (NoSuchMethodException ignored) {
                 call(level, new String[] {"addEntity"}, handle, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CUSTOM);
             }
-            if (!result.player.isValid()) throw new IllegalStateException("서버에서 더미 소환을 허용하지 않았습니다.");
+            if (!result.player.isValid()) throw new IllegalStateException("Server tidak mengizinkan spawn dummy.");
             result.player.setGameMode(org.bukkit.GameMode.SURVIVAL);
             result.player.setNoDamageTicks(0);
             result.player.setCustomName("§e" + name);
@@ -168,9 +168,9 @@ public final class TrainingDummyEntity {
     private void updateDisplay() {
         if (healthDisplay == null) return;
         healthDisplay.teleport(player.getLocation().add(0, 2.5, 0));
-        String side = team == null ? "§c적" : team.coloredName();
-        healthDisplay.setCustomName(String.format(Locale.ROOT, "%s §c♥ %.1f/%.0f §f피해 %.1f §7누적 %.1f%s",
-            side, player.getHealth(), player.getMaxHealth(), lastDamage, totalDamage, fixedLocation == null ? "" : " §8[고정]"));
+        String side = team == null ? "§cMusuh" : team.coloredName();
+        healthDisplay.setCustomName(String.format(Locale.ROOT, "%s §c♥ %.1f/%.0f §fDamage %.1f §7Total %.1f%s",
+            side, player.getHealth(), player.getMaxHealth(), lastDamage, totalDamage, fixedLocation == null ? "" : " §8[Terkunci]"));
     }
 
     public void show(Player viewer) throws ReflectiveOperationException {

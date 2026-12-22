@@ -20,15 +20,15 @@ import java.util.ArrayList;
 import java.util.List;
 @AbilityInfo(
     id = "priest",
-    name = "사제",
-    description = "자신과 팀원에게 여러 전투 축복 중 하나 이상을 무작위로 줍니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신에게 30초짜리 무작위 축복을 하나 이상 줍니다.",
+    name = "Priest",
+    description = "Memberi diri sendiri dan rekan tim satu berkah tempur atau lebih secara acak.",
+    normalSkill = "Klik kiri Blaze Rod: memberi dirimu satu berkah acak atau lebih selama 30 detik.",
     normalStoneCost = 22,
     normalCooldownSeconds = 45,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 접속 중인 생존 팀원 전체에게 30초짜리 무작위 축복을 하나 이상 줍니다. 거리·월드 제한은 없습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: memberi dirimu dan semua rekan tim yang online dan masih hidup satu berkah acak atau lebih selama 30 detik. Tidak ada batas jarak atau world.",
     advancedStoneCost = 40,
     advancedCooldownSeconds = 105,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class PriestAbility extends BaseAbility {
@@ -52,7 +52,7 @@ final class PriestAbility extends BaseAbility {
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = alliedPlayers(context, player, true);
         if (targets.isEmpty()) {
-            player.sendMessage("능력을 사용할 팀원이 없습니다!");
+            player.sendMessage("Tidak ada rekan tim yang bisa menerima kemampuan!");
             return;
         }
         if (useAdvanced(context, player)) {
@@ -66,28 +66,28 @@ final class PriestAbility extends BaseAbility {
         List<String> blessings = new ArrayList<String>();
         if (RANDOM.nextBoolean()) {
             effect(context, player, "RESISTANCE", "DAMAGE_RESISTANCE", 30, 0);
-            blessings.add("저항");
+            blessings.add("Resistance");
         }
         if (RANDOM.nextBoolean()) {
             effect(context, player, "STRENGTH", "INCREASE_DAMAGE", 30, 0);
-            blessings.add("공격력 증가");
+            blessings.add("Strength");
         }
         if (RANDOM.nextBoolean()) {
             effect(context, player, PotionEffectType.REGENERATION, 30, 0);
-            blessings.add("재생");
+            blessings.add("Regeneration");
         }
         if (RANDOM.nextBoolean()) {
             effect(context, player, PotionEffectType.SPEED, 30, 0);
-            blessings.add("신속");
+            blessings.add("Speed");
         }
         if (RANDOM.nextBoolean()) {
             effect(context, player, "HASTE", "FAST_DIGGING", 30, 0);
-            blessings.add("성급함");
+            blessings.add("Haste");
         }
         if (blessings.isEmpty()) {
             effect(context, player, PotionEffectType.REGENERATION, 30, 0);
-            blessings.add("재생");
+            blessings.add("Regeneration");
         }
-        feedback.notice(context, player, "축복 · " + String.join(" / ", blessings) + " 30초", false, true);
+        feedback.notice(context, player, "Berkah · " + String.join(" / ", blessings) + " 30 detik", false, true);
     }
 }

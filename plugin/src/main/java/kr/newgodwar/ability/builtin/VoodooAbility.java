@@ -23,14 +23,14 @@ import java.util.UUID;
 
 @AbilityInfo(
     id = "voodoo",
-    name = "부두술사",
-    description = "팻말로 대상을 연결해 원격 피해를 줍니다.",
-    normalSkill = "팻말 설치 후 첫 줄에 적 이름 입력: 접속 중인 적과 팻말을 연결합니다. 연결된 팻말을 좌클릭하면 그 적에게 피해를 줍니다. 킬타임으로 유저 간 공격이 막혀 있으면 연결할 수 없습니다.",
+    name = "Voodoo Master",
+    description = "Menghubungkan target dengan papan tanda untuk memberi damage jarak jauh.",
+    normalSkill = "Pasang papan tanda lalu tulis nama musuh di baris pertama: menghubungkan musuh yang online dengan papan tanda. Klik kiri papan tanda yang terhubung untuk memberi damage ke musuh itu. Tidak bisa dihubungkan jika serangan antar pemain diblokir oleh kill time.",
     normalStoneCost = 5,
     normalCooldownSeconds = 180,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "연결은 7초 뒤 끊기고 팻말이 사라집니다. 타격 피해(기본 0.5)와 간격(기본 1초)은 서버 설정을 따릅니다.",
+    passiveSkill = "Koneksi putus setelah 7 detik dan papan tanda menghilang. Damage pukulan (default 0,5) dan intervalnya (default 1 detik) mengikuti pengaturan server.",
     grade = AbilityGrade.B
 )
 final class VoodooAbility extends BaseAbility {
@@ -63,7 +63,7 @@ final class VoodooAbility extends BaseAbility {
         if (postSign == null && holdingSign(context.player()) && isLeft(event.getAction())) {
             Player player = context.player();
             if (readyNormal(context, player, 1) && hasNormalCost(context, player)) {
-                player.sendMessage("스킬을 사용 할 수 있습니다.");
+                player.sendMessage("Kamu bisa menggunakan skill.");
             }
         }
     }
@@ -79,22 +79,22 @@ final class VoodooAbility extends BaseAbility {
     public void onSignChange(final AbilityPlayerContext context, SignChangeEvent event) {
         Player player = context.player();
         if (postSign != null) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "이미 연결된 팻말이 있습니다. 연결이 끝난 뒤 다시 사용하세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Sudah ada papan tanda yang terhubung. Gunakan lagi setelah koneksinya selesai.");
             return;
         }
         String line = event.getLine(0);
         String name = line == null ? "" : line.trim();
         if (name.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "팻말 첫 줄에 접속 중인 적의 정확한 이름을 입력하세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Tulis nama persis musuh yang online di baris pertama papan tanda.");
             return;
         }
         Player target = Bukkit.getPlayerExact(name);
         if (target == null || !target.isOnline()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "접속 중인 플레이어를 찾을 수 없습니다. 정확한 이름을 입력하세요: " + name);
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Pemain online tidak ditemukan. Tulis nama yang persis: " + name);
             return;
         }
         if (!target.getWorld().equals(player.getWorld())) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "같은 월드의 적만 팻말과 연결할 수 있습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Hanya musuh di world yang sama yang bisa dihubungkan dengan papan tanda.");
             return;
         }
         if (context.plugin().game().isPlayerCombatProtectedByKilltime()) {
@@ -102,7 +102,7 @@ final class VoodooAbility extends BaseAbility {
             return;
         }
         if (!canAffectEnemy(context, player, target)) {
-            sendAbilityMessage(context, player, "failure", ChatColor.RED + "게임에 참가 중인 적만 팻말과 연결할 수 있습니다. 자신, 아군, 관전자, 탈락자는 연결할 수 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.RED + "Hanya musuh yang ikut bermain yang bisa dihubungkan dengan papan tanda. Diri sendiri, sekutu, observer, dan pemain yang tereliminasi tidak bisa dihubungkan.");
             return;
         }
         if (!useNormal(context, player)) {
@@ -112,9 +112,9 @@ final class VoodooAbility extends BaseAbility {
         postSign = event.getBlock();
         lastPulseMillis = 0L;
         final Block sign = postSign;
-        player.sendMessage(ChatColor.RED + target.getName() + ChatColor.WHITE + " 를(을) 팻말과 연결시켰습니다.");
-        target.sendMessage(ChatColor.RED + "부두술사가 당신을 위협합니다.");
-        laterCleanup(context, 7, "부두 연결 해제", "부두 연결 해제", () -> {
+        player.sendMessage(ChatColor.RED + target.getName() + ChatColor.WHITE + " telah dihubungkan dengan papan tanda.");
+        target.sendMessage(ChatColor.RED + "Voodoo Master mengancammu.");
+        laterCleanup(context, 7, "Koneksi voodoo terputus", "Koneksi voodoo terputus", () -> {
             if (sign.equals(postSign)) {
                 clearLink();
                 if (isSign(sign)) {

@@ -22,13 +22,13 @@ import java.util.List;
 import static kr.newgodwar.ability.feedback.ModelParts.*;
 
 @AbilityInfo(
-    id = "thor", name = "토르",
-    description = "천둥신의 망치 묠니르를 던지고 회수하며 모은 전하로 낙뢰를 내립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 20블록 안의 적 위치로 묠니르를 던집니다. 0.6초 뒤 적이 충돌 지점 1.5블록 안에 있으면 피해 5와 감속 2초를 주고, 1.2초 뒤 회수하며 전하 1을 얻습니다.",
+    id = "thor", name = "Thor",
+    description = "Melempar dan menarik kembali palu dewa petir Mjolnir, lalu menurunkan petir dengan muatan yang terkumpul.",
+    normalSkill = "Klik kiri Blaze Rod: melempar Mjolnir ke posisi musuh dalam jarak 20 blok. Setelah 0,6 detik, jika musuh berada dalam 1,5 blok dari titik benturan, memberi damage 5 dan Slowness 2 detik, lalu menariknya kembali setelah 1,2 detik dan mendapat 1 muatan.",
     normalStoneCost = 12, normalCooldownSeconds = 18,
-    advancedSkill = "블레이즈 막대기 우클릭: 전하를 모두 소모해 반경 5블록 적에게 천둥 강타를 내립니다. 낙뢰 피해 3 + 전하당 2를 주고 밀쳐내며 전하가 1 이상 필요합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: memakai semua muatan untuk menghantam musuh dalam radius 5 blok dengan sambaran petir. Memberi damage petir 3 + 2 per muatan serta mendorong musuh, dan butuh minimal 1 muatan.",
     advancedStoneCost = 24, advancedCooldownSeconds = 65,
-    passiveSkill = "능력을 받으면 묠니르(철 도끼)를 받습니다. 도끼로 직접 공격하면 피해가 15% 늘고 전하를 1 얻습니다(1초에 한 번). 전하는 최대 3입니다. 번개 피해를 무시합니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat Mjolnir (Iron Axe). Menyerang langsung dengan kapak menambah damage 15% dan memberi 1 muatan (sekali per detik). Muatan maksimal 3. Kebal damage petir.",
     grade = AbilityGrade.A
 )
 final class ThorAbility extends TransientAbility {
@@ -50,8 +50,8 @@ final class ThorAbility extends TransientAbility {
     public void onPrepare(AbilityPlayerContext context) {
         ItemStack hammer = new ItemStack(Material.IRON_AXE);
         ItemMeta meta = hammer.getItemMeta();
-        meta.setDisplayName(ChatColor.YELLOW + "묠니르");
-        meta.setLore(Arrays.asList(ChatColor.GRAY + "천둥신 토르의 망치", ChatColor.GRAY + "블레이즈 막대기로 투척과 천둥 강타를 사용합니다."));
+        meta.setDisplayName(ChatColor.YELLOW + "Mjolnir");
+        meta.setLore(Arrays.asList(ChatColor.GRAY + "Palu Thor, dewa petir", ChatColor.GRAY + "Gunakan Blaze Rod untuk melempar dan menghantam dengan petir."));
         hammer.setItemMeta(meta);
         give(context.player(), hammer);
     }
@@ -59,7 +59,7 @@ final class ThorAbility extends TransientAbility {
     @Override
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (hammerInFlight) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "묠니르가 돌아오는 중입니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Mjolnir sedang kembali.");
             return;
         }
         Player target = targetPlayerInSight(context, player, 20, false);
@@ -122,12 +122,12 @@ final class ThorAbility extends TransientAbility {
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (charges == 0) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "망치를 회수하거나 도끼로 적을 공격해 전하를 모으세요.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Tarik kembali palu atau serang musuh dengan kapak untuk mengumpulkan muatan.");
             return;
         }
         List<Player> targets = enemies(context, player.getLocation(), 5);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "반경 5블록 안에 적이 없습니다.");
+            sendAbilityMessage(context, player, "failure", ChatColor.YELLOW + "Tidak ada musuh dalam radius 5 blok.");
             return;
         }
         if (!useAdvanced(context, player)) return;
@@ -164,7 +164,7 @@ final class ThorAbility extends TransientAbility {
     private void gainCharge(AbilityPlayerContext context) {
         if (charges >= 3) return;
         charges = Math.min(3, charges + 1);
-        feedback.progress(context, "망치 전하 " + charges + "/3");
+        feedback.progress(context, "Muatan palu " + charges + "/3");
     }
 
     @Override
@@ -178,7 +178,7 @@ final class ThorAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        lines.add(ChatColor.YELLOW + "망치 전하 " + charges + "/3");
+        lines.add(ChatColor.YELLOW + "Muatan palu " + charges + "/3");
         return lines;
     }
 

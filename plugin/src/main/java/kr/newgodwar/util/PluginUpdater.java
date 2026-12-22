@@ -129,28 +129,28 @@ public final class PluginUpdater {
 
     public void sendStatus(CommandSender sender, UpdateInfo info) {
         if (!info.enabled()) {
-            plugin.messages().send(sender, "&7자동 업데이트가 꺼져 있습니다.");
+            plugin.messages().send(sender, "&7Pembaruan otomatis dinonaktifkan.");
             return;
         }
         if (info.errorMessage() != null) {
-            plugin.messages().send(sender, "&c업데이트 확인 실패: &f" + info.errorMessage());
+            plugin.messages().send(sender, "&cGagal memeriksa pembaruan: &f" + info.errorMessage());
             return;
         }
         if (!info.updateAvailable()) {
-            plugin.messages().send(sender, "&a현재 최신 버전입니다. &7(" + info.currentVersion() + ")");
+            plugin.messages().send(sender, "&aKamu sudah memakai versi terbaru. &7(" + info.currentVersion() + ")");
             return;
         }
         sendNotice(sender, info);
     }
 
     public void sendNotice(CommandSender sender, UpdateInfo info) {
-        plugin.messages().send(sender, "&c새 NewGodWar 버전이 있습니다: &f"
+        plugin.messages().send(sender, "&cAda versi NewGodWar baru: &f"
             + info.currentVersion() + " &7-> &a" + info.latestVersion());
         if (info.downloadedFile() != null) {
-            plugin.messages().send(sender, "&a업데이트 jar 준비 완료: &f" + info.downloadedFile().getPath());
-            plugin.messages().send(sender, "&7서버를 재시작하면 새 버전이 적용됩니다.");
+            plugin.messages().send(sender, "&aJar pembaruan siap: &f" + info.downloadedFile().getPath());
+            plugin.messages().send(sender, "&7Restart server untuk menerapkan versi baru.");
         } else {
-            plugin.messages().send(sender, "&e/gw update download &7명령으로 서버 실행 중에 업데이트 jar를 받을 수 있습니다.");
+            plugin.messages().send(sender, "&e/gw update download &7dapat dipakai untuk mengunduh jar pembaruan saat server berjalan.");
         }
         if (info.releaseUrl() != null) {
             sender.sendMessage(ChatColor.DARK_GRAY + "  " + ChatColor.GRAY + info.releaseUrl());
@@ -190,7 +190,7 @@ public final class PluginUpdater {
                 plugin.getLogger().warning("updates.apply-without-restart is deprecated and ignored. Restart the server to apply downloaded plugin updates.");
             }
             String message = plugin.messages().prefix() + ChatColor.YELLOW
-                + "NewGodWar 업데이트 다운로드가 완료되었습니다. 서버를 재시작하면 적용됩니다.";
+                + "Unduhan pembaruan NewGodWar selesai. Restart server untuk menerapkannya.";
             for (Player player : BukkitCompat.onlinePlayers()) {
                 if (player.hasPermission("newgodwar.admin")) {
                     player.sendMessage(message);
@@ -234,7 +234,7 @@ public final class PluginUpdater {
         String currentVersion = pluginVersion();
 
         if (latestVersion == null || latestVersion.length() == 0) {
-            throw new IOException("latest release tag_name을 찾을 수 없습니다.");
+            throw new IOException("latest release tag_name tidak ditemukan.");
         }
 
         boolean updateAvailable = compareVersions(latestVersion, currentVersion) > 0;
@@ -243,19 +243,19 @@ public final class PluginUpdater {
 
     private UpdateInfo downloadUpdate(UpdateInfo info) throws IOException {
         if (info.downloadUrl() == null) {
-            return info.withError("릴리즈 jar asset을 찾을 수 없습니다.");
+            return info.withError("Asset jar rilis tidak ditemukan.");
         }
 
         URL url = new URL(info.downloadUrl());
         HttpURLConnection connection = openConnection(url);
         int status = connection.getResponseCode();
         if (status < 200 || status >= 300) {
-            throw new IOException("jar 다운로드 HTTP " + status);
+            throw new IOException("HTTP unduhan jar " + status);
         }
 
         File updateFolder = resolveUpdateFolder();
         if (!updateFolder.exists() && !updateFolder.mkdirs()) {
-            throw new IOException("업데이트 폴더를 만들 수 없습니다: " + updateFolder.getPath());
+            throw new IOException("Folder pembaruan tidak dapat dibuat: " + updateFolder.getPath());
         }
 
         File target = new File(updateFolder, safeFileName(fileNameFromUrl(info.downloadUrl(), info.latestVersion())));

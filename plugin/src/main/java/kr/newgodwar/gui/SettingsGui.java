@@ -122,7 +122,7 @@ public final class SettingsGui implements Listener {
 
     public void openPage(Player player, SettingsPage page, GodTeam team) {
         if (!player.hasPermission("newgodwar.admin")) {
-            plugin.messages().send(player, "&c권한이 없습니다.");
+            plugin.messages().send(player, "&cKamu tidak punya izin.");
             return;
         }
         UUID uuid = player.getUniqueId();
@@ -163,7 +163,7 @@ public final class SettingsGui implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (!player.hasPermission("newgodwar.admin")) {
             player.closeInventory();
-            plugin.messages().send(player, "&c권한이 없습니다.");
+            plugin.messages().send(player, "&cKamu tidak punya izin.");
             return;
         }
 
@@ -255,9 +255,9 @@ public final class SettingsGui implements Listener {
             return;
         }
         if (slot == (view == SettingsView.MAIN ? 46 : HELP_SLOT)) {
-            plugin.messages().send(player, "&b설정 위치: &f" + breadcrumb(view));
+            plugin.messages().send(player, "&bLokasi pengaturan: &f" + breadcrumb(view));
             plugin.messages().send(player, "&7" + pageGuide(view));
-            plugin.messages().send(player, "&e/gw gui &7뒤에 game, combat, team, world, core, rules, display, gambling, items를 입력하면 바로 열려요.");
+            plugin.messages().send(player, "&e/gw gui &7diikuti game, combat, team, world, core, rules, display, gambling, atau items akan langsung membukanya.");
             return;
         }
 
@@ -269,7 +269,7 @@ public final class SettingsGui implements Listener {
                 // Consume this confirmation before executing; duplicate clicks cannot stop twice.
                 switchView(player, SettingsView.GAME);
                 gameManager.stop(true);
-                plugin.messages().send(player, "&a게임을 종료했습니다.");
+                plugin.messages().send(player, "&aGame telah diakhiri.");
             } else if (slot == 16) {
                 switchView(player, SettingsView.GAME);
             }
@@ -328,7 +328,7 @@ public final class SettingsGui implements Listener {
             plugin.reloadConfig();
             plugin.removeLegacyTajjaGamblingRewards();
             gameManager.reloadSettings();
-            plugin.messages().send(player, "&a설정을 다시 불러왔습니다.");
+            plugin.messages().send(player, "&aKonfigurasi dimuat ulang.");
         }
     }
 
@@ -342,7 +342,7 @@ public final class SettingsGui implements Listener {
             plugin.saveConfig();
             gameManager.reloadSettings();
             setTeamPage(player, lastTeamPage());
-            plugin.messages().send(player, "&a" + gameManager.teamColoredName(created) + " 팀을 추가했습니다.");
+            plugin.messages().send(player, "&a" + gameManager.teamColoredName(created) + " – tim berhasil ditambahkan.");
         } else if (isTeamListSlot(slot)) {
             GodTeam team = teamAt(player, slot);
             if (team == null) {
@@ -367,10 +367,10 @@ public final class SettingsGui implements Listener {
             }
             cycleTeamColor(team, click == ClickType.RIGHT ? -1 : 1);
             gameManager.refreshAllPlayerDisplays();
-            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " 팀 색상을 변경했습니다.");
+            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " – warna tim berhasil diubah.");
         } else if (slot == 12) {
             gameManager.setSpawn(team, player.getLocation());
-            plugin.messages().send(player, "&a현재 위치를 " + gameManager.teamColoredName(team) + " 팀 스폰으로 등록했습니다.");
+            plugin.messages().send(player, "&aLokasi saat ini didaftarkan sebagai spawn tim " + gameManager.teamColoredName(team) + ".");
         } else if (slot == 13) {
             startTeamRename(player, team);
         } else if (slot == 14) {
@@ -425,7 +425,7 @@ public final class SettingsGui implements Listener {
             switchView(player, SettingsView.STOP_CONFIRM);
         } else if (slot == 21) {
             gameManager.autoBalance();
-            plugin.messages().send(player, "&a온라인 플레이어를 자동으로 팀 배정했습니다.");
+            plugin.messages().send(player, "&aPemain online ditempatkan ke tim secara otomatis.");
         } else if (slot == 22) {
             toggle("game.remove-entities");
         }
@@ -443,7 +443,7 @@ public final class SettingsGui implements Listener {
         } else if (slot == 6) {
             plugin.getConfig().set("world.start-time", (int) (player.getWorld().getTime() % 24000L));
             plugin.saveConfig();
-            plugin.messages().send(player, "&a게임 시작 시간을 현재 월드 시간으로 저장했습니다.");
+            plugin.messages().send(player, "&aWaktu mulai game disimpan sesuai waktu world saat ini.");
         } else if (slot == 7) {
             changeWorldStartTime(click == ClickType.SHIFT_LEFT || click == ClickType.SHIFT_RIGHT ? 6000 : 1000);
         } else if (slot == 9) {
@@ -459,7 +459,7 @@ public final class SettingsGui implements Listener {
         } else if (slot == 16) {
             plugin.getConfig().set("world.game-world", "");
             plugin.saveConfig();
-            plugin.messages().send(player, "&a게임 월드 지정을 해제했습니다.");
+            plugin.messages().send(player, "&aPenetapan world game telah dilepas.");
         } else if (slot == 18) {
             player.closeInventory();
             player.performCommand("godwar world list");
@@ -498,7 +498,7 @@ public final class SettingsGui implements Listener {
             plugin.saveConfig();
         } else if (slot == 2) {
             if (plugin.getConfig().getBoolean("gamerules.enabled", true)) player.performCommand("godwar gamerule apply");
-            else plugin.messages().send(player, "&e게임룰 적용 사용을 먼저 켜 주세요.");
+            else plugin.messages().send(player, "&eAktifkan dulu opsi penerapan gamerule.");
         }
         if (path != null) toggle(path);
     }
@@ -593,7 +593,7 @@ public final class SettingsGui implements Listener {
         } else if (slot == 17) {
             plugin.reloadConfig();
             plugin.removeLegacyTajjaGamblingRewards();
-            plugin.messages().send(player, "&a도박 상품 설정을 다시 불러왔습니다.");
+            plugin.messages().send(player, "&aPengaturan hadiah judi dimuat ulang.");
         }
     }
 
@@ -613,7 +613,7 @@ public final class SettingsGui implements Listener {
             if (isRewardItemClick(click)) {
                 addRewardItemFromHand(player, path);
             } else {
-                plugin.messages().send(player, "&e빈 상품 슬롯입니다. 손에 아이템을 들고 Q 또는 가운데 클릭으로 추가하세요.");
+                plugin.messages().send(player, "&eSlot hadiah kosong. Pegang item lalu tekan Q atau klik tengah untuk menambahkan.");
             }
             return;
         }
@@ -675,10 +675,10 @@ public final class SettingsGui implements Listener {
         Inventory content = Bukkit.createInventory(null, 27);
         if (view == SettingsView.STOP_CONFIRM) {
             content.setItem(10, item("REDSTONE_BLOCK", "REDSTONE_BLOCK", 1, (short) 0,
-                ChatColor.RED + "게임 끝내기", ChatColor.GRAY + "좌클릭하면 게임을 끝내요.",
-                ChatColor.GRAY + "능력과 진행 기록이 정리돼요."));
+                ChatColor.RED + "Akhiri Game", ChatColor.GRAY + "Klik kiri untuk mengakhiri game.",
+                ChatColor.GRAY + "Kemampuan dan catatan progres akan dibersihkan."));
             content.setItem(16, item("EMERALD_BLOCK", "EMERALD_BLOCK", 1, (short) 0,
-                ChatColor.GREEN + "게임 계속하기", ChatColor.GRAY + "창을 닫아도 게임은 계속돼요."));
+                ChatColor.GREEN + "Lanjutkan Game", ChatColor.GRAY + "Game tetap berjalan meski jendela ditutup."));
         } else if (view == SettingsView.MAIN) {
             fillMain(content);
         } else if (view == SettingsView.GAME) {
@@ -702,7 +702,7 @@ public final class SettingsGui implements Listener {
         } else if (view == SettingsView.GAMBLING) {
             fillGambling(content);
         } else if (view == SettingsView.GAMBLING_NORMAL) {
-            fillRewardChance(content, "gambling.rewards.normal", "도박", player);
+            fillRewardChance(content, "gambling.rewards.normal", "judi", player);
         }
         applyControlIcons(content, view);
         int[] slots = ChestLayout.settings(view);
@@ -720,14 +720,14 @@ public final class SettingsGui implements Listener {
         inventory.setItem(4, GuiTheme.icon(GuiTheme.item("BOOK", "BOOK", (short) 0,
             ChatColor.AQUA + "" + ChatColor.BOLD + breadcrumb(view),
             ChatColor.GRAY + pageGuide(view),
-            ChatColor.GRAY + "변경한 설정은 자동 저장돼요. 적용 시점은 항목 설명을 확인하세요.",
-            ChatColor.YELLOW + (shortcut == null ? "바꿀 항목에 마우스를 올려 보세요." : "바로 열기: " + shortcut)), GuiIcon.SETTINGS));
+            ChatColor.GRAY + "Perubahan tersimpan otomatis. Cek deskripsi tiap opsi untuk kapan berlakunya.",
+            ChatColor.YELLOW + (shortcut == null ? "Arahkan kursor ke opsi yang ingin diubah." : "Buka langsung: " + shortcut)), GuiIcon.SETTINGS));
         inventory.setItem(HOME_SLOT, GuiTheme.icon(GuiTheme.item("COMPASS", "COMPASS", (short) 0,
-            ChatColor.AQUA + "설정 홈", ChatColor.GRAY + "8개 설정 분류와 시작 아이템으로 이동"), GuiIcon.HOME));
+            ChatColor.AQUA + "Beranda Pengaturan", ChatColor.GRAY + "Buka 8 kategori pengaturan dan item awal"), GuiIcon.HOME));
         int helpSlot = view == SettingsView.MAIN ? 46 : HELP_SLOT;
         inventory.setItem(helpSlot, GuiTheme.icon(GuiTheme.item("BOOK", "BOOK", (short) 0,
-            ChatColor.YELLOW + "이 설정은 어디에 있나요?", ChatColor.GRAY + pageGuide(view),
-            ChatColor.GRAY + "클릭: 채팅에서 설정 경로 안내"), GuiIcon.HELP));
+            ChatColor.YELLOW + "Di mana pengaturan ini?", ChatColor.GRAY + pageGuide(view),
+            ChatColor.GRAY + "Klik: panduan lokasi pengaturan di chat"), GuiIcon.HELP));
         if (view != SettingsView.MAIN) {
             inventory.setItem(BACK_SLOT, backItem());
         }
@@ -743,10 +743,10 @@ public final class SettingsGui implements Listener {
     }
 
     private String breadcrumb(SettingsView view) {
-        if (view == SettingsView.MAIN) return "설정 홈";
-        String title = ChatColor.stripColor(view.title).replace(" 설정", "");
+        if (view == SettingsView.MAIN) return "Beranda Pengaturan";
+        String title = ChatColor.stripColor(view.title).replace("Pengaturan ", "");
         SettingsView parent = backView(view);
-        return "설정 > " + (parent == SettingsView.MAIN ? "" : ChatColor.stripColor(parent.title).replace(" 설정", "") + " > ") + title;
+        return "Pengaturan > " + (parent == SettingsView.MAIN ? "" : ChatColor.stripColor(parent.title).replace("Pengaturan ", "") + " > ") + title;
     }
 
     private void applyControlIcons(Inventory content, SettingsView view) {
@@ -801,17 +801,17 @@ public final class SettingsGui implements Listener {
 
     private String pageGuide(SettingsView view) {
         switch (view) {
-            case MAIN: return "시작은 게임 진행 · 전투 규칙은 전투/부활 · 텍스처는 화면/연출";
-            case GAME: return "게임 시작 준비와 지급 설정 · 우르프·킬타임은 전투/부활에 있어요.";
-            case COMBAT: return "우르프·킬타임·팀킬·부활·탈락을 여기서 설정해요.";
-            case TEAM: case TEAM_DETAIL: return "팀을 고른 뒤 이름·색상·스폰·심장을 등록하세요.";
-            case WORLD: return "월드 선택·초기화·시간·난이도·자연 스폰 · 세부 규칙은 월드 게임룰";
-            case WORLD_CORE: case PICKAXE_UNLOCK: return "심장 파괴 조건과 보호 시간 · 심장 위치 등록은 팀 설정";
-            case WORLD_RULES: return "사망 시 아이템·자연 회복·시간·날씨 · 변경 후 지금 적용을 누르세요.";
-            case DISPLAY: return "메뉴 텍스처·능력 효과·채팅 안내 · 우르프·킬타임은 전투/부활";
-            case GAMBLING: case GAMBLING_NORMAL: return "도박 사용 여부·가격·상품·확률을 여기서 바꿔요.";
-            case STOP_CONFIRM: return "게임을 끝내기 전 마지막 확인이에요.";
-            default: return "바꿀 항목에 마우스를 올려 설명과 조작 방법을 확인하세요.";
+            case MAIN: return "Mulai di Jalannya Game · aturan tempur di Tempur/Respawn · tekstur di Tampilan/Efek";
+            case GAME: return "Persiapan dan pemberian item awal · URF dan kill time ada di Tempur/Respawn.";
+            case COMBAT: return "Atur URF, kill time, team kill, respawn, dan eliminasi di sini.";
+            case TEAM: case TEAM_DETAIL: return "Pilih tim, lalu daftarkan nama, warna, spawn, dan jantung.";
+            case WORLD: return "Pilih world, reset, waktu, kesulitan, spawn alami · aturan detail ada di Gamerule World";
+            case WORLD_CORE: case PICKAXE_UNLOCK: return "Syarat penghancuran jantung dan waktu proteksi · pendaftaran lokasi jantung ada di pengaturan tim";
+            case WORLD_RULES: return "Item saat mati, regenerasi alami, waktu, cuaca · tekan Terapkan Sekarang setelah mengubah.";
+            case DISPLAY: return "Tekstur menu, efek kemampuan, pesan chat · URF dan kill time ada di Tempur/Respawn";
+            case GAMBLING: case GAMBLING_NORMAL: return "Atur status judi, harga, hadiah, dan peluang di sini.";
+            case STOP_CONFIRM: return "Konfirmasi terakhir sebelum mengakhiri game.";
+            default: return "Arahkan kursor ke opsi untuk melihat penjelasan dan cara pakainya.";
         }
     }
 
@@ -819,96 +819,96 @@ public final class SettingsGui implements Listener {
         ArrayList<String> lines = new ArrayList<String>();
         for (String line : gameManager.startChecklist()) lines.add(ChatColor.GRAY + line);
         lines.add("");
-        lines.add(ChatColor.YELLOW + "클릭: 팀 스폰과 심장 등록");
-        return GuiTheme.item("BOOK", "BOOK", (short) 0, ChatColor.AQUA + "시작 준비",
+        lines.add(ChatColor.YELLOW + "Klik: daftarkan spawn dan jantung tim");
+        return GuiTheme.item("BOOK", "BOOK", (short) 0, ChatColor.AQUA + "Persiapan Awal",
             lines.toArray(new String[0]));
     }
 
     private void fillMain(Inventory inventory) {
         inventory.setItem(4, readinessItem());
-        inventory.setItem(10, categoryItem(GuiIcon.GAME, "EMERALD_BLOCK", "게임 진행",
-            ChatColor.GRAY + "시작 조건, 지급, 시작/종료",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(11, categoryItem(GuiIcon.TEAM, "WHITE_WOOL", "팀 / 등록",
-            ChatColor.GRAY + "팀 배정, 색상, 스폰, 심장",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(12, categoryItem(GuiIcon.WORLD, "GRASS_BLOCK", "월드",
-            ChatColor.GRAY + "시작 시간, 난이도, 게임 월드",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(13, categoryItem(GuiIcon.CORE, "DIAMOND_BLOCK", "심장 보호",
-            ChatColor.GRAY + "파괴 조건, 곡괭이·폭발 보호 시간",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(14, categoryItem(GuiIcon.COMBAT, "IRON_SWORD", "전투 / 부활",
-            ChatColor.GRAY + "우르프, 킬타임, 팀킬, 부활·탈락", ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(15, categoryItem(GuiIcon.DISPLAY, "ITEM_FRAME", "화면 / 연출",
-            ChatColor.GRAY + "메뉴 텍스처, 메시지, 능력 효과",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(16, categoryItem(GuiIcon.GAMBLING, "GOLD_INGOT", "도박",
-            ChatColor.GRAY + "도박 사용, 가격, 상품 설정",
-            ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(17, categoryItem(GuiIcon.WORLD, "COMMAND_BLOCK", "월드 게임룰",
-            ChatColor.GRAY + "사망 시 아이템, 시간·날씨, 위치 표시", ChatColor.DARK_GRAY + "클릭해서 열기"));
-        inventory.setItem(23, categoryItem(GuiIcon.ITEMS, "CHEST", "시작 아이템 편집",
-            ChatColor.GRAY + "게임 시작 때 나눠 줄 아이템을 넣으세요.", ChatColor.YELLOW + "바로 열기: /gw gui items"));
+        inventory.setItem(10, categoryItem(GuiIcon.GAME, "EMERALD_BLOCK", "Jalannya Game",
+            ChatColor.GRAY + "Syarat mulai, pemberian item, mulai/akhiri",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(11, categoryItem(GuiIcon.TEAM, "WHITE_WOOL", "Tim / Registrasi",
+            ChatColor.GRAY + "Pembagian tim, warna, spawn, jantung",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(12, categoryItem(GuiIcon.WORLD, "GRASS_BLOCK", "world",
+            ChatColor.GRAY + "Waktu mulai, kesulitan, world game",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(13, categoryItem(GuiIcon.CORE, "DIAMOND_BLOCK", "Proteksi Jantung",
+            ChatColor.GRAY + "Syarat hancur, waktu proteksi pickaxe·ledakan",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(14, categoryItem(GuiIcon.COMBAT, "IRON_SWORD", "Tempur / Respawn",
+            ChatColor.GRAY + "URF, kill time, team kill, respawn·eliminasi", ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(15, categoryItem(GuiIcon.DISPLAY, "ITEM_FRAME", "Tampilan / Efek",
+            ChatColor.GRAY + "Tekstur menu, pesan, efek kemampuan",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(16, categoryItem(GuiIcon.GAMBLING, "GOLD_INGOT", "judi",
+            ChatColor.GRAY + "Judi aktif, harga, pengaturan hadiah",
+            ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(17, categoryItem(GuiIcon.WORLD, "COMMAND_BLOCK", "Gamerule World",
+            ChatColor.GRAY + "Item saat mati, waktu·cuaca, tampilan koordinat", ChatColor.DARK_GRAY + "Klik untuk membuka"));
+        inventory.setItem(23, categoryItem(GuiIcon.ITEMS, "CHEST", "Edit Item Awal",
+            ChatColor.GRAY + "Masukkan item yang dibagikan saat game dimulai.", ChatColor.YELLOW + "Buka langsung: /gw gui items"));
         inventory.setItem(24, GuiTheme.icon(item("BOOK", "BOOK", 1, (short) 0,
-            ChatColor.YELLOW + "설정 다시 불러오기",
-            ChatColor.GRAY + "config.yml을 직접 수정했을 때 눌러 주세요."), GuiIcon.REFRESH));
+            ChatColor.YELLOW + "Muat ulang konfigurasi",
+            ChatColor.GRAY + "Tekan jika kamu mengedit config.yml secara manual."), GuiIcon.REFRESH));
     }
 
     private void fillGame(Inventory inventory) {
         inventory.setItem(4, readinessItem());
         FileConfiguration config = plugin.getConfig();
         inventory.setItem(0, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "최소 인원 -1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.min-players", 2)));
+            ChatColor.RED + "Min. Pemain -1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.min-players", 2)));
         inventory.setItem(1, item("PLAYER_HEAD", "SKULL_ITEM", config.getInt("game.min-players", 2), (short) 3,
-            ChatColor.YELLOW + "최소 시작 인원",
-            ChatColor.GRAY + "참가자: " + ChatColor.YELLOW + participantCount()));
+            ChatColor.YELLOW + "Min. Pemain untuk Mulai",
+            ChatColor.GRAY + "Peserta: " + ChatColor.YELLOW + participantCount()));
         inventory.setItem(2, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "최소 인원 +1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.min-players", 2)));
+            ChatColor.GREEN + "Min. Pemain +1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.min-players", 2)));
         inventory.setItem(5, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "재추첨 횟수 -1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + "회"));
+            ChatColor.RED + "Reroll -1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + " kali"));
         inventory.setItem(6, item("NETHER_STAR", "NETHER_STAR", Math.max(1, config.getInt("game.ability-reroll-count", 1)), (short) 0,
-            ChatColor.YELLOW + "능력 재추첨 가능 횟수",
-            ChatColor.GRAY + "/gw no 사용 가능 횟수",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + "회"));
+            ChatColor.YELLOW + "Jumlah Reroll Kemampuan",
+            ChatColor.GRAY + "Jumlah pemakaian /gw no",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + " kali"));
         inventory.setItem(7, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "재추첨 횟수 +1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + "회"));
+            ChatColor.GREEN + "Reroll +1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.ability-reroll-count", 1) + " kali"));
 
-        inventory.setItem(9, toggleItem("game.clear-inventory", "시작할 때 인벤토리 비우기", "CHEST"));
-        inventory.setItem(10, toggleItem("game.give-skyblock-items", "시작 아이템 지급", "ICE",
-            ChatColor.GRAY + "우클릭: 시작 아이템 열기"));
-        inventory.setItem(11, toggleItem("game.fast-start", "빠른 시작", "SUGAR"));
-        inventory.setItem(12, toggleItem("game.select-right", "능력 재추첨 기회", "NETHER_STAR"));
-        inventory.setItem(13, toggleItem("game.auto-balance-teams", "시작 시 팀 자동 배정", "COMPASS"));
-        inventory.setItem(14, toggleItem("game.allow-mid-join", "중간 참여 허용", "ENDER_PEARL"));
+        inventory.setItem(9, toggleItem("game.clear-inventory", "Kosongkan inventori saat mulai", "CHEST"));
+        inventory.setItem(10, toggleItem("game.give-skyblock-items", "Beri item awal", "ICE",
+            ChatColor.GRAY + "Klik kanan: buka item awal"));
+        inventory.setItem(11, toggleItem("game.fast-start", "Mulai cepat", "SUGAR"));
+        inventory.setItem(12, toggleItem("game.select-right", "Kesempatan reroll kemampuan", "NETHER_STAR"));
+        inventory.setItem(13, toggleItem("game.auto-balance-teams", "Tim otomatis saat mulai", "COMPASS"));
+        inventory.setItem(14, toggleItem("game.allow-mid-join", "Izinkan join di tengah", "ENDER_PEARL"));
         inventory.setItem(15, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "시작 대기 -1초",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + "초"));
+            ChatColor.RED + "Jeda Mulai -1 detik",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + " detik"));
         inventory.setItem(16, item("WATCH", "WATCH", Math.max(1, config.getInt("game.skip-ready-countdown-seconds", 5)), (short) 0,
-            ChatColor.YELLOW + "능력 확정 후 대기 시간",
-            ChatColor.GRAY + "모두 확정하면 이 시간 뒤에 시작해요.",
-            ChatColor.GRAY + "/gw skip에도 같은 시간이 적용돼요.",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + "초"));
+            ChatColor.YELLOW + "Jeda setelah kemampuan dikonfirmasi",
+            ChatColor.GRAY + "Jika semua sudah konfirmasi, game mulai setelah waktu ini.",
+            ChatColor.GRAY + "Waktu yang sama berlaku untuk /gw skip.",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + " detik"));
         inventory.setItem(17, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "시작 대기 +1초",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + "초"));
+            ChatColor.GREEN + "Jeda Mulai +1 detik",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + config.getInt("game.skip-ready-countdown-seconds", 5) + " detik"));
 
         inventory.setItem(18, item("EMERALD_BLOCK", "EMERALD_BLOCK", 1, (short) 0,
-            ChatColor.GREEN + "게임 시작",
+            ChatColor.GREEN + "Mulai game",
             ChatColor.GRAY + "/gw start"));
-        inventory.setItem(19, toggleItem("game.reveal-abilities-on-end", "종료 후 능력 공개", "ENCHANTED_BOOK"));
+        inventory.setItem(19, toggleItem("game.reveal-abilities-on-end", "Ungkap kemampuan setelah game", "ENCHANTED_BOOK"));
         inventory.setItem(20, item("REDSTONE_BLOCK", "REDSTONE_BLOCK", 1, (short) 0,
-            ChatColor.RED + "게임 종료",
-            ChatColor.GRAY + "클릭하면 종료 확인 화면이 열려요."));
+            ChatColor.RED + "Akhiri game",
+            ChatColor.GRAY + "Klik untuk membuka layar konfirmasi pengakhiran."));
         inventory.setItem(21, item("COMPASS", "COMPASS", 1, (short) 0,
-            ChatColor.AQUA + "팀 자동 배정",
+            ChatColor.AQUA + "Tim Otomatis",
             ChatColor.GRAY + "/gw autoteam"));
-        inventory.setItem(22, toggleItem("game.remove-entities", "시작할 때 엔티티 정리", "ROTTEN_FLESH",
-            ChatColor.GRAY + "게임 시작 준비 단계에서 적용해요."));
+        inventory.setItem(22, toggleItem("game.remove-entities", "Bersihkan entitas saat mulai", "ROTTEN_FLESH",
+            ChatColor.GRAY + "Diterapkan di tahap persiapan game."));
     }
 
     private void fillTeam(Inventory inventory, Player player) {
@@ -917,32 +917,32 @@ public final class SettingsGui implements Listener {
         int start = page * TEAMS_PER_PAGE;
         int end = Math.min(teams.length, start + TEAMS_PER_PAGE);
         String pageText = (page + 1) + "/" + (lastTeamPage() + 1);
-        String rangeText = teams.length == 0 ? "팀 없음" : (start + 1) + "-" + end + "/" + teams.length;
+        String rangeText = teams.length == 0 ? "Tidak ada tim" : (start + 1) + "-" + end + "/" + teams.length;
         for (int i = start; i < end; i++) {
             GodTeam team = teams[i];
             inventory.setItem(TEAM_LIST_SLOTS[i - start], teamListItem(team));
         }
         inventory.setItem(TEAM_PREV_SLOT, item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "이전 팀 페이지",
-            ChatColor.GRAY + "현재 페이지: " + ChatColor.YELLOW + pageText,
-            ChatColor.GRAY + "표시 팀: " + ChatColor.WHITE + rangeText,
-            ChatColor.DARK_GRAY + "첫 페이지에서는 마지막 페이지로 이동"));
+            ChatColor.AQUA + "Halaman Tim Sebelumnya",
+            ChatColor.GRAY + "Halaman sekarang: " + ChatColor.YELLOW + pageText,
+            ChatColor.GRAY + "Tim ditampilkan: " + ChatColor.WHITE + rangeText,
+            ChatColor.DARK_GRAY + "Dari halaman pertama, pindah ke halaman terakhir"));
         inventory.setItem(TEAM_NEXT_SLOT, item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "다음 팀 페이지",
-            ChatColor.GRAY + "현재 페이지: " + ChatColor.YELLOW + pageText,
-            ChatColor.GRAY + "표시 팀: " + ChatColor.WHITE + rangeText,
-            ChatColor.DARK_GRAY + "마지막 페이지에서는 첫 페이지로 이동"));
+            ChatColor.AQUA + "Halaman Tim Berikutnya",
+            ChatColor.GRAY + "Halaman sekarang: " + ChatColor.YELLOW + pageText,
+            ChatColor.GRAY + "Tim ditampilkan: " + ChatColor.WHITE + rangeText,
+            ChatColor.DARK_GRAY + "Dari halaman terakhir, pindah ke halaman pertama"));
         inventory.setItem(TEAM_ADD_SLOT, item("EMERALD", "EMERALD", 1, (short) 0,
-            ChatColor.GREEN + "팀 추가",
-            ChatColor.GRAY + "새 팀을 만들어요. 이름과 색상도 바꿀 수 있어요."));
+            ChatColor.GREEN + "Tambah Tim",
+            ChatColor.GRAY + "Buat tim baru. Nama dan warna juga bisa diubah."));
     }
 
     private void fillTeamDetail(Inventory inventory, Player player) {
         GodTeam team = selectedTeam(player);
         if (team == null) {
             inventory.setItem(13, item("BARRIER", "BARRIER", 1, (short) 0,
-                ChatColor.RED + "선택된 팀이 없습니다",
-                ChatColor.GRAY + "뒤로 돌아가 팀을 다시 선택하세요."));
+                ChatColor.RED + "Tidak ada tim terpilih",
+                ChatColor.GRAY + "Kembali lalu pilih tim lagi."));
             return;
         }
         inventory.setItem(4, teamSummaryItem(team));
@@ -955,130 +955,130 @@ public final class SettingsGui implements Listener {
 
     private void fillWorld(Inventory inventory, Player player) {
         FileConfiguration config = plugin.getConfig();
-        inventory.setItem(0, sectionItem("월드 시작 설정", (short) 3,
-            ChatColor.GRAY + "게임 시작 시 모든 월드에 적용"));
-        inventory.setItem(1, toggleItem("world.autosave", "서버 자동 저장", "BOOK"));
-        inventory.setItem(2, toggleItem("world.spawn-animals", "동물 스폰", "WHEAT"));
-        inventory.setItem(3, toggleItem("world.spawn-monsters", "몬스터 스폰", "BONE"));
+        inventory.setItem(0, sectionItem("Pengaturan Awal World", (short) 3,
+            ChatColor.GRAY + "Berlaku ke semua world saat game mulai"));
+        inventory.setItem(1, toggleItem("world.autosave", "Simpan otomatis server", "BOOK"));
+        inventory.setItem(2, toggleItem("world.spawn-animals", "Spawn hewan", "WHEAT"));
+        inventory.setItem(3, toggleItem("world.spawn-monsters", "Spawn monster", "BONE"));
 
         inventory.setItem(5, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "시작 시간 -1000",
-            ChatColor.GRAY + "Shift 클릭: -6000",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + worldTimeText(config.getInt("world.start-time", 6000))));
+            ChatColor.RED + "Waktu Mulai -1000",
+            ChatColor.GRAY + "Shift klik: -6000",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + worldTimeText(config.getInt("world.start-time", 6000))));
         inventory.setItem(6, worldStartTimeItem(player));
         inventory.setItem(7, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "시작 시간 +1000",
-            ChatColor.GRAY + "Shift 클릭: +6000",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + worldTimeText(config.getInt("world.start-time", 6000))));
+            ChatColor.GREEN + "Waktu Mulai +1000",
+            ChatColor.GRAY + "Shift klik: +6000",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + worldTimeText(config.getInt("world.start-time", 6000))));
 
         inventory.setItem(9, item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "난이도 이전",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + configuredWorldDifficulty().name()));
+            ChatColor.AQUA + "Kesulitan Sebelumnya",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + configuredWorldDifficulty().name()));
         inventory.setItem(10, worldDifficultyItem());
         inventory.setItem(11, item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "난이도 다음",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + configuredWorldDifficulty().name()));
+            ChatColor.AQUA + "Kesulitan Berikutnya",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + configuredWorldDifficulty().name()));
 
-        inventory.setItem(13, toggleItem("world.reset-game-world-on-stop", "게임 월드 자동 초기화", "ENDER_CHEST",
-            ChatColor.GRAY + "게임이 끝나면 시작 전 월드로 되돌려요."));
+        inventory.setItem(13, toggleItem("world.reset-game-world-on-stop", "Reset otomatis world game", "ENDER_CHEST",
+            ChatColor.GRAY + "Saat game berakhir, world dikembalikan ke kondisi sebelum mulai."));
         inventory.setItem(15, gameWorldSetItem(player));
         inventory.setItem(16, gameWorldClearItem());
         inventory.setItem(18, item("MAP", "MAP", 1, (short) 0,
-            ChatColor.YELLOW + "월드 목록 보기",
-            ChatColor.GRAY + "사용 가능한 월드와 로비를 확인해요."));
+            ChatColor.YELLOW + "Lihat Daftar World",
+            ChatColor.GRAY + "Cek world yang tersedia dan lobby."));
         inventory.setItem(19, item("PAPER", "PAPER", 1, (short) 0,
-            ChatColor.YELLOW + "월드 도움말",
-            ChatColor.GRAY + "월드 생성·백업·삭제 명령을 확인해요."));
+            ChatColor.YELLOW + "Bantuan World",
+            ChatColor.GRAY + "Cek perintah buat, backup, dan hapus world."));
     }
 
     private void fillWorldCore(Inventory inventory) {
-        inventory.setItem(9, GuiTheme.icon(sectionItem("심장 파괴 조건", (short) 11,
-            ChatColor.GRAY + "우리 팀의 다이아 심장이 깨지면 탈락해요.",
-            ChatColor.GRAY + "팀 스폰과 심장 위치 등록은 설정 > 팀"), GuiIcon.CORE));
-        inventory.setItem(10, toggleItem("core.protect-diamond-from-explosion", "코어 폭파 보호", "DIAMOND_BLOCK"));
-        inventory.setItem(11, toggleItem("core.forbid-diamond-pickaxe", "다이아 곡괭이 금지", "DIAMOND_PICKAXE"));
-        inventory.setItem(12, toggleItem("core.require-empty-hand", "코어 맨손 파괴", "BARRIER"));
+        inventory.setItem(9, GuiTheme.icon(sectionItem("Syarat Jantung Hancur", (short) 11,
+            ChatColor.GRAY + "Tim tereliminasi jika Jantung Diamond timmu hancur.",
+            ChatColor.GRAY + "Pendaftaran spawn dan lokasi jantung ada di Pengaturan > Tim"), GuiIcon.CORE));
+        inventory.setItem(10, toggleItem("core.protect-diamond-from-explosion", "Proteksi ledakan Core", "DIAMOND_BLOCK"));
+        inventory.setItem(11, toggleItem("core.forbid-diamond-pickaxe", "Larang Diamond Pickaxe", "DIAMOND_PICKAXE"));
+        inventory.setItem(12, toggleItem("core.require-empty-hand", "Hancurkan Core dengan tangan kosong", "BARRIER"));
 
         inventory.setItem(18, coreProtectionMenuItem());
     }
 
     private void fillWorldRules(Inventory inventory) {
-        inventory.setItem(0, toggleItem("gamerules.enabled", "게임룰 적용 사용", "COMMAND_BLOCK",
-            ChatColor.GRAY + "게임 시작 시 자동 적용과 지금 적용에 필요해요."));
-        inventory.setItem(1, toggleItem("gamerules.restore-on-stop", "종료할 때 이전 게임룰 복구", "REDSTONE_COMPARATOR"));
+        inventory.setItem(0, toggleItem("gamerules.enabled", "Aktifkan penerapan gamerule", "COMMAND_BLOCK",
+            ChatColor.GRAY + "Diperlukan untuk penerapan otomatis saat mulai dan Terapkan Sekarang."));
+        inventory.setItem(1, toggleItem("gamerules.restore-on-stop", "Pulihkan gamerule lama saat berhenti", "REDSTONE_COMPARATOR"));
         inventory.setItem(2, GuiTheme.icon(item("EMERALD_BLOCK", "EMERALD_BLOCK", 1, (short) 0,
-            ChatColor.GREEN + "지금 모든 월드에 적용", ChatColor.GRAY + "저장한 게임룰을 모든 월드에 적용해요.",
+            ChatColor.GREEN + "Terapkan ke Semua World Sekarang", ChatColor.GRAY + "Menerapkan gamerule tersimpan ke semua world.",
             ChatColor.YELLOW + "/gw gamerule apply"), GuiIcon.CONFIRM));
-        inventory.setItem(3, toggleItem("gamerules.rules.locatorBar", "플레이어 위치 표시 막대", "COMPASS",
-            ChatColor.GRAY + "지원 서버의 경험치바 부근에 위치를 표시해요."));
-        inventory.setItem(10, toggleItem("gamerules.rules.keepInventory", "죽어도 아이템 유지", "CHEST"));
-        inventory.setItem(11, toggleItem("gamerules.rules.doImmediateRespawn", "사망 화면 없이 즉시 부활", "TOTEM_OF_UNDYING"));
-        inventory.setItem(12, toggleItem("gamerules.rules.naturalRegeneration", "배고픔으로 체력 회복", "GOLDEN_APPLE"));
-        inventory.setItem(13, toggleItem("gamerules.rules.doDaylightCycle", "낮과 밤 흐름", "CLOCK"));
-        inventory.setItem(14, toggleItem("gamerules.rules.doWeatherCycle", "날씨 자동 변화", "WATER_BUCKET"));
-        inventory.setItem(15, toggleItem("gamerules.rules.doFireTick", "불 번짐", "FLINT_AND_STEEL",
-            ChatColor.GRAY + "최신 서버의 불 번짐 범위도 함께 바꿔요."));
-        inventory.setItem(18, GuiTheme.heading("언제 적용되나요?",
-            "변경은 자동 저장돼요. 지금 적용하거나 다음 게임 시작에 적용하세요."));
+        inventory.setItem(3, toggleItem("gamerules.rules.locatorBar", "Bar lokasi pemain", "COMPASS",
+            ChatColor.GRAY + "Menampilkan lokasi di dekat bar XP pada server yang mendukung."));
+        inventory.setItem(10, toggleItem("gamerules.rules.keepInventory", "Simpan item saat mati", "CHEST"));
+        inventory.setItem(11, toggleItem("gamerules.rules.doImmediateRespawn", "Respawn instan tanpa layar kematian", "TOTEM_OF_UNDYING"));
+        inventory.setItem(12, toggleItem("gamerules.rules.naturalRegeneration", "Regenerasi HP lewat lapar", "GOLDEN_APPLE"));
+        inventory.setItem(13, toggleItem("gamerules.rules.doDaylightCycle", "Siklus siang-malam", "CLOCK"));
+        inventory.setItem(14, toggleItem("gamerules.rules.doWeatherCycle", "Perubahan cuaca otomatis", "WATER_BUCKET"));
+        inventory.setItem(15, toggleItem("gamerules.rules.doFireTick", "Api menyebar", "FLINT_AND_STEEL",
+            ChatColor.GRAY + "Juga mengubah jangkauan api menyebar di server terbaru."));
+        inventory.setItem(18, GuiTheme.heading("Kapan berlaku?",
+            "Perubahan tersimpan otomatis. Terapkan sekarang atau saat game berikutnya mulai."));
     }
 
     private void fillPickaxeUnlock(Inventory inventory) {
-        inventory.setItem(4, sectionItem("코어 보호 설정", (short) 6,
-            ChatColor.GRAY + "게임 시작 후 코어 보호 해제 시점"));
-        inventory.setItem(10, pickaxeUnlockItem("WOODEN_PICKAXE", "WOOD_PICKAXE", "나무 곡괭이", "core.pickaxe-unlock.wooden-seconds"));
-        inventory.setItem(11, pickaxeUnlockItem("STONE_PICKAXE", "STONE_PICKAXE", "돌 곡괭이", "core.pickaxe-unlock.stone-seconds"));
-        inventory.setItem(12, pickaxeUnlockItem("IRON_PICKAXE", "IRON_PICKAXE", "철 곡괭이", "core.pickaxe-unlock.iron-seconds"));
-        inventory.setItem(13, pickaxeUnlockItem("DIAMOND_PICKAXE", "DIAMOND_PICKAXE", "다이아 곡괭이", "core.pickaxe-unlock.diamond-seconds"));
+        inventory.setItem(4, sectionItem("Pengaturan Proteksi Core", (short) 6,
+            ChatColor.GRAY + "Kapan proteksi core dibuka setelah game mulai"));
+        inventory.setItem(10, pickaxeUnlockItem("WOODEN_PICKAXE", "WOOD_PICKAXE", "Wooden Pickaxe", "core.pickaxe-unlock.wooden-seconds"));
+        inventory.setItem(11, pickaxeUnlockItem("STONE_PICKAXE", "STONE_PICKAXE", "Stone Pickaxe", "core.pickaxe-unlock.stone-seconds"));
+        inventory.setItem(12, pickaxeUnlockItem("IRON_PICKAXE", "IRON_PICKAXE", "Iron Pickaxe", "core.pickaxe-unlock.iron-seconds"));
+        inventory.setItem(13, pickaxeUnlockItem("DIAMOND_PICKAXE", "DIAMOND_PICKAXE", "Diamond Pickaxe", "core.pickaxe-unlock.diamond-seconds"));
         inventory.setItem(16, explosionUnlockItem());
     }
 
     private void fillDisplay(Inventory inventory) {
         boolean packConfigured = plugin.getConfig().getBoolean("abilities.effects.resource-pack.enabled", true);
-        inventory.setItem(0, toggleItem("ui.resource-pack.enabled", "메뉴 배경 / 아이콘", "PAINTING",
-            ChatColor.GRAY + "팩을 받은 플레이어의 메뉴에 적용해요."));
+        inventory.setItem(0, toggleItem("ui.resource-pack.enabled", "Latar / Ikon Menu", "PAINTING",
+            ChatColor.GRAY + "Berlaku di menu pemain yang menerima pack."));
         inventory.setItem(1, GuiTheme.icon(item("BOOK", "BOOK", 1, (short) 0,
-            ChatColor.AQUA + "텍스처팩 연결 안내",
-            ChatColor.GRAY + "팩 주소: " + (packConfigured ? ChatColor.GREEN + "설정됨" : ChatColor.YELLOW + "미설정"),
+            ChatColor.AQUA + "Panduan Texture Pack",
+            ChatColor.GRAY + "Alamat pack: " + (packConfigured ? ChatColor.GREEN + "Sudah diatur" : ChatColor.YELLOW + "Belum diatur"),
             ChatColor.GRAY + "config.yml > abilities.effects.resource-pack",
-            ChatColor.GRAY + "url: auto로 GitHub 버전별 팩을 연결해요.",
-            ChatColor.GRAY + "팩을 거절하면 기본 아이콘으로 보여요."), GuiIcon.HELP));
-        inventory.setItem(2, toggleItem("abilities.effects.enabled", "능력 시각·소리 효과", "FIREWORK_ROCKET"));
-        inventory.setItem(3, toggleItem("abilities.effects.particles", "능력 파티클", "BLAZE_POWDER"));
-        inventory.setItem(10, toggleItem("scoreboard.enabled", "스코어보드 안내 사용", "ITEM_FRAME"));
-        inventory.setItem(11, toggleItem("scoreboard.team-prefixes", "이름 앞에 팀 표시", "NAME_TAG"));
-        inventory.setItem(12, toggleItem("game.ability-roll-message", "능력 배정 안내", "PAPER"));
-        inventory.setItem(13, toggleItem("abilities.messages.enabled", "능력 안내 메시지", "BOOK"));
-        inventory.setItem(14, toggleItem("abilities.effects.sounds", "능력 효과음", "NOTE_BLOCK"));
-        inventory.setItem(15, toggleItem("abilities.messages.success", "능력 사용 완료 문구", "INK_SACK"));
-        inventory.setItem(16, toggleItem("abilities.messages.failure", "능력 실패/제한 문구", "REDSTONE"));
-        inventory.setItem(17, toggleItem("abilities.messages.timer", "능력 타이머 채팅", "WATCH"));
-        inventory.setItem(18, toggleItem("game.killtime-bossbar", "킬타임 보스바", "WATCH"));
-        inventory.setItem(19, toggleItem("abilities.effects.objects", "능력 입체 오브젝트", "ARMOR_STAND"));
-        inventory.setItem(20, toggleItem("abilities.effects.animations", "능력 오브젝트 움직임", "FEATHER"));
-        inventory.setItem(21, toggleItem("abilities.effects.action-bar", "능력 액션바 안내", "PAPER"));
-        inventory.setItem(22, toggleItem("abilities.messages.compact", "간결한 전투 안내", "FEATHER",
-            ChatColor.GRAY + "충전·모드·중요 버프·효과 시작과 종료는 유지해요.",
-            ChatColor.GRAY + "반복 발동·패시브·초 단위 카운트다운만 생략해요."));
+            ChatColor.GRAY + "url: auto menghubungkan pack sesuai versi dari GitHub.",
+            ChatColor.GRAY + "Jika pack ditolak, ikon bawaan ditampilkan."), GuiIcon.HELP));
+        inventory.setItem(2, toggleItem("abilities.effects.enabled", "Efek visual·suara kemampuan", "FIREWORK_ROCKET"));
+        inventory.setItem(3, toggleItem("abilities.effects.particles", "Partikel kemampuan", "BLAZE_POWDER"));
+        inventory.setItem(10, toggleItem("scoreboard.enabled", "Aktifkan info scoreboard", "ITEM_FRAME"));
+        inventory.setItem(11, toggleItem("scoreboard.team-prefixes", "Tampilkan tim di depan nama", "NAME_TAG"));
+        inventory.setItem(12, toggleItem("game.ability-roll-message", "Info pembagian kemampuan", "PAPER"));
+        inventory.setItem(13, toggleItem("abilities.messages.enabled", "Pesan info kemampuan", "BOOK"));
+        inventory.setItem(14, toggleItem("abilities.effects.sounds", "Suara efek kemampuan", "NOTE_BLOCK"));
+        inventory.setItem(15, toggleItem("abilities.messages.success", "Pesan kemampuan berhasil", "INK_SACK"));
+        inventory.setItem(16, toggleItem("abilities.messages.failure", "Pesan kemampuan gagal/terbatas", "REDSTONE"));
+        inventory.setItem(17, toggleItem("abilities.messages.timer", "Chat timer kemampuan", "WATCH"));
+        inventory.setItem(18, toggleItem("game.killtime-bossbar", "Bossbar kill time", "WATCH"));
+        inventory.setItem(19, toggleItem("abilities.effects.objects", "Objek 3D kemampuan", "ARMOR_STAND"));
+        inventory.setItem(20, toggleItem("abilities.effects.animations", "Gerakan objek kemampuan", "FEATHER"));
+        inventory.setItem(21, toggleItem("abilities.effects.action-bar", "Info action bar kemampuan", "PAPER"));
+        inventory.setItem(22, toggleItem("abilities.messages.compact", "Info tempur ringkas", "FEATHER",
+            ChatColor.GRAY + "Pengisian, mode, buff penting, serta awal dan akhir efek tetap ditampilkan.",
+            ChatColor.GRAY + "Hanya pemicu berulang, pasif, dan hitung mundur per detik yang dilewati."));
     }
 
     private void fillCombat(Inventory inventory) {
         FileConfiguration config = plugin.getConfig();
-        inventory.setItem(10, toggleItem("game.friendly-fire", "팀킬 허용", "IRON_SWORD"));
-        inventory.setItem(11, toggleItem("game.ignore-bed", "침대 대신 팀 스폰에서 부활", "BED"));
+        inventory.setItem(10, toggleItem("game.friendly-fire", "Izinkan team kill", "IRON_SWORD"));
+        inventory.setItem(11, toggleItem("game.ignore-bed", "Respawn di spawn tim, bukan kasur", "BED"));
         inventory.setItem(12, eliminatedPlayerActionItem(config));
         inventory.setItem(14, GuiTheme.icon(urfItem(), GuiIcon.COMBAT));
         inventory.setItem(19, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "킬타임 -10초",
-            ChatColor.GRAY + "Shift 클릭: -60초",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + durationText(config.getInt("game.killtime-seconds", 300))));
+            ChatColor.RED + "Kill Time -10 detik",
+            ChatColor.GRAY + "Shift klik: -60 detik",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + durationText(config.getInt("game.killtime-seconds", 300))));
         inventory.setItem(20, killtimeSecondsItem(config));
         inventory.setItem(21, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "킬타임 +10초",
-            ChatColor.GRAY + "Shift 클릭: +60초",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + durationText(config.getInt("game.killtime-seconds", 300))));
+            ChatColor.GREEN + "Kill Time +10 detik",
+            ChatColor.GRAY + "Shift klik: +60 detik",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + durationText(config.getInt("game.killtime-seconds", 300))));
         inventory.setItem(22, killtimeModeItem());
-        inventory.setItem(23, categoryItem(GuiIcon.WORLD, "COMMAND_BLOCK", "사망 시 아이템·즉시 부활",
-            ChatColor.GRAY + "월드 게임룰에서 바꿀 수 있어요.", ChatColor.YELLOW + "클릭: 월드 게임룰 열기"));
+        inventory.setItem(23, categoryItem(GuiIcon.WORLD, "COMMAND_BLOCK", "Item saat mati·respawn instan",
+            ChatColor.GRAY + "Bisa diubah di Gamerule World.", ChatColor.YELLOW + "Klik: buka Gamerule World"));
     }
 
     private void fillGambling(Inventory inventory) {
@@ -1086,22 +1086,22 @@ public final class SettingsGui implements Listener {
         int cost = Math.max(1, config.getInt("gambling.cost.cobblestone", 32));
         inventory.setItem(10, gamblingItem(config));
         inventory.setItem(12, item("REDSTONE_TORCH", "REDSTONE_TORCH_ON", 1, (short) 0,
-            ChatColor.RED + "도박 가격 -1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + "조약돌 " + cost + "개"));
+            ChatColor.RED + "Harga Judi -1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + "Cobblestone " + cost + " buah"));
         inventory.setItem(13, item("COBBLESTONE", "COBBLESTONE", 1, (short) 0,
-            ChatColor.YELLOW + "한 번 뽑기 가격",
-            ChatColor.GRAY + "조약돌 " + ChatColor.WHITE + cost + "개",
-            ChatColor.GRAY + "양옆의 − / + 버튼으로 바꿔요."));
+            ChatColor.YELLOW + "Harga sekali tarik",
+            ChatColor.GRAY + "Cobblestone " + ChatColor.WHITE + cost + " buah",
+            ChatColor.GRAY + "Ubah dengan tombol − / + di kedua sisi."));
         inventory.setItem(14, item("TORCH", "TORCH", 1, (short) 0,
-            ChatColor.GREEN + "도박 가격 +1",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + "조약돌 " + cost + "개"));
+            ChatColor.GREEN + "Harga Judi +1",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + "Cobblestone " + cost + " buah"));
         inventory.setItem(15, item("DIAMOND", "DIAMOND", 1, (short) 0,
-            ChatColor.AQUA + "상품 / 확률 편집",
-            ChatColor.GRAY + "상품: " + ChatColor.WHITE + config.getMapList("gambling.rewards.normal").size() + "개",
-            ChatColor.GRAY + "클릭: 상품별 확률과 아이템 바꾸기"));
+            ChatColor.AQUA + "Edit Hadiah / Peluang",
+            ChatColor.GRAY + "Hadiah: " + ChatColor.WHITE + config.getMapList("gambling.rewards.normal").size() + " buah",
+            ChatColor.GRAY + "Klik: ubah peluang dan item tiap hadiah"));
         inventory.setItem(17, item("BOOK", "BOOK", 1, (short) 0,
-            ChatColor.YELLOW + "상품 설정 다시 불러오기",
-            ChatColor.GRAY + "config.yml을 직접 수정했을 때 눌러 주세요."));
+            ChatColor.YELLOW + "Muat Ulang Pengaturan Hadiah",
+            ChatColor.GRAY + "Tekan jika kamu mengedit config.yml secara manual."));
     }
 
     private void fillRewardChance(Inventory inventory, String path, String title, Player player) {
@@ -1117,16 +1117,16 @@ public final class SettingsGui implements Listener {
             inventory.setItem(limit, GuiTheme.icon(addRewardItem(rewards.size()), GuiIcon.PLUS));
         }
         inventory.setItem(21, GuiTheme.icon(item("PAPER", "PAPER", 1, (short) 0,
-            ChatColor.YELLOW + title + " 상품 편집 · " + (page + 1) + "/" + rewardPageCount(rewards.size()),
-            ChatColor.GRAY + "가중치가 높을수록 더 자주 나와요.",
-            ChatColor.GRAY + "확률 = 상품 가중치 / 전체 가중치",
-            ChatColor.GRAY + "전체 가중치: " + ChatColor.WHITE + total,
-            ChatColor.GRAY + "당첨 문구 바꾸기:",
-            ChatColor.YELLOW + "/gw gamblereward " + rewardType(path) + " <번호> message <문구>"), GuiIcon.INFO));
+            ChatColor.YELLOW + title + " Edit Hadiah · " + (page + 1) + "/" + rewardPageCount(rewards.size()),
+            ChatColor.GRAY + "Makin tinggi bobot, makin sering keluar.",
+            ChatColor.GRAY + "Peluang = bobot hadiah / total bobot",
+            ChatColor.GRAY + "Total bobot: " + ChatColor.WHITE + total,
+            ChatColor.GRAY + "Ubah pesan kemenangan:",
+            ChatColor.YELLOW + "/gw gamblereward " + rewardType(path) + " <nomor> message <pesan>"), GuiIcon.INFO));
         inventory.setItem(22, GuiTheme.icon(item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "이전 상품 페이지", ChatColor.GRAY + "페이지 " + (page + 1) + "/" + rewardPageCount(rewards.size())), GuiIcon.PREVIOUS));
+            ChatColor.AQUA + "Halaman Hadiah Sebelumnya", ChatColor.GRAY + "Halaman " + (page + 1) + "/" + rewardPageCount(rewards.size())), GuiIcon.PREVIOUS));
         inventory.setItem(23, GuiTheme.icon(item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "다음 상품 페이지", ChatColor.GRAY + "마지막 페이지에서 상품을 추가할 수 있어요."), GuiIcon.NEXT));
+            ChatColor.AQUA + "Halaman Hadiah Berikutnya", ChatColor.GRAY + "Di halaman terakhir kamu bisa menambah hadiah."), GuiIcon.NEXT));
     }
 
     private int rewardPageCount(int size) {
@@ -1144,30 +1144,30 @@ public final class SettingsGui implements Listener {
         ChatColor color = enabled ? ChatColor.GREEN : ChatColor.RED;
         int percent = plugin.abilities().urfCooldownPercent();
         return item("BLAZE_POWDER", "BLAZE_POWDER", 1, (short) 0,
-            color + "우르프 모드: " + (enabled ? "켜짐" : "꺼짐"),
-            ChatColor.GRAY + "능력 쿨타임 감소율: " + ChatColor.YELLOW + percent + "%",
-            ChatColor.GRAY + "좌클릭: 우르프 켜기/끄기",
-            ChatColor.GRAY + "우클릭: 감소율 +5%",
-            ChatColor.GRAY + "Shift+우클릭: 감소율 -5%");
+            color + "Mode URF: " + (enabled ? "aktif" : "mati"),
+            ChatColor.GRAY + "Pengurangan cooldown kemampuan: " + ChatColor.YELLOW + percent + "%",
+            ChatColor.GRAY + "Klik kiri: aktifkan/nonaktifkan URF",
+            ChatColor.GRAY + "Klik kanan: pengurangan +5%",
+            ChatColor.GRAY + "Shift+klik kanan: pengurangan -5%");
     }
 
     private ItemStack killtimeSecondsItem(FileConfiguration config) {
         int seconds = Math.max(0, config.getInt("game.killtime-seconds", 300));
         return item("WATCH", "WATCH", Math.max(1, Math.min(64, seconds <= 0 ? 1 : seconds / 10)), (short) 0,
-            ChatColor.YELLOW + "킬타임 보호 시간",
-            ChatColor.GRAY + "시작 후 " + gameManager.killtimeMode().displayName() + " 유지 시간",
-            ChatColor.GRAY + "현재: " + ChatColor.YELLOW + durationText(seconds),
-            ChatColor.GRAY + "좌우 버튼: 10초 단위",
-            ChatColor.GRAY + "Shift 클릭: 60초 단위");
+            ChatColor.YELLOW + "Durasi Proteksi Kill Time",
+            ChatColor.GRAY + "Setelah mulai, " + gameManager.killtimeMode().displayName() + " berlangsung selama durasi ini",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.YELLOW + durationText(seconds),
+            ChatColor.GRAY + "Tombol kiri/kanan: per 10 detik",
+            ChatColor.GRAY + "Shift klik: per 60 detik");
     }
 
     private ItemStack killtimeModeItem() {
         KilltimeMode mode = gameManager.killtimeMode();
         return item(mode == KilltimeMode.CORE_ONLY ? "DIAMOND_BLOCK" : "IRON_SWORD", "IRON_SWORD", 1, (short) 0,
-            ChatColor.YELLOW + "킬타임 방식: " + ChatColor.WHITE + mode.displayName(),
+            ChatColor.YELLOW + "Mode kill time: " + ChatColor.WHITE + mode.displayName(),
             ChatColor.GRAY + (mode == KilltimeMode.CORE_ONLY
-                ? "전투는 가능하고, 심장만 보호해요." : "플레이어끼리 피해를 줄 수 없어요."),
-            ChatColor.AQUA + "클릭: 다른 보호 방식으로 바꾸기");
+                ? "Bertarung boleh, hanya jantung yang dilindungi." : "Pemain tidak bisa saling memberi damage."),
+            ChatColor.AQUA + "Klik: ganti mode proteksi");
     }
 
     private ItemStack gamblingItem(FileConfiguration config) {
@@ -1176,20 +1176,20 @@ public final class SettingsGui implements Listener {
         int cost = Math.max(1, config.getInt("gambling.cost.cobblestone", 32));
         int rewards = config.getMapList("gambling.rewards.normal").size();
         return item("GOLD_INGOT", "GOLD_INGOT", 1, (short) 0,
-            color + "도박 허용: " + (enabled ? "켜짐" : "꺼짐"),
-            ChatColor.GRAY + "가격: " + ChatColor.YELLOW + "조약돌 " + cost + "개",
-            ChatColor.GRAY + "상품: " + ChatColor.WHITE + rewards + "개",
-            ChatColor.YELLOW + "클릭: " + (enabled ? "끄기" : "켜기"));
+            color + "Judi diizinkan: " + (enabled ? "aktif" : "mati"),
+            ChatColor.GRAY + "Harga: " + ChatColor.YELLOW + "Cobblestone " + cost + " buah",
+            ChatColor.GRAY + "Hadiah: " + ChatColor.WHITE + rewards + " buah",
+            ChatColor.YELLOW + "Klik: " + (enabled ? "matikan" : "nyalakan"));
     }
 
     private ItemStack eliminatedPlayerActionItem(FileConfiguration config) {
         String action = normalizedEliminatedPlayerAction(config);
         return item(eliminatedPlayerActionIcon(action), "ENDER_PEARL", 1, (short) 0,
-            ChatColor.YELLOW + "탈락 후: " + ChatColor.WHITE + eliminatedPlayerActionLabel(action),
-            ChatColor.GRAY + ("kick".equals(action) ? "탈락한 플레이어를 서버에서 내보내요."
-                : "midjoin".equals(action) ? "남은 팀이 2개 이상이면 다른 팀으로 옮겨요."
-                : "none".equals(action) ? "팀·위치·게임 모드를 그대로 둬요." : "관전 모드로 바꿔요."),
-            ChatColor.YELLOW + "좌클릭: 다음 · 우클릭: 이전");
+            ChatColor.YELLOW + "Setelah tereliminasi: " + ChatColor.WHITE + eliminatedPlayerActionLabel(action),
+            ChatColor.GRAY + ("kick".equals(action) ? "Pemain tereliminasi dikeluarkan dari server."
+                : "midjoin".equals(action) ? "Jika tersisa 2 tim atau lebih, dipindah ke tim lain."
+                : "none".equals(action) ? "Tim, lokasi, dan mode game dibiarkan." : "Diubah ke mode spectator."),
+            ChatColor.YELLOW + "Klik kiri: berikutnya · klik kanan: sebelumnya");
     }
 
     private String eliminatedPlayerActionIcon(String action) {
@@ -1215,12 +1215,12 @@ public final class SettingsGui implements Listener {
         ChatColor templeColor = templeConfigured ? ChatColor.GREEN : ChatColor.RED;
         ChatColor titleColor = enabled ? color : ChatColor.DARK_GRAY;
         return item(teamWoolMaterial(team), "WOOL", 1, teamWoolData(team),
-            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " 팀",
-            ChatColor.GRAY + "참가 상태: " + enabledColor + (enabled ? "활성" : "비활성"),
-            ChatColor.GRAY + "팀원: " + ChatColor.WHITE + teamMemberCount(team) + "명",
-            ChatColor.GRAY + "스폰: " + spawnColor + (spawnConfigured ? "설정됨" : "등록 또는 월드 불러오기 필요")
-                + ChatColor.GRAY + " / 심장: " + templeColor + (templeConfigured ? "설정됨" : "등록 또는 월드 불러오기 필요"),
-            ChatColor.DARK_GRAY + "클릭해서 팀 설정 열기");
+            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " ",
+            ChatColor.GRAY + "Status ikut: " + enabledColor + (enabled ? "Aktif" : "Nonaktif"),
+            ChatColor.GRAY + "Anggota: " + ChatColor.WHITE + teamMemberCount(team) + " orang",
+            ChatColor.GRAY + "Spawn: " + spawnColor + (spawnConfigured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat")
+                + ChatColor.GRAY + " / Jantung: " + templeColor + (templeConfigured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat"),
+            ChatColor.DARK_GRAY + "Klik untuk membuka pengaturan tim");
     }
 
     private ItemStack teamSummaryItem(GodTeam team) {
@@ -1233,12 +1233,12 @@ public final class SettingsGui implements Listener {
         ChatColor templeColor = templeConfigured ? ChatColor.GREEN : ChatColor.RED;
         ChatColor titleColor = enabled ? color : ChatColor.DARK_GRAY;
         return item(teamWoolMaterial(team), "WOOL", 1, teamWoolData(team),
-            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " 팀 기본 정보",
-            ChatColor.GRAY + "참가 상태: " + enabledColor + (enabled ? "활성" : "비활성"),
-            ChatColor.GRAY + "팀원: " + ChatColor.WHITE + teamMemberCount(team) + "명",
-            ChatColor.GRAY + "스폰: " + spawnColor + (spawnConfigured ? "설정됨" : "등록 또는 월드 불러오기 필요")
-                + ChatColor.GRAY + " / 심장: " + templeColor + (templeConfigured ? "설정됨" : "등록 또는 월드 불러오기 필요"),
-            ChatColor.GRAY + "현재 색상: " + color + colorLabel(color));
+            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " · Info Dasar Tim",
+            ChatColor.GRAY + "Status ikut: " + enabledColor + (enabled ? "Aktif" : "Nonaktif"),
+            ChatColor.GRAY + "Anggota: " + ChatColor.WHITE + teamMemberCount(team) + " orang",
+            ChatColor.GRAY + "Spawn: " + spawnColor + (spawnConfigured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat")
+                + ChatColor.GRAY + " / Jantung: " + templeColor + (templeConfigured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat"),
+            ChatColor.GRAY + "Warna saat ini: " + color + colorLabel(color));
     }
 
     private ItemStack teamColorItem(GodTeam team) {
@@ -1246,18 +1246,18 @@ public final class SettingsGui implements Listener {
         boolean enabled = gameManager.isTeamEnabled(team);
         ChatColor titleColor = enabled ? color : ChatColor.DARK_GRAY;
         return item(teamWoolMaterial(team), "WOOL", 1, teamWoolData(team),
-            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " 팀 색상",
-            ChatColor.GRAY + "현재 색상: " + color + colorLabel(color),
-            ChatColor.GRAY + "좌클릭: 다음 색상",
-            ChatColor.GRAY + "우클릭: 이전 색상",
-            ChatColor.RED + "Shift+우클릭: 팀원 없는 커스텀 팀 삭제");
+            titleColor + gameManager.teamDisplayName(team) + ChatColor.YELLOW + " · Warna Tim",
+            ChatColor.GRAY + "Warna saat ini: " + color + colorLabel(color),
+            ChatColor.GRAY + "Klik kiri: warna berikutnya",
+            ChatColor.GRAY + "Klik kanan: warna sebelumnya",
+            ChatColor.RED + "Shift+klik kanan: hapus tim kustom tanpa anggota");
     }
 
     private ItemStack teamNameItem(GodTeam team) {
         return item("NAME_TAG", "NAME_TAG", 1, (short) 0,
-            ChatColor.YELLOW + gameManager.teamDisplayName(team) + ChatColor.GOLD + " 팀 이름",
-            ChatColor.GRAY + "클릭한 뒤 채팅에 새 이름을 입력하세요.",
-            ChatColor.GRAY + "돌아가려면 " + ChatColor.WHITE + "취소" + ChatColor.GRAY + "를 입력하세요.");
+            ChatColor.YELLOW + gameManager.teamDisplayName(team) + ChatColor.GOLD + " · Nama Tim",
+            ChatColor.GRAY + "Klik, lalu ketik nama baru di chat.",
+            ChatColor.GRAY + "Untuk kembali, ketik " + ChatColor.WHITE + "batal" + ChatColor.GRAY + ".");
     }
 
     private ItemStack teamSpawnItem(GodTeam team) {
@@ -1267,9 +1267,9 @@ public final class SettingsGui implements Listener {
         ChatColor titleColor = enabled ? stateColor : ChatColor.DARK_GRAY;
         ChatColor enabledColor = enabled ? ChatColor.GREEN : ChatColor.RED;
         return item("BED", "BED", 1, (short) 0,
-            titleColor + gameManager.teamDisplayName(team) + " 팀 스폰",
-            ChatColor.GRAY + "상태: " + stateColor + (configured ? "설정됨" : "등록 또는 월드 불러오기 필요"),
-            ChatColor.YELLOW + "클릭: 내 위치를 스폰으로 등록");
+            titleColor + gameManager.teamDisplayName(team) + " · Spawn Tim",
+            ChatColor.GRAY + "Status: " + stateColor + (configured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat"),
+            ChatColor.YELLOW + "Klik: daftarkan posisimu sebagai spawn");
     }
 
     private ItemStack teamTempleItem(GodTeam team) {
@@ -1279,20 +1279,20 @@ public final class SettingsGui implements Listener {
         ChatColor titleColor = enabled ? stateColor : ChatColor.DARK_GRAY;
         ChatColor enabledColor = enabled ? ChatColor.GREEN : ChatColor.RED;
         return item("DIAMOND_BLOCK", "DIAMOND_BLOCK", 1, (short) 0,
-            titleColor + gameManager.teamDisplayName(team) + " 팀 다이아 심장",
-            ChatColor.GRAY + "상태: " + stateColor + (configured ? "설정됨" : "등록 또는 월드 불러오기 필요"),
-            ChatColor.YELLOW + "클릭: 바라보는 다이아 블록을 심장으로 등록");
+            titleColor + gameManager.teamDisplayName(team) + " · Jantung Diamond Tim",
+            ChatColor.GRAY + "Status: " + stateColor + (configured ? "Sudah diatur" : "Perlu didaftarkan atau world dimuat"),
+            ChatColor.YELLOW + "Klik: daftarkan blok diamond yang kamu lihat sebagai jantung");
     }
 
     private ItemStack teamEnabledItem(GodTeam team) {
         boolean enabled = gameManager.isTeamEnabled(team);
         ChatColor stateColor = enabled ? ChatColor.GREEN : ChatColor.RED;
         return item(enabled ? "LIME_DYE" : "GRAY_DYE", enabled ? "INK_SACK" : "INK_SACK", 1, enabled ? (short) 10 : (short) 8,
-            stateColor + gameManager.teamDisplayName(team) + " 팀 " + (enabled ? "활성" : "비활성"),
-            ChatColor.GRAY + "현재 팀원: " + ChatColor.WHITE + teamMemberCount(team) + "명",
-            ChatColor.GRAY + "끄면 자동 배정과 게임 참여에서 빠져요.",
-            ChatColor.RED + "이미 배정된 팀원도 팀에서 빠져요.",
-            ChatColor.YELLOW + "클릭: " + (enabled ? "참가 끄기" : "참가 켜기"));
+            stateColor + gameManager.teamDisplayName(team) + " · Tim " + (enabled ? "Aktif" : "Nonaktif"),
+            ChatColor.GRAY + "Anggota saat ini: " + ChatColor.WHITE + teamMemberCount(team) + " orang",
+            ChatColor.GRAY + "Jika dimatikan, tim dikeluarkan dari pembagian otomatis dan keikutsertaan game.",
+            ChatColor.RED + "Anggota yang sudah ditugaskan juga keluar dari tim.",
+            ChatColor.YELLOW + "Klik: " + (enabled ? "Nonaktifkan keikutsertaan" : "Aktifkan keikutsertaan"));
     }
 
     private ItemStack toggleItem(String path, String title, String icon) {
@@ -1303,11 +1303,11 @@ public final class SettingsGui implements Listener {
         boolean enabled = plugin.getConfig().getBoolean(path, defaultToggleValue(path));
         ChatColor color = enabled ? ChatColor.GREEN : ChatColor.RED;
         List<String> lore = new ArrayList<String>();
-        lore.add(ChatColor.GRAY + "현재: " + color + (enabled ? "켜짐" : "꺼짐"));
+        lore.add(ChatColor.GRAY + "Saat ini: " + color + (enabled ? "aktif" : "mati"));
         if (extraLore != null) {
             lore.addAll(Arrays.asList(extraLore));
         }
-        lore.add(ChatColor.YELLOW + "클릭 → " + (enabled ? "끄기" : "켜기"));
+        lore.add(ChatColor.YELLOW + "Klik → " + (enabled ? "matikan" : "nyalakan"));
         return GuiTheme.icon(item(icon, icon, 1, (short) 0,
             ChatColor.WHITE + title,
             lore.toArray(new String[lore.size()])), enabled ? GuiIcon.TOGGLE_ON : GuiIcon.TOGGLE_OFF);
@@ -1324,8 +1324,8 @@ public final class SettingsGui implements Listener {
 
     private ItemStack backItem() {
         return GuiTheme.icon(item("ARROW", "ARROW", 1, (short) 0,
-            ChatColor.AQUA + "뒤로",
-            ChatColor.GRAY + "상위 설정 화면으로 돌아갑니다."), GuiIcon.BACK);
+            ChatColor.AQUA + "Kembali",
+            ChatColor.GRAY + "Kembali ke layar pengaturan sebelumnya."), GuiIcon.BACK);
     }
 
     private ItemStack closeItem() {
@@ -1370,15 +1370,15 @@ public final class SettingsGui implements Listener {
 
     private String eliminatedPlayerActionLabel(String action) {
         if ("kick".equals(action)) {
-            return "킥";
+            return "Kick";
         }
         if ("midjoin".equals(action)) {
-            return "자동 중간참여";
+            return "Auto join di tengah";
         }
         if ("none".equals(action)) {
-            return "그대로 둠";
+            return "Biarkan saja";
         }
-        return "관전";
+        return "tonton";
     }
 
     private boolean defaultToggleValue(String path) {
@@ -1459,13 +1459,13 @@ public final class SettingsGui implements Listener {
         World world = player.getWorld();
         org.bukkit.Location lobby = gameManager.lobbyLocation();
         if (lobby != null && lobby.getWorld() != null && lobby.getWorld().equals(world)) {
-            plugin.messages().send(player, "&c로비 월드는 게임 월드로 지정할 수 없습니다.");
+            plugin.messages().send(player, "&cLobby tidak bisa ditetapkan sebagai world game.");
             return;
         }
         plugin.getConfig().set("world.game-world", world.getName());
         plugin.saveConfig();
         gameManager.reloadSettings();
-        plugin.messages().send(player, "&a현재 월드를 게임 월드로 지정했습니다: &f" + world.getName());
+        plugin.messages().send(player, "&aWorld saat ini ditetapkan sebagai world game: &f" + world.getName());
     }
 
     private void changePickaxeUnlockSeconds(String path, ClickType click) {
@@ -1496,97 +1496,97 @@ public final class SettingsGui implements Listener {
         int seconds = plugin.getConfig().getInt(path, -1);
         ChatColor color = seconds < 0 ? ChatColor.RED : ChatColor.GREEN;
         return item(modernMaterial, legacyMaterial, 1, (short) 0,
-            color + title + " 허용 시간: " + pickaxeUnlockText(seconds),
-            ChatColor.GRAY + "게임 시작부터 기다려야 하는 시간이에요.",
-            ChatColor.GRAY + "좌클릭 +1분 / 우클릭 -1분",
-            ChatColor.GRAY + "Shift를 누르면 5분씩 바꿔요.",
-            ChatColor.GRAY + "가운데 클릭: 계속 보호");
+            color + title + " · Waktu izin: " + pickaxeUnlockText(seconds),
+            ChatColor.GRAY + "Waktu yang harus ditunggu sejak game mulai.",
+            ChatColor.GRAY + "Klik kiri +1 menit / klik kanan -1 menit",
+            ChatColor.GRAY + "Tahan Shift untuk ubah per 5 menit.",
+            ChatColor.GRAY + "Klik tengah: proteksi terus");
     }
 
     private ItemStack explosionUnlockItem() {
         int seconds = plugin.getConfig().getInt("core.explosion-unlock-seconds", -1);
         ChatColor color = seconds < 0 ? ChatColor.RED : ChatColor.GREEN;
         return item("TNT", "TNT", 1, (short) 0,
-            color + "코어 폭파 허용 시간: " + pickaxeUnlockText(seconds),
-            ChatColor.GRAY + "시작 후 폭파 보호를 해제할 시간이에요.",
-            ChatColor.GRAY + "폭파 보호가 켜져 있을 때 적용돼요.",
-            ChatColor.GRAY + "좌클릭 +1분 / 우클릭 -1분",
-            ChatColor.GRAY + "Shift를 누르면 5분씩 바꿔요.",
-            ChatColor.GRAY + "가운데 클릭: 계속 보호");
+            color + "Waktu izin ledakan Core: " + pickaxeUnlockText(seconds),
+            ChatColor.GRAY + "Waktu untuk melepas proteksi ledakan setelah mulai.",
+            ChatColor.GRAY + "Berlaku saat proteksi ledakan aktif.",
+            ChatColor.GRAY + "Klik kiri +1 menit / klik kanan -1 menit",
+            ChatColor.GRAY + "Tahan Shift untuk ubah per 5 menit.",
+            ChatColor.GRAY + "Klik tengah: proteksi terus");
     }
 
     private ItemStack coreProtectionMenuItem() {
         return item("DIAMOND_BLOCK", "DIAMOND_BLOCK", 1, (short) 0,
-            ChatColor.YELLOW + "코어 보호 설정",
-            ChatColor.GRAY + "곡괭이와 폭발로 심장을 깰 수 있는 시간을 정해요.",
-            ChatColor.YELLOW + "클릭: 보호 시간 설정");
+            ChatColor.YELLOW + "Pengaturan Proteksi Core",
+            ChatColor.GRAY + "Tentukan kapan jantung bisa dihancurkan dengan pickaxe dan ledakan.",
+            ChatColor.YELLOW + "Klik: atur waktu proteksi");
     }
 
     private String pickaxeUnlockText(int seconds) {
         if (seconds < 0) {
-            return "해제 안 함";
+            return "Tidak dilepas";
         }
         if (seconds == 0) {
-            return "즉시";
+            return "Langsung";
         }
         return durationText(seconds);
     }
 
     private String durationText(int seconds) {
         if (seconds < 0) {
-            return "해제 안 함";
+            return "Tidak dilepas";
         }
         if (seconds == 0) {
-            return "0초";
+            return "0 detik";
         }
         int minutes = seconds / 60;
         int remain = seconds % 60;
         if (minutes <= 0) {
-            return remain + "초";
+            return remain + " detik";
         }
         if (remain == 0) {
-            return minutes + "분";
+            return minutes + "menit";
         }
-        return minutes + "분 " + remain + "초";
+        return minutes + " menit " + remain + " detik";
     }
 
     private ItemStack worldStartTimeItem(Player player) {
         int time = plugin.getConfig().getInt("world.start-time", 6000);
         return item("WATCH", "WATCH", Math.max(1, Math.min(64, time / 1000 + 1)), (short) 0,
-            ChatColor.YELLOW + "게임 시작 월드 시간",
-            ChatColor.GRAY + "현재 설정: " + ChatColor.WHITE + worldTimeText(time),
-            ChatColor.GRAY + "클릭: 현재 월드 시간으로 저장",
-            ChatColor.GRAY + "현재 월드 시간: " + ChatColor.AQUA + worldTimeText((int) (player.getWorld().getTime() % 24000L)));
+            ChatColor.YELLOW + "Waktu World Saat Game Mulai",
+            ChatColor.GRAY + "Pengaturan saat ini: " + ChatColor.WHITE + worldTimeText(time),
+            ChatColor.GRAY + "Klik: simpan sebagai waktu world saat ini",
+            ChatColor.GRAY + "Waktu world saat ini: " + ChatColor.AQUA + worldTimeText((int) (player.getWorld().getTime() % 24000L)));
     }
 
     private ItemStack worldDifficultyItem() {
         Difficulty difficulty = configuredWorldDifficulty();
         return item(difficultyMaterial(difficulty), "IRON_SWORD", 1, (short) 0,
-            ChatColor.YELLOW + "게임 시작 난이도: " + ChatColor.WHITE + difficulty.name(),
-            ChatColor.GRAY + "좌클릭: 다음 난이도",
-            ChatColor.GRAY + "우클릭: 이전 난이도",
-            ChatColor.GRAY + "게임을 시작하면 모든 월드에 적용돼요.");
+            ChatColor.YELLOW + "Kesulitan saat mulai: " + ChatColor.WHITE + difficulty.name(),
+            ChatColor.GRAY + "Klik kiri: kesulitan berikutnya",
+            ChatColor.GRAY + "Klik kanan: kesulitan sebelumnya",
+            ChatColor.GRAY + "Diterapkan ke semua world saat game mulai.");
     }
 
     private ItemStack gameWorldSetItem(Player player) {
         String configured = plugin.getConfig().getString("world.game-world", "");
-        String current = configured == null || configured.trim().length() == 0 ? "미지정" : configured;
+        String current = configured == null || configured.trim().length() == 0 ? "Belum diatur" : configured;
         boolean currentWorldSelected = player.getWorld().getName().equalsIgnoreCase(current);
         ChatColor color = currentWorldSelected ? ChatColor.GREEN : ChatColor.YELLOW;
         return item("COMPASS", "COMPASS", 1, (short) 0,
-            color + "현재 월드를 게임 월드로 지정",
-            ChatColor.GRAY + "현재 위치: " + ChatColor.WHITE + player.getWorld().getName(),
-            ChatColor.GRAY + "지정된 게임 월드: " + ChatColor.AQUA + current,
-            ChatColor.GRAY + "자동 초기화를 켜면 종료 후 이 월드를 복원해요.");
+            color + "Tetapkan World Ini sebagai World Game",
+            ChatColor.GRAY + "Lokasi saat ini: " + ChatColor.WHITE + player.getWorld().getName(),
+            ChatColor.GRAY + "World game yang ditetapkan: " + ChatColor.AQUA + current,
+            ChatColor.GRAY + "Jika reset otomatis aktif, world ini dipulihkan setelah game berakhir.");
     }
 
     private ItemStack gameWorldClearItem() {
         String configured = plugin.getConfig().getString("world.game-world", "");
         boolean empty = configured == null || configured.trim().length() == 0;
         return item("BARRIER", "BARRIER", 1, (short) 0,
-            (empty ? ChatColor.RED : ChatColor.YELLOW) + "게임 월드 지정 해제",
-            ChatColor.GRAY + "현재: " + ChatColor.WHITE + (empty ? "미지정" : configured),
-            ChatColor.GRAY + "해제하면 월드 자동 초기화도 멈춰요.");
+            (empty ? ChatColor.RED : ChatColor.YELLOW) + "Lepas Penetapan World Game",
+            ChatColor.GRAY + "Saat ini: " + ChatColor.WHITE + (empty ? "Belum diatur" : configured),
+            ChatColor.GRAY + "Jika dilepas, reset otomatis world juga berhenti.");
     }
 
     private String difficultyMaterial(Difficulty difficulty) {
@@ -1609,15 +1609,15 @@ public final class SettingsGui implements Listener {
         }
         String phase;
         if (normalized < 6000) {
-            phase = "아침";
+            phase = "Pagi";
         } else if (normalized < 12000) {
-            phase = "낮";
+            phase = "Siang";
         } else if (normalized < 18000) {
-            phase = "저녁";
+            phase = "Sore";
         } else {
-            phase = "밤";
+            phase = "Malam";
         }
-        return normalized + "틱 (" + phase + ")";
+        return normalized + " tick (" + phase + ")";
     }
 
     private void changeRewardChance(String path, int index, int delta) {
@@ -1642,21 +1642,21 @@ public final class SettingsGui implements Listener {
     private void changeRewardItemFromHand(Player player, String path, int index) {
         ItemStack item = player.getItemInHand();
         if (item == null || item.getType() == Material.AIR || item.getAmount() <= 0) {
-            plugin.messages().send(player, "&c손에 든 아이템이 없습니다.");
+            plugin.messages().send(player, "&cKamu tidak memegang item.");
             return;
         }
         changeRewardItem(path, index, item);
-        plugin.messages().send(player, "&a도박 상품 #" + (index + 1) + " 아이템을 손에 든 아이템으로 변경했습니다.");
+        plugin.messages().send(player, "&aItem hadiah judi #" + (index + 1) + " diganti dengan item di tanganmu.");
     }
 
     private void addRewardItemFromHand(Player player, String path) {
         ItemStack item = player.getItemInHand();
         if (item == null || item.getType() == Material.AIR || item.getAmount() <= 0) {
-            plugin.messages().send(player, "&c손에 든 아이템이 없습니다.");
+            plugin.messages().send(player, "&cKamu tidak memegang item.");
             return;
         }
         int index = addRewardItem(path, item);
-        plugin.messages().send(player, "&a도박 상품 #" + (index + 1) + "을 손에 든 아이템으로 추가했습니다.");
+        plugin.messages().send(player, "&aItem hadiah judi #" + (index + 1) + " ditambahkan dari item di tanganmu.");
     }
 
     private void changeRewardItem(String path, int index, ItemStack item) {
@@ -1694,7 +1694,7 @@ public final class SettingsGui implements Listener {
         reward.put("item", saved);
         reward.put("material", saved.getType().name());
         reward.put("amount", saved.getAmount());
-        reward.put("message", "&a도박 상품에 당첨되었습니다!");
+        reward.put("message", "&aKamu menang hadiah judi!");
         updated.add(reward);
         config.set(path, updated);
         plugin.saveConfig();
@@ -1782,11 +1782,11 @@ public final class SettingsGui implements Listener {
 
     private void removeTeam(Player player, GodTeam team) {
         if (teamMemberCount(team) > 0) {
-            plugin.messages().send(player, "&c팀원이 있는 팀은 삭제할 수 없습니다. 먼저 팀 배정을 해제해주세요.");
+            plugin.messages().send(player, "&cTim yang masih punya anggota tidak bisa dihapus. Lepaskan dulu pembagian timnya.");
             return;
         }
         if (!GodTeam.remove(plugin.getConfig(), team)) {
-            plugin.messages().send(player, "&c기본 팀은 삭제할 수 없고, 팀은 최소 2개 이상 남아야 합니다.");
+            plugin.messages().send(player, "&cTim bawaan tidak bisa dihapus, dan minimal harus tersisa 2 tim.");
             return;
         }
         plugin.getConfig().set("spawns." + team.id(), null);
@@ -1794,7 +1794,7 @@ public final class SettingsGui implements Listener {
         plugin.saveConfig();
         gameManager.reloadSettings();
         setTeamPage(player, currentTeamPage(player));
-        plugin.messages().send(player, "&a" + team.defaultDisplayName() + " 팀을 삭제했습니다.");
+        plugin.messages().send(player, "&a" + team.defaultDisplayName() + " – tim berhasil dihapus.");
     }
 
     private void startTeamRename(Player player, GodTeam team) {
@@ -1804,25 +1804,25 @@ public final class SettingsGui implements Listener {
         openViews.remove(uuid);
         teamPages.remove(uuid);
         player.closeInventory();
-        plugin.messages().send(player, "&e채팅에 새 팀 이름을 입력하세요. 취소하려면 &f취소&e 를 입력하세요.");
+        plugin.messages().send(player, "&eKetik nama tim baru di chat. Untuk membatalkan, ketik &fbatal&e.");
     }
 
     private void finishTeamRename(Player player, String teamId, String name) {
         GodTeam team = GodTeam.parse(teamId);
         if (team == null) {
-            plugin.messages().send(player, "&c팀을 찾을 수 없어 이름 변경을 취소했습니다.");
+            plugin.messages().send(player, "&cTim tidak ditemukan, jadi perubahan nama dibatalkan.");
             return;
         }
-        if ("취소".equalsIgnoreCase(name) || "cancel".equalsIgnoreCase(name)) {
-            plugin.messages().send(player, "&e팀 이름 변경을 취소했습니다.");
+        if (("\ucde8\uc18c".equalsIgnoreCase(name) || "batal".equalsIgnoreCase(name)) || "cancel".equalsIgnoreCase(name)) {
+            plugin.messages().send(player, "&ePerubahan nama tim dibatalkan.");
         } else if (name.length() == 0 || name.length() > 16) {
-            plugin.messages().send(player, "&c팀 이름은 1~16글자로 입력해주세요.");
+            plugin.messages().send(player, "&cNama tim harus 1~16 karakter.");
         } else {
             plugin.getConfig().set("teams." + team.id() + ".display-name", name);
             plugin.saveConfig();
             gameManager.reloadSettings();
             gameManager.refreshAllPlayerDisplays();
-            plugin.messages().send(player, "&a팀 이름을 &f" + name + "&a 으로 변경했습니다.");
+            plugin.messages().send(player, "&aNama tim diubah menjadi &f" + name + "&a.");
         }
         if (player.isOnline()) {
             selectedTeamIds.put(player.getUniqueId(), team.id());
@@ -1833,7 +1833,7 @@ public final class SettingsGui implements Listener {
     private void toggleTeamEnabled(Player player, GodTeam team) {
         boolean enabled = gameManager.isTeamEnabled(team);
         if (enabled && gameManager.activeTeams().size() <= 2) {
-            plugin.messages().send(player, "&c활성 팀은 최소 2개 이상이어야 합니다.");
+            plugin.messages().send(player, "&cMinimal harus ada 2 tim aktif.");
             return;
         }
         int members = teamMemberCount(team);
@@ -1841,11 +1841,11 @@ public final class SettingsGui implements Listener {
         plugin.saveConfig();
         gameManager.reloadSettings();
         if (enabled && members > 0) {
-            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " 팀을 비활성화했습니다. "
-                + "&e배정되어 있던 " + members + "명은 팀에서 해제되었습니다.");
+            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " – tim dinonaktifkan. "
+                + "&eAnggota yang sebelumnya ditugaskan: " + members + " orang dikeluarkan dari tim.");
         } else {
-            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " 팀을 "
-                + (!enabled ? "활성화" : "비활성화") + "했습니다.");
+            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " – tim berhasil "
+                + (!enabled ? "diaktifkan" : "dinonaktifkan") + ".");
         }
     }
 
@@ -1879,33 +1879,33 @@ public final class SettingsGui implements Listener {
     private void setTempleFromTarget(Player player, GodTeam team) {
         Block block = BukkitCompat.getTargetBlock(player, 8);
         if (block == null || block.getType() != Material.DIAMOND_BLOCK) {
-            plugin.messages().send(player, "&c바라보는 블록이 다이아몬드 블록이어야 합니다.");
+            plugin.messages().send(player, "&cBlok yang kamu lihat harus Diamond Block.");
             return;
         }
         if (gameManager.setTemple(team, block)) {
-            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " 팀의 다이아 심장을 등록했습니다.");
+            plugin.messages().send(player, "&a" + gameManager.teamColoredName(team) + " - Jantung Diamond tim berhasil didaftarkan.");
         } else {
-            plugin.messages().send(player, "&c이미 다른 팀의 심장으로 등록된 블록입니다. 다른 다이아몬드 블록을 선택하세요.");
+            plugin.messages().send(player, "&cBlok ini sudah terdaftar sebagai jantung tim lain. Pilih Diamond Block lain.");
         }
     }
 
     private String colorLabel(ChatColor color) {
-        if (color == ChatColor.RED) return "빨강";
-        if (color == ChatColor.BLUE) return "파랑";
-        if (color == ChatColor.GREEN) return "초록";
-        if (color == ChatColor.YELLOW) return "노랑";
-        if (color == ChatColor.AQUA) return "하늘";
-        if (color == ChatColor.GOLD) return "금색";
-        if (color == ChatColor.LIGHT_PURPLE) return "분홍";
-        if (color == ChatColor.WHITE) return "흰색";
-        if (color == ChatColor.GRAY) return "회색";
-        if (color == ChatColor.DARK_RED) return "진한 빨강";
-        if (color == ChatColor.DARK_BLUE) return "진한 파랑";
-        if (color == ChatColor.DARK_GREEN) return "진한 초록";
-        if (color == ChatColor.DARK_AQUA) return "진한 하늘";
-        if (color == ChatColor.DARK_PURPLE) return "보라";
-        if (color == ChatColor.DARK_GRAY) return "진한 회색";
-        if (color == ChatColor.BLACK) return "검정";
+        if (color == ChatColor.RED) return "Merah";
+        if (color == ChatColor.BLUE) return "Biru";
+        if (color == ChatColor.GREEN) return "Hijau";
+        if (color == ChatColor.YELLOW) return "Kuning";
+        if (color == ChatColor.AQUA) return "Biru Muda";
+        if (color == ChatColor.GOLD) return "Emas";
+        if (color == ChatColor.LIGHT_PURPLE) return "Pink";
+        if (color == ChatColor.WHITE) return "Putih";
+        if (color == ChatColor.GRAY) return "Abu-abu";
+        if (color == ChatColor.DARK_RED) return "Merah Tua";
+        if (color == ChatColor.DARK_BLUE) return "Biru Tua";
+        if (color == ChatColor.DARK_GREEN) return "Hijau Tua";
+        if (color == ChatColor.DARK_AQUA) return "Toska";
+        if (color == ChatColor.DARK_PURPLE) return "Ungu";
+        if (color == ChatColor.DARK_GRAY) return "Abu-abu Tua";
+        if (color == ChatColor.BLACK) return "Hitam";
         return color.name();
     }
 
@@ -1988,19 +1988,19 @@ public final class SettingsGui implements Listener {
         int percent = totalChance <= 0 ? 0 : (int) Math.round((chance * 100.0D) / totalChance);
         return displayItem(preview, amount,
             ChatColor.YELLOW + rewardName(reward, index),
-            ChatColor.GRAY + "당첨 확률: 약 " + ChatColor.AQUA + percent + "%" + ChatColor.GRAY + " · 가중치 " + chance,
-            ChatColor.GRAY + "수량: " + ChatColor.WHITE + amount + "개",
-            ChatColor.GRAY + "좌클릭 +1 / 우클릭 -1",
-            ChatColor.GRAY + "Shift를 누르면 5씩 바꿔요.",
-            ChatColor.GRAY + "Q/가운데 클릭: 손에 든 아이템으로 바꾸기");
+            ChatColor.GRAY + "Peluang menang: sekitar " + ChatColor.AQUA + percent + "%" + ChatColor.GRAY + " · bobot " + chance,
+            ChatColor.GRAY + "Jumlah: " + ChatColor.WHITE + amount + " buah",
+            ChatColor.GRAY + "Klik kiri +1 / klik kanan -1",
+            ChatColor.GRAY + "Tahan Shift untuk ubah per 5.",
+            ChatColor.GRAY + "Q/klik tengah: ganti dengan item di tangan");
     }
 
     private ItemStack addRewardItem(int index) {
         return item("CHEST", "CHEST", 1, (short) 0,
-            ChatColor.GREEN + "상품 추가 #" + (index + 1),
-            ChatColor.GRAY + "손에 아이템을 들고 이 슬롯에서 Q",
-            ChatColor.GRAY + "또는 가운데 클릭으로 새 상품 추가",
-            ChatColor.GRAY + "기본 확률 가중치: " + ChatColor.WHITE + "1");
+            ChatColor.GREEN + "Tambah Hadiah #" + (index + 1),
+            ChatColor.GRAY + "Pegang item, lalu tekan Q di slot ini",
+            ChatColor.GRAY + "atau klik tengah untuk menambah hadiah baru",
+            ChatColor.GRAY + "Bobot peluang default: " + ChatColor.WHITE + "1");
     }
 
     private String rewardType(String path) {
@@ -2046,7 +2046,7 @@ public final class SettingsGui implements Listener {
                 }
             }
         }
-        return "상품 " + (index + 1);
+        return "Hadiah " + (index + 1);
     }
 
     private int totalChance(String path) {

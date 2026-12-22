@@ -28,15 +28,15 @@ public final class CommandRoutingTest {
 
     @Test public void structuredAndKoreanRoutesReachExistingHandlers() {
         route("start", "game", "start");
-        route("start", "게임", "시작");
+        route("start", "game", "mulai");
         route("dummy remove", "game", "dummy", "remove");
-        route("dummy 소환", "게임", "더미", "소환");
+        route("dummy panggil", "game", "dummy", "panggil");
         route("join red Steve", "team", "join", "red", "Steve");
         route("join red Steve", "team", "red", "Steve");
-        route("changeteam Steve blue", "팀", "변경", "Steve", "blue");
+        route("changeteam Steve blue", "tim", "ubah", "Steve", "blue");
         route("clear Steve", "ability", "cooldown", "reset", "Steve");
         route("clear all", "a", "cd", "clear", "all");
-        route("clear 전체", "능력", "쿨타임", "초기화", "전체");
+        route("clear semua", "kemampuan", "cooldown", "reset", "semua");
         route("clear self", "cooldown", "reset", "self");
         route("defaultitems set 1 ICE 2", "settings", "items", "set", "1", "ICE", "2");
         route("setspawn red", "setup", "spawn", "red");
@@ -71,7 +71,7 @@ public final class CommandRoutingTest {
         assertEquals("join", CommandCatalog.normalize("team"));
         assertEquals("setlobby", CommandCatalog.normalize("lobby"));
         assertEquals("rerolls", CommandCatalog.normalize("reroll"));
-        assertEquals("rerolls", CommandCatalog.normalize("재추첨"));
+        assertEquals("rerolls", CommandCatalog.normalize("undianulang"));
         assertEquals("no", CommandCatalog.normalize("rr"));
         assertEquals("clear", CommandCatalog.normalize("c"));
         assertEquals("settings", CommandCatalog.normalize("gui"));
@@ -81,8 +81,8 @@ public final class CommandRoutingTest {
     @Test public void helpSearchFiltersByCategoryAndPermission() {
         for (CommandCatalog.Entry entry : CommandCatalog.helpEntries(false, "")) assertFalse(entry.admin);
         for (CommandCatalog.Entry entry : CommandCatalog.helpEntries(true, "game")) assertEquals("game", entry.category);
-        assertEquals("clear", CommandCatalog.helpEntries(true, "쿨타임 초기화").get(0).name);
-        assertTrue(CommandCatalog.helpEntries(false, "쿨타임 초기화").isEmpty());
+        assertEquals("clear", CommandCatalog.helpEntries(true, "reset cooldown").get(0).name);
+        assertTrue(CommandCatalog.helpEntries(false, "reset cooldown").isEmpty());
         assertTrue(CommandCatalog.suggest("star", false).isEmpty());
         assertTrue(CommandCatalog.suggest("star", true).contains("start"));
         assertEquals("randomability", CommandCatalog.helpEntries(true, "random").get(0).name);
@@ -128,7 +128,7 @@ public final class CommandRoutingTest {
         assertFalse(complete(false, "game", "").contains("start"));
         assertFalse(complete(false, "").contains("gcd"));
         assertFalse(complete(false, "").contains("cd"));
-        assertTrue(complete(true, "설").contains("설정"));
+        assertTrue(complete(true, "pe").contains("setelan"));
         assertTrue(complete(false, "").containsAll(Arrays.asList("a", "yes", "no", "info", "status")));
         assertFalse(complete(false, "").contains("start"));
         assertTrue(complete(true, "").containsAll(Arrays.asList("start", "stop", "gui", "participants")));
@@ -141,12 +141,12 @@ public final class CommandRoutingTest {
         assertTrue(complete(true, "dummy", "team", "").containsAll(Arrays.asList("ally", "enemy", "red", "blue")));
         assertTrue(complete(true, "game", "dummy", "move", "").containsAll(Arrays.asList("on", "off")));
         assertTrue(complete(false, "dummy", "").isEmpty());
-        assertTrue(CommandCatalog.requiresAdmin("더미"));
+        assertTrue(CommandCatalog.requiresAdmin("dummy"));
     }
 
     @Test public void helpAndGroupHelpWorkForConsoleWithoutGameDependencies() {
         List<String> messages = new ArrayList<String>();
-        assertTrue(executor.onCommand(sender(true, messages), root, "gw", new String[] {"도움말", "game"}));
+        assertTrue(executor.onCommand(sender(true, messages), root, "gw", new String[] {"bantuan", "game"}));
         assertTrue(messages.toString().contains("/gw game start"));
         assertFalse(messages.toString().contains("/gw team join"));
         messages.clear();
@@ -155,7 +155,7 @@ public final class CommandRoutingTest {
         assertFalse(messages.toString().contains("/gw game start"));
         messages.clear();
         executor.onCommand(sender(false, messages), root, "gw", new String[] {"a", "cooldown"});
-        assertTrue(messages.toString().contains("관리자 권한"));
+        assertTrue(messages.toString().contains("izin admin"));
     }
 
     @Test public void aliasesAreIndependentOfServerLocale() {
@@ -171,24 +171,24 @@ public final class CommandRoutingTest {
         route("settings game", "settings", "open", "game");
         route("settings team red", "settings", "open", "team", "red");
         route("settings team red", "setting", "team", "red");
-        route("settings 게임", "설정", "열기", "게임");
+        route("settings game", "setelan", "buka", "game");
         assertArrayEquals(new String[] {"gui", "rewards"}, CommandCatalog.expandShortcut("gmenu", new String[] {"rewards"}));
         // Existing settings actions still edit values; explicit open always navigates.
         route("urf 80%", "settings", "urf", "80%");
         route("settings urf", "settings", "open", "urf");
         route("gamblereward normal add hand", "settings", "rewards", "normal", "add", "hand");
-        assertEquals(SettingsPage.PROTECTION, SettingsPage.parse("곡괭이"));
+        assertEquals(SettingsPage.PROTECTION, SettingsPage.parse("beliung"));
         assertEquals(SettingsPage.COMBAT, SettingsPage.parse("urf"));
-        assertEquals(SettingsPage.COMBAT, SettingsPage.parse("부활"));
+        assertEquals(SettingsPage.COMBAT, SettingsPage.parse("respawn"));
         assertEquals(SettingsPage.RULES, SettingsPage.parse("gamerule"));
-        assertEquals(SettingsPage.RULES, SettingsPage.parse("게임룰"));
+        assertEquals(SettingsPage.RULES, SettingsPage.parse("aturangame"));
         assertNull(SettingsPage.parse("stop_confirm"));
     }
 
     @Test public void guiAndHelpCompleteAtTheCorrectDepth() {
         assertTrue(complete(true, "gui", "").contains("game"));
         assertTrue(complete(true, "settings", "open", "").contains("protection"));
-        assertTrue(complete(true, "gui", "보").contains("보호"));
+        assertTrue(complete(true, "gui", "pro").contains("proteksi"));
         assertTrue(complete(false, "gui", "").isEmpty());
         assertEquals(Arrays.asList("1", "2", "3"), complete(true, "ability", "help", ""));
         assertEquals(Arrays.asList("1", "2", "3"), complete(true, "world", "help", ""));
@@ -197,15 +197,15 @@ public final class CommandRoutingTest {
 
     @Test public void overviewShowsUsableCommandsAndSeparatesRolesAcrossEntryPoints() {
         List<String> messages = new ArrayList<String>();
-        for (String[] args : Arrays.asList(new String[0], new String[] {"help"}, new String[] {"도움말"})) {
+        for (String[] args : Arrays.asList(new String[0], new String[] {"help"}, new String[] {"bantuan"})) {
             messages.clear();
             executor.onCommand(sender(true, messages), root, "gw", args);
             String adminHelp = messages.toString();
-            assertTrue(adminHelp.contains("기본 플레이"));
-            assertTrue(adminHelp.contains("관리자 전용 · 게임 운영"));
-            assertTrue(adminHelp.contains("/gw start — 게임 시작"));
-            assertTrue(adminHelp.contains("/gw gui [화면] — 설정 화면"));
-            assertTrue(adminHelp.contains("/gw yes — 현재 능력 확정"));
+            assertTrue(adminHelp.contains("permainan-dasar"));
+            assertTrue(adminHelp.contains("khusus-admin·operasional-game"));
+            assertTrue(adminHelp.contains("/gw start — mulai game"));
+            assertTrue(adminHelp.contains("/gw gui [layar] — layar pengaturan"));
+            assertTrue(adminHelp.contains("/gw yes — konfirmasi kemampuan saat ini"));
             assertTrue(adminHelp.contains("/gw help player"));
             assertTrue(adminHelp.contains("/gw help game"));
             assertFalse(adminHelp.contains("/gw dummy [spawn|remove]"));
@@ -213,15 +213,15 @@ public final class CommandRoutingTest {
             messages.clear();
             executor.onCommand(sender(false, messages), root, "gw", args);
             String playerHelp = messages.toString();
-            assertTrue(playerHelp.contains("유저 명령어"));
-            assertTrue(playerHelp.contains("/a [플레이어] — 내 능력"));
-            assertTrue(playerHelp.contains("/gw no — 내 능력 다시 뽑기"));
-            assertTrue(playerHelp.contains("/tc [메시지] — 팀 채팅"));
-            assertTrue(playerHelp.contains("/gw status — 현재 게임 상태"));
+            assertTrue(playerHelp.contains("perintah-pemain"));
+            assertTrue(playerHelp.contains("/a [pemain] — kemampuanku"));
+            assertTrue(playerHelp.contains("/gw no — acak ulang kemampuanku"));
+            assertTrue(playerHelp.contains("/tc [pesan] — chat tim"));
+            assertTrue(playerHelp.contains("/gw status — status game saat ini"));
             assertFalse(playerHelp.contains("/gw start"));
             assertFalse(playerHelp.contains("/gw help gui"));
-            assertFalse(playerHelp.contains("관리"));
-            assertFalse(playerHelp.contains("팀 배정"));
+            assertFalse(playerHelp.contains("admin"));
+            assertFalse(playerHelp.contains("atur tim"));
             assertFalse(playerHelp.contains("dummy"));
             assertTrue(messages.size() <= 12);
         }
@@ -233,7 +233,7 @@ public final class CommandRoutingTest {
         assertTrue(messages.toString().contains("2/3"));
         assertTrue(messages.toString().contains("ability set"));
         assertFalse(messages.toString().contains("ability show"));
-        assertTrue(messages.toString().contains("관리자 전용"));
+        assertTrue(messages.toString().contains("khusus-admin"));
         assertEquals(5, messages.stream().filter(line -> line.startsWith(" /gw")).count());
         messages.clear();
         CommandHelp.show(sender(true, messages), new String[] {"world", "backup"});
@@ -245,13 +245,13 @@ public final class CommandRoutingTest {
         assertNull(CommandHelp.Query.parse(new String[] {"game", "99999999999999999999"}));
         messages.clear();
         CommandHelp.show(sender(true, messages), new String[] {"player", "2"});
-        assertTrue(messages.toString().contains("/tc [메시지]"));
+        assertTrue(messages.toString().contains("/tc[pesan]"));
         assertTrue(messages.toString().contains("/gw status"));
-        assertFalse(messages.toString().contains("관리자 전용"));
+        assertFalse(messages.toString().contains("khusus-admin"));
         messages.clear();
         CommandHelp.show(sender(true, messages), new String[] {"game"});
-        assertTrue(messages.toString().contains("유저 명령"));
-        assertTrue(messages.toString().contains("관리자 전용"));
+        assertTrue(messages.toString().contains("perintah-pemain"));
+        assertTrue(messages.toString().contains("khusus-admin"));
         assertTrue(messages.size() <= 12);
         messages.clear();
         CommandHelp.show(sender(true, messages), new String[] {"dummy"});
@@ -261,16 +261,16 @@ public final class CommandRoutingTest {
     @Test public void unknownCommandHintsGiveUsablePermissionFilteredSuggestions() {
         List<String> messages = new ArrayList<String>();
         executor.onCommand(sender(true, messages), root, "gw", new String[] {"strat"});
-        assertTrue(messages.toString().contains("/gw status — 현재 게임 상태"));
-        assertTrue(messages.toString().contains("/gw gui [화면]"));
+        assertTrue(messages.toString().contains("/gw status — status game saat ini"));
+        assertTrue(messages.toString().contains("/gw gui [layar]"));
         messages.clear();
         executor.onCommand(sender(true, messages), root, "gw", new String[] {"star"});
-        assertTrue(messages.toString().contains("/gw start — 게임 시작"));
+        assertTrue(messages.toString().contains("/gw start — mulai game"));
         messages.clear();
         executor.onCommand(sender(false, messages), root, "gw", new String[] {"star"});
         assertFalse(messages.toString().contains("/gw start"));
         assertFalse(messages.toString().contains("/gw gui"));
-        assertTrue(messages.toString().contains("/a [플레이어]"));
+        assertTrue(messages.toString().contains("/a [pemain]"));
     }
 
     @Test public void overviewComponentsSuggestActionsAndRunOnlyHelpNavigation() {
@@ -292,9 +292,9 @@ public final class CommandRoutingTest {
     }
 
     @Test public void helpCommandLinksSuggestInputAndOnlyNavigationLinksRun() {
-        BaseComponent[] command = HelpChat.link("§b/gw game stop", "/gw game stop ", "게임 종료", false);
+        BaseComponent[] command = HelpChat.link("§b/gw game stop", "/gw game stop ", "Akhiri game", false);
         for (BaseComponent part : command) assertEquals(ClickEvent.Action.SUGGEST_COMMAND, part.getClickEvent().getAction());
-        BaseComponent[] page = HelpChat.link("§b[다음]", "/gw help ability 2", "다음 페이지", true);
+        BaseComponent[] page = HelpChat.link("§b[Berikutnya]", "/gw help ability 2", "Halaman berikutnya", true);
         for (BaseComponent part : page) assertEquals(ClickEvent.Action.RUN_COMMAND, part.getClickEvent().getAction());
     }
 

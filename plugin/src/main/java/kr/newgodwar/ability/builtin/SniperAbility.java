@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "sniper",
-    name = "저격수",
-    description = "웅크려 저격 자세를 잡은 뒤 다음 화살을 초고속으로 발사합니다.",
-    normalSkill = "활을 들고 웅크린 채 좌클릭: 4초 뒤 저격 모드가 준비됩니다. 조약돌은 들지 않습니다.",
+    name = "Sniper",
+    description = "Sneak untuk membidik, lalu menembakkan panah berikutnya dengan kecepatan super tinggi.",
+    normalSkill = "Klik kiri sambil memegang busur dan sneak: mode sniper siap setelah 4 detik. Jangan memegang Cobblestone.",
     normalStoneCost = 0,
-    advancedSkill = "저격 준비 후 활 우클릭으로 발사: 다음 화살이 매우 빠른 속도로 날아갑니다. 이때 조약돌과 쿨타임이 소모됩니다.",
+    advancedSkill = "Setelah siap, klik kanan busur untuk menembak: panah berikutnya melesat sangat cepat. Saat itu Cobblestone dan cooldown terpakai.",
     advancedStoneCost = 6,
     advancedCooldownSeconds = 18,
-    passiveSkill = "능력을 받으면 활과 화살 10개를 받고 리스폰 시 화살 2개를 받습니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat busur dan 10 panah, dan 2 panah setiap respawn.",
     grade = AbilityGrade.A
 )
 final class SniperAbility extends BaseAbility {
@@ -75,13 +75,13 @@ final class SniperAbility extends BaseAbility {
         if (isLeft(event.getAction()) && holding(player, Material.BOW) && player.isSneaking() && !ready && !preparing) {
             preparing = true;
             feedback.activated(context, player, false);
-            player.sendMessage("스나이핑 모드를 준비합니다.");
-            later(context, 4, "저격 준비", "저격 모드 활성화", () -> {
+            player.sendMessage("Menyiapkan mode sniping.");
+            later(context, 4, "Persiapan sniper", "Mode sniper aktif", () -> {
                 if (preparing) {
                     preparing = false;
                     ready = true;
-                    feedback.passive(context, "저격 준비 완료");
-                    player.sendMessage("스나이핑 모드가 활성화되었습니다.");
+                    feedback.passive(context, "Siap menembak");
+                    player.sendMessage("Mode sniping telah aktif.");
                 }
             });
         }

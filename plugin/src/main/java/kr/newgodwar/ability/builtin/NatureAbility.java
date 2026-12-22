@@ -20,15 +20,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "nature",
-    name = "자연계",
-    description = "세계수의 자녀로서 주변 식물을 빠르게 자라게 하고 자연의 힘을 나눕니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 무작위 식물을 얻습니다.",
+    name = "Alam",
+    description = "Sebagai anak Pohon Dunia, mempercepat tumbuhnya tanaman sekitar dan berbagi kekuatan alam.",
+    normalSkill = "Klik kiri Blaze Rod: Mendapat tanaman acak.",
     normalStoneCost = 10,
     normalCooldownSeconds = 35,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신과 접속 중인 생존 팀원 전체에게 재생 II 15초와 흡수 I 12초를 줍니다. 거리·월드 제한은 없습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Memberi Regeneration II 15 detik dan Absorption I 12 detik kepada dirimu dan semua anggota tim yang hidup dan online. Tidak ada batas jarak atau world.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 110,
-    passiveSkill = "반경 5블록의 작물·사탕수수·선인장·묘목이 빠르게 자랍니다. 반경 4블록에 식물이 있으면 재생과 성급함을 얻지만, 식물을 부수면 9초 동안 약화와 감속을 받습니다.",
+    passiveSkill = "Tanaman, tebu, kaktus, dan bibit dalam radius 5 blok tumbuh cepat. Jika ada tanaman dalam radius 4 blok, kamu mendapat Regeneration dan Haste, tetapi jika merusak tanaman, kamu terkena Weakness dan Slowness selama 9 detik.",
     grade = AbilityGrade.A
 )
 final class NatureAbility extends BaseAbility {
@@ -87,7 +87,7 @@ final class NatureAbility extends BaseAbility {
             Player player = context.player();
             effect(context, player, PotionEffectType.WEAKNESS, 9, 0);
             effect(context, player, "SLOWNESS", "SLOW", 9, 0);
-            player.sendMessage(ChatColor.DARK_GREEN + "식물을 훼손해 자연의 반발을 받았습니다.");
+            player.sendMessage(ChatColor.DARK_GREEN + "Kamu merusak tanaman dan terkena balasan alam.");
         }
     }
 

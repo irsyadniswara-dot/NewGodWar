@@ -19,15 +19,15 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "wizard",
-    name = "마법사",
-    description = "주변 적을 밀쳐내거나 체력을 바쳐 번개 심판을 내립니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 반경 10블록 적을 강하게 밀쳐냅니다.",
+    name = "Wizard",
+    description = "Mendorong musuh di sekitar atau mengorbankan HP untuk menurunkan hukuman petir.",
+    normalSkill = "Klik kiri Blaze Rod: mendorong keras musuh dalam radius 10 blok.",
     normalStoneCost = 12,
     normalCooldownSeconds = 110,
-    advancedSkill = "블레이즈 막대기 우클릭: 자신의 체력을 절반 바쳐 반경 5블록 적을 공중으로 띄운 뒤 번개를 내리고 5초 동안 불태웁니다.",
+    advancedSkill = "Klik kanan Blaze Rod: mengorbankan setengah HP-mu untuk melontarkan musuh dalam radius 5 blok ke udara, menyambar mereka dengan petir, lalu membakar mereka selama 5 detik.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 210,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class WizardAbility extends BaseAbility {
@@ -46,7 +46,7 @@ final class WizardAbility extends BaseAbility {
     protected void onStaffLeft(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         List<Player> targets = nearbyPlayers(context, player, 10, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useNormal(context, player)) {
@@ -57,7 +57,7 @@ final class WizardAbility extends BaseAbility {
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (nearbyPlayers(context, player, 5, false).isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         if (useAdvanced(context, player)) {
@@ -68,7 +68,7 @@ final class WizardAbility extends BaseAbility {
     private void judgment(AbilityPlayerContext context, final Player player) {
         final List<Player> targets = nearbyPlayers(context, player, 5, false);
         if (targets.isEmpty()) {
-            sendAbilityMessage(context, player, "failure", "능력을 사용할 수 있는 대상이 없습니다.");
+            sendAbilityMessage(context, player, "failure", "Tidak ada target yang bisa dikenai kemampuan ini.");
             return;
         }
         player.setHealth(Math.max(1.0D, player.getHealth() / 2.0D));

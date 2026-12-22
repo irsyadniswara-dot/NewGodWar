@@ -39,7 +39,7 @@ public final class NewGodWarApi implements Listener {
         String id = plugin.getConfig().getString("game.mode", "default").trim().toLowerCase(java.util.Locale.ROOT);
         if ("default".equals(id)) return null;
         GameMode mode = modes.get(id);
-        if (mode == null) throw new IllegalStateException("게임 모드 애드온을 찾을 수 없습니다: " + id);
+        if (mode == null) throw new IllegalStateException("Add-on mode game tidak ditemukan: " + id);
         return mode;
     }
 

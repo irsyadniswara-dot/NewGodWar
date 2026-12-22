@@ -19,14 +19,14 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "snow",
-    name = "사이코스노우",
-    description = "눈덩이로 적에게 피해를 주며 공격 지수를 성장시킵니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 눈덩이를 1개 만듭니다.",
+    name = "Psycho Snow",
+    description = "Melukai musuh dengan Snowball sambil menumbuhkan indeks serangan.",
+    normalSkill = "Klik kiri Blaze Rod: membuat 1 Snowball.",
     normalStoneCost = 2,
     normalCooldownSeconds = 3,
-    advancedSkill = "블레이즈 막대기 우클릭: 현재 공격 지수를 확인합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: memeriksa indeks serangan saat ini.",
     advancedStoneCost = 0,
-    passiveSkill = "능력을 받으면 눈덩이 8개를 받습니다. 공격 지수는 1부터 시작하며 눈덩이로 적의 체력을 4회 깎을 때마다 1씩 올라 최대 5가 됩니다. 성장 적중은 1초에 한 번 집계하고 사망해도 성장은 유지됩니다. 화염 피해를 2배로 받습니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat 8 Snowball. Indeks serangan dimulai dari 1 dan naik 1 setiap kali Snowball mengurangi HP musuh 4 kali, hingga maksimal 5. Hit pertumbuhan dihitung sekali per detik dan pertumbuhan tetap ada meski kamu mati. Damage api yang diterima menjadi 2 kali lipat.",
     grade = AbilityGrade.A
 )
 final class SnowAbility extends BaseAbility {
@@ -72,8 +72,8 @@ final class SnowAbility extends BaseAbility {
 
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
-        player.sendMessage("공격 지수 : " + snowAttack);
-        if (snowAttack < 5) player.sendMessage("성장 적중 : " + growthHits + "/4");
+        player.sendMessage("Indeks serangan: " + snowAttack);
+        if (snowAttack < 5) player.sendMessage("Hit pertumbuhan: " + growthHits + "/4");
     }
 
     @Override
@@ -91,9 +91,9 @@ final class SnowAbility extends BaseAbility {
                 if (growthHits == 4) {
                     growthHits = 0;
                     snowAttack++;
-                    context.player().sendMessage("공격 지수가 " + snowAttack + "(으)로 증가했습니다. (최대 5)");
+                    context.player().sendMessage("Indeks serangan naik menjadi " + snowAttack + ". (Maksimal 5)");
                 }
-                feedback.progress(context, "눈덩이 공격 " + snowAttack + (snowAttack < 5 ? " · 성장 " + growthHits + "/4" : " · 최대 성장"));
+                feedback.progress(context, "Serangan Snowball " + snowAttack + (snowAttack < 5 ? " · Pertumbuhan " + growthHits + "/4" : " · Pertumbuhan maksimal"));
             }
         }
     }
@@ -108,7 +108,7 @@ final class SnowAbility extends BaseAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = new java.util.ArrayList<String>(super.activeTimerLines());
-        lines.add(ChatColor.AQUA + "눈덩이 공격 " + snowAttack + (snowAttack < 5 ? " · 성장 " + growthHits + "/4" : " · 최대 성장"));
+        lines.add(ChatColor.AQUA + "Serangan Snowball " + snowAttack + (snowAttack < 5 ? " · Pertumbuhan " + growthHits + "/4" : " · Pertumbuhan maksimal"));
         return lines;
     }
 }

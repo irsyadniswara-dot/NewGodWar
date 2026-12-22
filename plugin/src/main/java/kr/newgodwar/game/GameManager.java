@@ -71,10 +71,10 @@ public final class GameManager {
     private static final String CORE_EXPLOSION_UNLOCK_SECONDS_PATH = "core.explosion-unlock-seconds";
     private static final String SIDEBAR_OBJECTIVE_NAME = "gw_status";
     private static final PickaxeUnlockNotice[] PICKAXE_UNLOCK_NOTICES = new PickaxeUnlockNotice[] {
-        new PickaxeUnlockNotice("나무", "core.pickaxe-unlock.wooden-seconds"),
-        new PickaxeUnlockNotice("돌", "core.pickaxe-unlock.stone-seconds"),
-        new PickaxeUnlockNotice("철", "core.pickaxe-unlock.iron-seconds"),
-        new PickaxeUnlockNotice("다이아", "core.pickaxe-unlock.diamond-seconds")
+        new PickaxeUnlockNotice("kayu", "core.pickaxe-unlock.wooden-seconds"),
+        new PickaxeUnlockNotice("batu", "core.pickaxe-unlock.stone-seconds"),
+        new PickaxeUnlockNotice("besi", "core.pickaxe-unlock.iron-seconds"),
+        new PickaxeUnlockNotice("diamond", "core.pickaxe-unlock.diamond-seconds")
     };
 
     private GameState state = GameState.WAITING;
@@ -187,7 +187,7 @@ public final class GameManager {
     }
 
     private void requireRecoveryComplete() {
-        if (isRecovering()) throw new IllegalStateException("게임 복구가 완료되지 않았습니다. 서버 로그와 game-session.yml을 확인해주세요.");
+        if (isRecovering()) throw new IllegalStateException("Pemulihan game belum selesai. Cek log server dan game-session.yml.");
     }
 
     /** Coalesce changes made in the same server tick into one committed checkpoint. */
@@ -541,7 +541,7 @@ public final class GameManager {
 
     public void assign(Player player, GodTeam team) {
         if (!isTeamEnabled(team)) {
-            throw new IllegalStateException("비활성화된 팀에는 배정할 수 없습니다.");
+            throw new IllegalStateException("Tidak bisa ditempatkan ke tim yang dinonaktifkan.");
         }
         if (plugin.trainingDummies() != null && plugin.trainingDummies().isDummy(player)) {
             plugin.trainingDummies().setTeam(player, team);
@@ -551,7 +551,7 @@ public final class GameManager {
         teams.put(player.getUniqueId(), team);
         requestCheckpoint();
         refreshAllPlayerDisplays();
-        nmsAdapter.sendActionBar(player, teamColoredName(team) + " 팀에 배정되었습니다.");
+        nmsAdapter.sendActionBar(player, teamColoredName(team) + " – kamu ditempatkan di tim ini.");
     }
 
     public void changeTeam(Player player, GodTeam team) {
@@ -560,10 +560,10 @@ public final class GameManager {
             return;
         }
         if (!isTeamEnabled(team)) {
-            throw new IllegalStateException("비활성화된 팀에는 변경할 수 없습니다.");
+            throw new IllegalStateException("Tidak bisa pindah ke tim yang dinonaktifkan.");
         }
         if (state == GameState.RUNNING && eliminatedTeams.contains(team)) {
-            throw new IllegalStateException("탈락한 팀으로는 변경할 수 없습니다.");
+            throw new IllegalStateException("Tidak bisa pindah ke tim yang sudah tereliminasi.");
         }
         teams.put(player.getUniqueId(), team);
         requestCheckpoint();
@@ -575,7 +575,7 @@ public final class GameManager {
             }
         }
         refreshAllPlayerDisplays();
-        nmsAdapter.sendActionBar(player, teamColoredName(team) + " 팀으로 변경되었습니다.");
+        nmsAdapter.sendActionBar(player, teamColoredName(team) + " – kamu dipindahkan ke tim ini.");
     }
 
     public void leave(Player player) {
@@ -770,9 +770,9 @@ public final class GameManager {
 
     public void start() {
         requireRecoveryComplete();
-        if (stoppingCustomMode) throw new IllegalStateException("게임 모드 종료 처리 중입니다.");
+        if (stoppingCustomMode) throw new IllegalStateException("Mode game sedang dihentikan.");
         if (state == GameState.READY || state == GameState.RUNNING) {
-            throw new IllegalStateException("게임이 이미 시작 준비 중이거나 진행 중입니다.");
+            throw new IllegalStateException("Game sudah bersiap mulai atau sedang berjalan.");
         }
         GameMode customMode = plugin.api().configuredGameMode();
         if (customMode != null) {
@@ -787,7 +787,7 @@ public final class GameManager {
         int minPlayers = plugin.getConfig().getInt("game.min-players", 2);
         List<Player> participants = participants();
         if (participants.size() < minPlayers) {
-            throw new IllegalStateException("최소 " + minPlayers + "명 이상 팀에 배정되어야 합니다.");
+            throw new IllegalStateException("Minimal " + minPlayers + " pemain harus ditempatkan di tim.");
         }
         restoreTempleBlocks();
         validateStartSettings();
@@ -803,7 +803,7 @@ public final class GameManager {
         abilityManager.clear();
         setupScoreboard();
 
-        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GOLD + "게임 시작 준비를 시작합니다.");
+        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GOLD + "Persiapan game dimulai.");
         broadcastStartSettings();
         nextGameTipIndex = GameTips.broadcastOnStart(plugin);
 
@@ -814,15 +814,15 @@ public final class GameManager {
                 pendingSelection.put(player.getUniqueId(), rerollCount);
             }
             if (plugin.getConfig().getBoolean("game.ability-roll-message", true)) {
-                nmsAdapter.sendActionBar(player, ChatColor.GOLD + "능력 배정 · " + ability.name());
+                nmsAdapter.sendActionBar(player, ChatColor.GOLD + "Penetapan kemampuan · " + ability.name());
             }
         }
         refreshAllPlayerDisplays();
 
         if (!pendingSelection.isEmpty()) {
-            Bukkit.broadcastMessage(ChatColor.YELLOW + "능력 재추첨 기회가 주어졌습니다. "
-                + ChatColor.AQUA + "/gw yes" + ChatColor.WHITE + " 또는 " + ChatColor.RED + "/gw no"
-                + ChatColor.WHITE + " 로 능력을 확정해주세요.");
+            Bukkit.broadcastMessage(ChatColor.YELLOW + "Kamu punya kesempatan mengundi ulang kemampuan. "
+                + ChatColor.AQUA + "/gw yes" + ChatColor.WHITE + " atau " + ChatColor.RED + "/gw no"
+                + ChatColor.WHITE + " untuk mengonfirmasi kemampuanmu.");
         } else {
             abilitySelectionWaitEnded = true;
         }
@@ -833,10 +833,10 @@ public final class GameManager {
     public AbilityDefinition startTest(Player player, AbilityDefinition preferredAbility) {
         requireRecoveryComplete();
         if (player == null) {
-            throw new IllegalStateException("테스트할 플레이어를 찾을 수 없습니다.");
+            throw new IllegalStateException("Pemain untuk tes tidak ditemukan.");
         }
         if (state == GameState.READY || state == GameState.RUNNING) {
-            throw new IllegalStateException("게임 준비 또는 진행 중에는 테스트 모드를 시작할 수 없습니다. 먼저 /gw stop을 실행해주세요.");
+            throw new IllegalStateException("Mode tes tidak bisa dimulai saat game bersiap atau berjalan. Jalankan /gw stop dulu.");
         }
         ensureGameWorldResetComplete();
         prepareGameWorldSnapshot();
@@ -867,7 +867,7 @@ public final class GameManager {
         BukkitCompat.setSurvival(player);
         player.setHealth(player.getMaxHealth());
         player.setFoodLevel(20);
-        nmsAdapter.sendActionBar(player, ChatColor.GOLD + "능력 테스트 · " + ability.name());
+        nmsAdapter.sendActionBar(player, ChatColor.GOLD + "Tes kemampuan · " + ability.name());
         startGameTimerTask();
         startPickaxeUnlockNoticeTask();
         refreshAllPlayerDisplays();
@@ -883,10 +883,10 @@ public final class GameManager {
     private AbilityDefinition joinMidGame(Player player, GodTeam requestedTeam, boolean requireEnabled) {
         requireRecoveryComplete();
         if (state != GameState.RUNNING) {
-            throw new IllegalStateException("게임 진행 중에만 중간 참여를 사용할 수 있습니다.");
+            throw new IllegalStateException("Join di tengah game hanya bisa saat game berjalan.");
         }
         if (requireEnabled && !plugin.getConfig().getBoolean("game.allow-mid-join", true)) {
-            throw new IllegalStateException("현재 설정에서 중간 참여가 꺼져 있습니다.");
+            throw new IllegalStateException("Join di tengah game sedang dimatikan di pengaturan saat ini.");
         }
         GodTeam currentTeam = teamOf(player);
         boolean activeParticipant = currentTeam != null
@@ -894,12 +894,12 @@ public final class GameManager {
             && !eliminatedTeams.contains(currentTeam)
             && !isObserver(player);
         if (activeParticipant) {
-            throw new IllegalStateException("이미 게임에 참여 중입니다.");
+            throw new IllegalStateException("Kamu sudah ikut game.");
         }
 
         GodTeam team = requestedTeam == null ? smallestJoinableTeam() : requestedTeam;
         if (team == null || eliminatedTeams.contains(team)) {
-            throw new IllegalStateException("참여 가능한 팀이 없습니다.");
+            throw new IllegalStateException("Tidak ada tim yang bisa dimasuki.");
         }
 
         AbilityDefinition existingAbility = abilityManager.get(player);
@@ -913,26 +913,26 @@ public final class GameManager {
         } else {
             ability = existingAbility;
             abilityManager.prepare(player);
-            player.sendMessage(ChatColor.GREEN + "기존 능력을 유지한 채 중간 참여했습니다.");
+            player.sendMessage(ChatColor.GREEN + "Kamu join di tengah game dengan kemampuan lama.");
         }
         BukkitCompat.setSurvival(player);
         player.setHealth(player.getMaxHealth());
         player.setFoodLevel(20);
-        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "중간 참여 · " + ability.name());
+        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "Join di tengah game · " + ability.name());
         Bukkit.broadcastMessage(plugin.messages().prefix() + teamColoredName(team) + ChatColor.YELLOW
-            + " 팀에 " + player.getName() + " 님이 중간 참여했습니다.");
+            + " – pemain " + player.getName() + " join di tengah game.");
         refreshAllPlayerDisplays();
         return ability;
     }
 
     private AbilityDefinition joinEliminatedMidGame(Player player, GodTeam preferredTeam) {
         if (state != GameState.RUNNING) {
-            throw new IllegalStateException("게임 진행 중에만 중간 참여를 사용할 수 있습니다.");
+            throw new IllegalStateException("Join di tengah game hanya bisa saat game berjalan.");
         }
 
         GodTeam team = smallestJoinableTeam(preferredTeam);
         if (team == null || eliminatedTeams.contains(team)) {
-            throw new IllegalStateException("참여 가능한 팀이 없습니다.");
+            throw new IllegalStateException("Tidak ada tim yang bisa dimasuki.");
         }
 
         AbilityDefinition ability = abilityManager.get(player);
@@ -945,9 +945,9 @@ public final class GameManager {
             abilityManager.reapply(player);
         }
         BukkitCompat.setSurvival(player);
-        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "중간 참여 · " + ability.name());
+        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "Join di tengah game · " + ability.name());
         Bukkit.broadcastMessage(plugin.messages().prefix() + teamColoredName(team) + ChatColor.YELLOW
-            + " 팀에 " + player.getName() + " 님이 중간 참여했습니다.");
+            + " – pemain " + player.getName() + " join di tengah game.");
         refreshAllPlayerDisplays();
         return ability;
     }
@@ -976,7 +976,7 @@ public final class GameManager {
             state = previousState;
             pendingPlayerCleanup.clear();
             pendingPlayerCleanup.putAll(previousCleanup);
-            throw new IllegalStateException("종료 상태를 저장하지 못했습니다. 서버 로그와 디스크 공간을 확인해주세요.");
+            throw new IllegalStateException("Gagal menyimpan status akhir. Cek log server dan ruang disk.");
         }
         stopInProgress = true;
         if (plugin.trainingDummies() != null) plugin.trainingDummies().clear();
@@ -1037,7 +1037,7 @@ public final class GameManager {
         Integer current = kills.get(uuid);
         kills.put(uuid, current == null ? 1 : current + 1);
         requestCheckpoint();
-        nmsAdapter.sendActionBar(killer, ChatColor.GOLD + "킬 수: " + killsOf(killer));
+        nmsAdapter.sendActionBar(killer, ChatColor.GOLD + "Kill: " + killsOf(killer));
         refreshPlayerSidebar(killer);
     }
 
@@ -1095,7 +1095,7 @@ public final class GameManager {
                 joinEliminatedMidGame(player, breakerTeam);
                 return;
             } catch (IllegalStateException ex) {
-                player.sendMessage(ChatColor.RED + "자동 중간 참여 실패: " + ex.getMessage());
+                player.sendMessage(ChatColor.RED + "Gagal join otomatis di tengah game: " + ex.getMessage());
             }
         }
         setSpectator(player);
@@ -1121,7 +1121,7 @@ public final class GameManager {
     public void setSpectator(Player player) {
         abilityManager.deactivate(player);
         BukkitCompat.setSpectatorOrAdventure(player);
-        nmsAdapter.sendActionBar(player, ChatColor.GRAY + "관전 모드로 전환되었습니다.");
+        nmsAdapter.sendActionBar(player, ChatColor.GRAY + "Beralih ke mode observer.");
     }
 
     public void unsetSpectator(Player player) {
@@ -1129,7 +1129,7 @@ public final class GameManager {
         if (canUseAbility(player)) {
             abilityManager.reapply(player);
         }
-        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "관전 모드가 해제되었습니다.");
+        nmsAdapter.sendActionBar(player, ChatColor.GREEN + "Mode observer dinonaktifkan.");
     }
 
     public boolean toggleObserver(Player player) {
@@ -1170,7 +1170,7 @@ public final class GameManager {
             pendingSelection.remove(player.getUniqueId());
         }
         if (plugin.getConfig().getBoolean("game.ability-roll-message", true))
-            nmsAdapter.sendActionBar(player, ChatColor.GOLD + "능력 재추첨 · " + ability.name());
+            nmsAdapter.sendActionBar(player, ChatColor.GOLD + "Undi ulang kemampuan · " + ability.name());
         refreshPlayerDisplay(player);
         return ability;
     }
@@ -1212,7 +1212,7 @@ public final class GameManager {
         int countdown = Math.max(0, plugin.getConfig().getInt("game.skip-ready-countdown-seconds", 5));
         readySecondsRemaining = Math.min(readySecondsRemaining, countdown);
         Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GREEN
-            + "모든 플레이어가 능력을 확정했습니다. 확정 대기를 종료합니다.");
+            + "Semua pemain sudah mengonfirmasi kemampuan. Masa tunggu konfirmasi selesai.");
         refreshAllPlayerDisplays();
         if (readySecondsRemaining <= 0) {
             finishStart();
@@ -1223,10 +1223,10 @@ public final class GameManager {
     public void sendTeamChat(Player sender, String message) {
         GodTeam team = teamOf(sender);
         if (team == null) {
-            plugin.messages().send(sender, "&c팀에 소속되어 있지 않습니다.");
+            plugin.messages().send(sender, "&cKamu tidak punya tim.");
             return;
         }
-        String formatted = teamColor(team) + "[팀] " + sender.getName() + ": " + ChatColor.WHITE + message;
+        String formatted = teamColor(team) + "[Tim] " + sender.getName() + ": " + ChatColor.WHITE + message;
         for (Player player : BukkitCompat.onlinePlayers()) {
             if (team.equals(teamOf(player))) {
                 player.sendMessage(formatted);
@@ -1254,10 +1254,10 @@ public final class GameManager {
     }
 
     public String statusLine() {
-        return ChatColor.YELLOW + "상태: " + state
-            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "참가자: " + teams.size()
-            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "옵저버: " + observers.size()
-            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "탈락팀: " + eliminatedTeams.size()
+        return ChatColor.YELLOW + "Status: " + state
+            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "Peserta: " + teams.size()
+            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "Observer: " + observers.size()
+            + ChatColor.GRAY + " | " + ChatColor.YELLOW + "Tim tereliminasi: " + eliminatedTeams.size()
             + ChatColor.GRAY + " | " + ChatColor.YELLOW + plugin.versionSupport().minecraftVersion();
     }
 
@@ -1366,10 +1366,10 @@ public final class GameManager {
         }
         World world = Bukkit.getWorld(worldName);
         if (world == null) {
-            throw new IllegalStateException("게임 월드가 로드되어 있지 않습니다: " + worldName);
+            throw new IllegalStateException("World game belum dimuat: " + worldName);
         }
         if (isLobbyWorld(world)) {
-            throw new IllegalStateException("로비 월드는 게임 월드 자동 초기화 대상으로 사용할 수 없습니다.");
+            throw new IllegalStateException("World lobby tidak bisa dipakai sebagai target reset otomatis world game.");
         }
         String activeWorldName = world.getName();
         String snapshotName = "game-" + UUID.randomUUID();
@@ -1379,11 +1379,11 @@ public final class GameManager {
             activeGameWorldName = activeWorldName;
             activeGameWorldSnapshotName = snapshotName;
             activeGameWorldType = worldType;
-            if (!saveCheckpoint()) throw new IOException("게임 월드 스냅샷 정보를 저장하지 못했습니다.");
+            if (!saveCheckpoint()) throw new IOException("Gagal menyimpan info snapshot world game.");
             plugin.getLogger().info("Saved game world snapshot for '" + activeWorldName + "'.");
         } catch (IOException ex) {
             clearActiveGameWorldSnapshot();
-            throw new IllegalStateException("게임 월드 백업 생성 실패: " + ex.getMessage());
+            throw new IllegalStateException("Gagal membuat backup world game: " + ex.getMessage());
         }
     }
 
@@ -1427,7 +1427,7 @@ public final class GameManager {
 
     private void ensureGameWorldResetComplete() {
         if (gameWorldResetEnabled() && activeGameWorldName != null && activeGameWorldSnapshotName != null) {
-            throw new IllegalStateException("이전 게임 월드 초기화가 아직 완료되지 않았습니다. 플레이어를 게임 월드 밖으로 이동한 뒤 /gw stop을 다시 실행해주세요.");
+            throw new IllegalStateException("Reset world game sebelumnya belum selesai. Pindahkan pemain keluar dari world game, lalu jalankan /gw stop lagi.");
         }
     }
 
@@ -1720,42 +1720,42 @@ public final class GameManager {
         }
         if (objective == null) {
             objective = board.registerNewObjective(SIDEBAR_OBJECTIVE_NAME, "dummy");
-            objective.setDisplayName(ChatColor.GOLD + "신들의 전쟁");
+            objective.setDisplayName(ChatColor.GOLD + "Perang Dewa");
             objective.setDisplaySlot(DisplaySlot.SIDEBAR);
         }
         Map<String, Integer> lines = new LinkedHashMap<String, Integer>();
         AbilityDefinition ability = abilityManager.get(player);
         GodTeam team = teamOf(player);
         int score = 15;
-        setLine(lines, score--, ChatColor.YELLOW + "상태 " + ChatColor.WHITE + stateLabel());
-        setLine(lines, score--, ChatColor.YELLOW + "팀 " + (team == null ? ChatColor.GRAY + "미참가" : teamColoredName(team)));
-        setLine(lines, score--, ChatColor.YELLOW + "능력 " + ChatColor.WHITE + (ability == null ? "없음" : ability.name()));
+        setLine(lines, score--, ChatColor.YELLOW + "Status " + ChatColor.WHITE + stateLabel());
+        setLine(lines, score--, ChatColor.YELLOW + "Tim " + (team == null ? ChatColor.GRAY + "Belum ikut" : teamColoredName(team)));
+        setLine(lines, score--, ChatColor.YELLOW + "Kemampuan " + ChatColor.WHITE + (ability == null ? "tiada" : ability.name()));
         if (ability != null) {
-            setLine(lines, score--, ChatColor.YELLOW + "등급 " + ChatColor.WHITE + ability.grade().symbol());
+            setLine(lines, score--, ChatColor.YELLOW + "Tier " + ChatColor.WHITE + ability.grade().symbol());
         }
         if (hasSkill(ability == null ? null : ability.normalSkill())) {
-            setLine(lines, score--, ChatColor.AQUA + "일반 " + cooldownStatus(player, ability, 1));
+            setLine(lines, score--, ChatColor.AQUA + "umum " + cooldownStatus(player, ability, 1));
         }
         if (hasSkill(ability == null ? null : ability.advancedSkill())) {
-            setLine(lines, score--, ChatColor.RED + "고급 " + cooldownStatus(player, ability, 2));
+            setLine(lines, score--, ChatColor.RED + "Lanjutan " + cooldownStatus(player, ability, 2));
         }
         List<String> timers = abilityManager.activeTimerLines(player);
         if (!timers.isEmpty()) {
-            setLine(lines, score--, ChatColor.LIGHT_PURPLE + "타이머 " + timers.get(0));
+            setLine(lines, score--, ChatColor.LIGHT_PURPLE + "Timer " + timers.get(0));
         }
         if (timers.size() > 1) {
-            setLine(lines, score--, ChatColor.LIGHT_PURPLE + "타이머 " + timers.get(1));
+            setLine(lines, score--, ChatColor.LIGHT_PURPLE + "Timer " + timers.get(1));
         }
         long killtimeRemaining = killtimeRemainingSeconds();
         if (killtimeRemaining > 0L) {
-            String label = killtimeMode() == KilltimeMode.CORE_ONLY ? "코어보호 " : "공격금지 ";
+            String label = killtimeMode() == KilltimeMode.CORE_ONLY ? "Proteksi Core " : "Anti-serang ";
             setLine(lines, score--, ChatColor.RED + label + ChatColor.WHITE + formatClock(killtimeRemaining));
         }
-        setLine(lines, score--, ChatColor.YELLOW + "킬 " + ChatColor.WHITE + killsOf(player));
-        setLine(lines, score--, ChatColor.YELLOW + "도박 " + state(plugin.getConfig().getBoolean("gambling.enabled", true)));
+        setLine(lines, score--, ChatColor.YELLOW + "Kill " + ChatColor.WHITE + killsOf(player));
+        setLine(lines, score--, ChatColor.YELLOW + "Judi " + state(plugin.getConfig().getBoolean("gambling.enabled", true)));
         if (abilityManager.urfEnabled()) {
-            setLine(lines, score, ChatColor.YELLOW + "우르프 " + state(true)
-                + ChatColor.GRAY + " 감소 " + abilityManager.urfCooldownPercent() + "%");
+            setLine(lines, score, ChatColor.YELLOW + "URF " + state(true)
+                + ChatColor.GRAY + " turun " + abilityManager.urfCooldownPercent() + "%");
         }
         SidebarUpdater.update(objective, lines);
     }
@@ -1819,29 +1819,29 @@ public final class GameManager {
 
     public String teamColoredName(GodTeam team) {
         if (team == null) {
-            return ChatColor.GRAY + "미배정" + ChatColor.RESET;
+            return ChatColor.GRAY + "Belum ada tim" + ChatColor.RESET;
         }
         return teamColor(team) + teamDisplayName(team) + ChatColor.RESET;
     }
 
     public String playerColoredName(Player player) {
         if (player == null) {
-            return ChatColor.GRAY + "알 수 없음" + ChatColor.RESET;
+            return ChatColor.GRAY + "Tidak diketahui" + ChatColor.RESET;
         }
         return teamColor(teamOf(player)) + player.getName() + ChatColor.RESET;
     }
 
     private String stateLabel() {
         if (state == GameState.RUNNING) {
-            return "진행중";
+            return "Berjalan";
         }
         if (state == GameState.READY) {
-            return "준비중";
+            return "Persiapan";
         }
         if (state == GameState.ENDED) {
-            return "종료";
+            return "akhiri";
         }
-        return "대기";
+        return "Menunggu";
     }
 
     private String cooldownStatus(Player player, int slot) {
@@ -1850,9 +1850,9 @@ public final class GameManager {
     }
 
     private String cooldownStatus(Player player, AbilityDefinition ability, int slot) {
-        if (abilityManager.isSkillConsumed(player, slot)) return ChatColor.GRAY + "사용 완료 · 재사용 불가";
-        if (abilityManager.isAbilitySuppressed(player)) return ChatColor.RED + "봉인됨";
-        if (!canUseAbility(player)) return ChatColor.GRAY + "사용 불가";
+        if (abilityManager.isSkillConsumed(player, slot)) return ChatColor.GRAY + "Sudah dipakai · tak bisa dipakai lagi";
+        if (abilityManager.isAbilitySuppressed(player)) return ChatColor.RED + "Tersegel";
+        if (!canUseAbility(player)) return ChatColor.GRAY + "Tidak bisa dipakai";
         long millis = abilityManager.cooldownRemainingMillis(player, slot);
         if (millis <= 0L && ability != null) {
             long shared = abilityManager.cooldownRemainingMillis(player, 0);
@@ -1867,22 +1867,22 @@ public final class GameManager {
 
     private String cooldownText(long millis) {
         if (millis <= 0L) {
-            return ChatColor.DARK_AQUA + "사용 가능!";
+            return ChatColor.DARK_AQUA + "Siap dipakai!";
         }
         long seconds = (millis + 999L) / 1000L;
-        return ChatColor.WHITE + "" + (seconds / 60L) + "분 " + (seconds % 60L) + "초";
+        return ChatColor.WHITE + "" + (seconds / 60L) + " menit " + (seconds % 60L) + " detik";
     }
 
     private boolean hasCooldown(String cooldown) {
-        return cooldown != null && cooldown.trim().length() > 0 && !"없음".equals(cooldown.trim());
+        return cooldown != null && cooldown.trim().length() > 0 && !"tiada".equals(cooldown.trim());
     }
 
     private boolean hasSkill(String skill) {
-        return skill != null && skill.trim().length() > 0 && !"없음".equals(skill.trim());
+        return skill != null && skill.trim().length() > 0 && !"tiada".equals(skill.trim());
     }
 
     private String state(boolean enabled) {
-        return enabled ? ChatColor.GREEN + "켜짐" : ChatColor.RED + "꺼짐";
+        return enabled ? ChatColor.GREEN + "aktif" : ChatColor.RED + "mati";
     }
 
     private GodTeam smallestJoinableTeam() {
@@ -1926,16 +1926,16 @@ public final class GameManager {
     /** Read-only preparation summary; start() still performs final validation and backups. */
     public List<String> startChecklist() {
         List<String> lines = new ArrayList<String>();
-        lines.add("게임 상태: " + (state == GameState.RUNNING ? "진행 중" : state == GameState.READY ? "시작 준비 중" : "대기"));
+        lines.add("Status game: " + (state == GameState.RUNNING ? "Berjalan" : state == GameState.READY ? "Bersiap mulai" : "Menunggu"));
         if (plugin.api().configuredGameMode() != null) {
-            lines.add("애드온 모드의 시작 규칙을 따라요.");
-            lines.add("기본 팀전의 스폰·심장은 필요 없어요.");
+            lines.add("Mengikuti aturan mulai mode addon.");
+            lines.add("Spawn dan Jantung tim dasar tidak diperlukan.");
             return lines;
         }
         int required = plugin.getConfig().getInt("game.min-players", 2);
-        lines.add("참가자: " + participants().size() + " / 최소 " + required + "명");
+        lines.add("Peserta: " + participants().size() + " / minimal " + required + " orang");
         if (plugin.getConfig().getBoolean("game.auto-balance-teams", true) && teams.isEmpty()) {
-            lines.add("시작하면 접속 중인 플레이어를 팀에 나눠요.");
+            lines.add("Saat dimulai, pemain online dibagi ke tim.");
         }
         List<GodTeam> active = activeTeams();
         int spawnCount = 0, templeCount = 0;
@@ -1945,18 +1945,18 @@ public final class GameManager {
             if (spawn != null && spawn.toLocation() != null) spawnCount++;
             if (temple != null && temple.toLocation() != null) templeCount++;
         }
-        lines.add("스폰 준비: " + spawnCount + " / " + active.size() + "팀");
-        lines.add("심장 준비: " + templeCount + " / " + active.size() + "팀");
+        lines.add("Spawn siap: " + spawnCount + " / " + active.size() + "tim");
+        lines.add("Jantung siap: " + templeCount + " / " + active.size() + "tim");
         String worldName = configuredGameWorldName();
-        lines.add("게임 월드: " + (worldName == null ? "미지정 · 월드 메뉴에서 확인" : worldName
-            + (Bukkit.getWorld(worldName) == null ? " (로드 필요)" : " (로드됨)")));
+        lines.add("World game: " + (worldName == null ? "belum ditentukan · cek di menu world" : worldName
+            + (Bukkit.getWorld(worldName) == null ? " (perlu dimuat)" : " (sudah dimuat)")));
         if (gameWorldResetEnabled() && worldName != null && Bukkit.getWorld(worldName) != null
-            && isLobbyWorld(Bukkit.getWorld(worldName))) lines.add("확인 필요: 자동 초기화할 게임 월드와 로비가 같습니다.");
+            && isLobbyWorld(Bukkit.getWorld(worldName))) lines.add("Perlu dicek: world game untuk reset otomatis sama dengan lobby.");
         if ((state == GameState.WAITING || state == GameState.ENDED) && gameWorldResetEnabled()
             && activeGameWorldName != null && activeGameWorldSnapshotName != null)
-            lines.add("이전 월드 초기화가 남아 있습니다. 게임 종료로 정리하세요.");
+            lines.add("Reset world sebelumnya masih tersisa. Bereskan dengan mengakhiri game.");
         lines.addAll(duplicateTempleSettings());
-        lines.add("시작 버튼을 누르면 최종 확인과 백업을 해요.");
+        lines.add("Tombol mulai akan meminta konfirmasi akhir dan membuat backup.");
         return lines;
     }
 
@@ -1968,7 +1968,7 @@ public final class GameManager {
             Location location = temple == null ? null : temple.toLocation();
             if (location == null) continue;
             GodTeam previous = owners.put(location, team);
-            if (previous != null) duplicates.add(teamDisplayName(previous) + "/" + teamDisplayName(team) + " 팀 심장 위치 중복");
+            if (previous != null) duplicates.add(teamDisplayName(previous) + "/" + teamDisplayName(team) + " – lokasi Jantung sama");
         }
         return duplicates;
     }
@@ -1978,18 +1978,18 @@ public final class GameManager {
         for (GodTeam team : activeTeams()) {
             GameLocation spawn = spawns.get(team);
             if (spawn == null || spawn.toLocation() == null) {
-                missing.add(teamDisplayName(team) + " 팀 스폰");
+                missing.add(teamDisplayName(team) + " – spawn belum diatur");
             }
 
             TempleLocation temple = temples.get(team);
             Location templeLocation = temple == null ? null : temple.toLocation();
             if (templeLocation == null || templeLocation.getBlock().getType() != Material.DIAMOND_BLOCK) {
-                missing.add(teamDisplayName(team) + " 팀 다이아 심장");
+                missing.add(teamDisplayName(team) + " – Jantung Diamond belum diatur");
             }
         }
         if (!missing.isEmpty()) {
-            throw new IllegalStateException("시작 설정이 완료되지 않았습니다: " + joinLabels(missing)
-                + ". /gw settings 또는 /gw setspawn, /gw settemple로 먼저 설정해주세요.");
+            throw new IllegalStateException("Pengaturan awal belum lengkap: " + joinLabels(missing)
+                + ". Atur dulu lewat /gw settings atau /gw setspawn, /gw settemple.");
         }
     }
 
@@ -2051,14 +2051,14 @@ public final class GameManager {
             if (autoSkipSeconds > 0 && readyReminder >= autoSkipSeconds) {
                 int skipped = skipAbilitySelection(readySecondsRemaining);
                 Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.YELLOW
-                    + "능력 확정 대기를 자동으로 종료했습니다. 대상: " + skipped + "명");
+                    + "Masa tunggu konfirmasi kemampuan dihentikan otomatis. Jumlah: " + skipped + " orang");
             }
             refreshAllPlayerDisplays();
             return;
         }
         if (readySecondsRemaining == 5 || readySecondsRemaining == 4 || readySecondsRemaining == 3
             || readySecondsRemaining == 2 || readySecondsRemaining == 1 || readySecondsRemaining % 10 == 0) {
-            Bukkit.broadcastMessage(ChatColor.RED + "게임 시작 " + readySecondsRemaining + "초 전");
+            Bukkit.broadcastMessage(ChatColor.RED + "Game dimulai dalam " + readySecondsRemaining + " detik");
         }
         readySecondsRemaining--;
         if (readySecondsRemaining <= 0) {
@@ -2091,11 +2091,11 @@ public final class GameManager {
         int minimum = plugin.getConfig().getInt("game.min-players", 2);
         try {
             if (participants().size() < minimum) {
-                throw new IllegalStateException("최소 " + minimum + "명의 참가자가 필요합니다.");
+                throw new IllegalStateException("Minimal " + minimum + " peserta dibutuhkan.");
             }
             validateStartSettings();
         } catch (IllegalStateException ex) {
-            Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.RED + "게임 시작이 취소되었습니다: " + ex.getMessage());
+            Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.RED + "Mulai game dibatalkan: " + ex.getMessage());
             stop(false);
             return;
         }
@@ -2121,10 +2121,10 @@ public final class GameManager {
         refreshAllPlayerDisplays();
         Bukkit.broadcastMessage(plugin.messages().prefix() + plugin.messages().get("game-start"));
         if (killtimeDurationSeconds() > 0) {
-            String protection = killtimeMode() == KilltimeMode.CORE_ONLY ? "코어 파괴" : "유저 간 공격";
+            String protection = killtimeMode() == KilltimeMode.CORE_ONLY ? "penghancuran Core" : "serangan antar pemain";
             Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.AQUA
-                + "킬타임 " + protection + " 금지가 시작되었습니다. "
-                + ChatColor.YELLOW + formatSeconds(killtimeDurationSeconds()) + ChatColor.AQUA + " 동안 보호됩니다.");
+                + "Kill time: larangan " + protection + " dimulai. "
+                + ChatColor.YELLOW + formatSeconds(killtimeDurationSeconds()) + ChatColor.AQUA + " masa perlindungan.");
         }
         startWaterHealTask();
         startPickaxeUnlockNoticeTask();
@@ -2140,17 +2140,17 @@ public final class GameManager {
     }
 
     private void broadcastPendingSelection() {
-        Bukkit.broadcastMessage(ChatColor.DARK_AQUA + "능력을 확정하지 않은 플레이어 목록");
+        Bukkit.broadcastMessage(ChatColor.DARK_AQUA + "Pemain yang belum mengonfirmasi kemampuan");
         for (Map.Entry<UUID, Integer> entry : pendingSelection.entrySet()) {
             UUID uuid = entry.getKey();
             Player player = Bukkit.getPlayer(uuid);
             if (player != null) {
                 Bukkit.broadcastMessage(ChatColor.GOLD + "  " + player.getName()
-                    + ChatColor.GRAY + " (재추첨 " + entry.getValue() + "회 남음)");
+                    + ChatColor.GRAY + " (sisa undi ulang " + entry.getValue() + "x)");
             }
         }
-        Bukkit.broadcastMessage(ChatColor.WHITE + "능력을 확정하려면 " + ChatColor.AQUA + "/gw yes"
-            + ChatColor.WHITE + " 또는 " + ChatColor.RED + "/gw no" + ChatColor.WHITE + " 를 입력하세요.");
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Untuk mengonfirmasi kemampuan, ketik " + ChatColor.AQUA + "/gw yes"
+            + ChatColor.WHITE + " atau " + ChatColor.RED + "/gw no" + ChatColor.WHITE + ".");
         sendAdminPendingSkipTip();
     }
 
@@ -2165,27 +2165,27 @@ public final class GameManager {
     private void sendAdminPendingSkipTip() {
         for (Player player : BukkitCompat.onlinePlayers()) {
             if (player.hasPermission("newgodwar.admin")) {
-                player.sendMessage(ChatColor.GRAY + "관리자: " + ChatColor.YELLOW + "/gw skip [초]"
-                    + ChatColor.GRAY + " 로 남은 능력 확정 대기를 종료할 수 있습니다.");
+                player.sendMessage(ChatColor.GRAY + "Admin: " + ChatColor.YELLOW + "/gw skip [detik]"
+                    + ChatColor.GRAY + " untuk mengakhiri sisa waktu tunggu konfirmasi kemampuan.");
             }
         }
     }
 
     private void broadcastStartSettings() {
-        Bukkit.broadcastMessage(ChatColor.GREEN + "****** 서버 세팅상태 ******");
-        Bukkit.broadcastMessage(ChatColor.WHITE + "인벤토리 클리어 : " + state(plugin.getConfig().getBoolean("game.clear-inventory", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "기본 아이템 지급 : " + state(plugin.getConfig().getBoolean("game.give-skyblock-items", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "엔티티 삭제 : " + state(plugin.getConfig().getBoolean("game.remove-entities", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "침대 무시 : " + state(plugin.getConfig().getBoolean("game.ignore-bed", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "종료 후 능력 공개 : " + state(plugin.getConfig().getBoolean("game.reveal-abilities-on-end", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "킬타임 보스바 : " + state(gameTimerBossBarEnabled()));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "킬타임 보호 방식 : " + ChatColor.YELLOW + killtimeMode().displayName());
-        Bukkit.broadcastMessage(ChatColor.WHITE + "킬타임 보호 시간 : " + ChatColor.YELLOW + formatSeconds(killtimeDurationSeconds()));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "도박 : " + state(plugin.getConfig().getBoolean("gambling.enabled", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "코어 폭파 보호 : " + coreExplosionProtectionSummary());
-        Bukkit.broadcastMessage(ChatColor.WHITE + "코어 맨손 파괴 : " + state(plugin.getConfig().getBoolean("core.require-empty-hand", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "다이아 곡괭이 금지 : " + state(plugin.getConfig().getBoolean("core.forbid-diamond-pickaxe", true)));
-        Bukkit.broadcastMessage(ChatColor.WHITE + "곡괭이 시간 해제 : " + pickaxeUnlockSummary());
+        Bukkit.broadcastMessage(ChatColor.GREEN + "****** Status Pengaturan Server ******");
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Bersihkan inventory : " + state(plugin.getConfig().getBoolean("game.clear-inventory", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Beri item dasar : " + state(plugin.getConfig().getBoolean("game.give-skyblock-items", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Hapus entity : " + state(plugin.getConfig().getBoolean("game.remove-entities", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Abaikan bed : " + state(plugin.getConfig().getBoolean("game.ignore-bed", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Ungkap kemampuan setelah game : " + state(plugin.getConfig().getBoolean("game.reveal-abilities-on-end", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Bossbar kill time : " + state(gameTimerBossBarEnabled()));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Mode proteksi kill time : " + ChatColor.YELLOW + killtimeMode().displayName());
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Durasi proteksi kill time : " + ChatColor.YELLOW + formatSeconds(killtimeDurationSeconds()));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Judi : " + state(plugin.getConfig().getBoolean("gambling.enabled", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Proteksi ledakan Core : " + coreExplosionProtectionSummary());
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Hancurkan Core dengan tangan kosong : " + state(plugin.getConfig().getBoolean("core.require-empty-hand", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Larangan Diamond Pickaxe : " + state(plugin.getConfig().getBoolean("core.forbid-diamond-pickaxe", true)));
+        Bukkit.broadcastMessage(ChatColor.WHITE + "Waktu buka Pickaxe : " + pickaxeUnlockSummary());
         Bukkit.broadcastMessage(ChatColor.GREEN + "***************************");
     }
 
@@ -2198,24 +2198,24 @@ public final class GameManager {
             return state(true);
         }
         return state(true) + ChatColor.GRAY + " / " + ChatColor.YELLOW + formatSeconds(seconds)
-            + ChatColor.GRAY + " 후 폭파 허용";
+            + ChatColor.GRAY + " kemudian ledakan diizinkan";
     }
 
     private String pickaxeUnlockSummary() {
-        String summary = pickaxeUnlockLabel("나무", "core.pickaxe-unlock.wooden-seconds")
-            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("돌", "core.pickaxe-unlock.stone-seconds")
-            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("철", "core.pickaxe-unlock.iron-seconds")
-            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("다이아", "core.pickaxe-unlock.diamond-seconds");
+        String summary = pickaxeUnlockLabel("kayu", "core.pickaxe-unlock.wooden-seconds")
+            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("batu", "core.pickaxe-unlock.stone-seconds")
+            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("besi", "core.pickaxe-unlock.iron-seconds")
+            + ChatColor.GRAY + " / " + pickaxeUnlockLabel("diamond", "core.pickaxe-unlock.diamond-seconds");
         return summary;
     }
 
     private String pickaxeUnlockLabel(String name, String path) {
         int seconds = plugin.getConfig().getInt(path, -1);
         if (seconds < 0) {
-            return ChatColor.DARK_GRAY + name + " 꺼짐";
+            return ChatColor.DARK_GRAY + name + " nonaktif";
         }
         if (seconds == 0) {
-            return ChatColor.GREEN + name + " 즉시";
+            return ChatColor.GREEN + name + " langsung";
         }
         return ChatColor.YELLOW + name + " " + formatSeconds(seconds);
     }
@@ -2224,12 +2224,12 @@ public final class GameManager {
         int minutes = seconds / 60;
         int remain = seconds % 60;
         if (minutes <= 0) {
-            return remain + "초";
+            return remain + " detik";
         }
         if (remain == 0) {
-            return minutes + "분";
+            return minutes + "menit";
         }
-        return minutes + "분 " + remain + "초";
+        return minutes + " menit " + remain + " detik";
     }
 
     private String formatClock(long seconds) {
@@ -2253,7 +2253,7 @@ public final class GameManager {
 
         List<UUID> players = new ArrayList<UUID>(assignments.keySet());
         sortAbilityRevealPlayers(players);
-        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GOLD + "게임 종료 능력 공개");
+        Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GOLD + "Kemampuan Diungkap Setelah Game");
         for (UUID uuid : players) {
             AbilityDefinition ability = assignments.get(uuid);
             if (ability == null) {
@@ -2301,7 +2301,7 @@ public final class GameManager {
     }
 
     private String revealTeamName(GodTeam team) {
-        return team == null ? "미배정" : teamDisplayName(team);
+        return team == null ? "Belum ada tim" : teamDisplayName(team);
     }
 
     private void preparePlayerForGame(Player player) {
@@ -2360,7 +2360,7 @@ public final class GameManager {
         }
         if (location == null) {
             location = player.getWorld().getSpawnLocation();
-            player.sendMessage(ChatColor.RED + "팀 스폰지역이 설정되지 않아 기본 스폰지역으로 이동합니다.");
+            player.sendMessage(ChatColor.RED + "Spawn tim belum diatur, jadi kamu dipindahkan ke spawn default.");
         }
         player.teleport(location);
     }
@@ -2433,7 +2433,7 @@ public final class GameManager {
         Set<GodTeam> alive = aliveTeams();
         if (alive.isEmpty()) {
             Bukkit.broadcastMessage(plugin.messages().prefix() + plugin.messages().color(
-                plugin.getConfig().getString("messages.draw", "&e모든 팀의 심장이 파괴되어 무승부로 종료합니다.")));
+                plugin.getConfig().getString("messages.draw", "&eJantung semua tim hancur, game berakhir seri.")));
             stop(false);
             return;
         }
@@ -2443,7 +2443,7 @@ public final class GameManager {
             Bukkit.broadcastMessage(plugin.messages().prefix() + message);
             for (Player player : BukkitCompat.onlinePlayers()) {
                 if (winner.equals(teamOf(player))) {
-                    nmsAdapter.sendTitle(player, ChatColor.GOLD + "승리", teamColoredName(winner) + " 팀이 승리했습니다.", 10, 80, 20);
+                    nmsAdapter.sendTitle(player, ChatColor.GOLD + "Menang", teamColoredName(winner) + " menang.", 10, 80, 20);
                     BukkitCompat.playLevelUp(player);
                 }
             }
@@ -2507,7 +2507,7 @@ public final class GameManager {
     }
 
     private String timerBarTitle() {
-        String label = killtimeMode() == KilltimeMode.CORE_ONLY ? "킬타임 코어 파괴 금지 " : "킬타임 유저 공격 금지 ";
+        String label = killtimeMode() == KilltimeMode.CORE_ONLY ? "Kill time – larangan hancurkan Core " : "Kill time – larangan serang pemain ";
         return ChatColor.RED + label + ChatColor.WHITE + formatClock(killtimeRemainingSeconds());
     }
 
@@ -2537,9 +2537,9 @@ public final class GameManager {
             return;
         }
         killtimeEndAnnounced = true;
-        String action = killtimeMode() == KilltimeMode.CORE_ONLY ? "이제 코어를 파괴할 수 있습니다." : "이제 유저 간 공격이 가능합니다.";
+        String action = killtimeMode() == KilltimeMode.CORE_ONLY ? "Sekarang Core bisa dihancurkan." : "Sekarang pemain bisa saling serang.";
         Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.GREEN
-            + "킬타임이 종료되었습니다. " + action);
+            + "Kill time berakhir. " + action);
     }
 
     private void syncGameTimerBarPlayers() {
@@ -2642,9 +2642,9 @@ public final class GameManager {
     }
 
     private void announceCoreExplosionUnlocked() {
-        String title = ChatColor.RED + "코어 폭파 허용";
+        String title = ChatColor.RED + "Ledakan Core Diizinkan";
         Bukkit.broadcastMessage(plugin.messages().prefix() + title + ChatColor.WHITE
-            + " - 이제 폭발로 코어를 파괴할 수 있습니다.");
+            + " - Sekarang Core bisa dihancurkan dengan ledakan.");
         for (Player player : BukkitCompat.onlinePlayers()) {
             nmsAdapter.sendActionBar(player, title);
             BukkitCompat.playLevelUp(player);
@@ -2652,9 +2652,9 @@ public final class GameManager {
     }
 
     private void announcePickaxeUnlocked(PickaxeUnlockNotice notice) {
-        String title = ChatColor.GREEN + notice.name + " 곡괭이 해제";
+        String title = ChatColor.GREEN + notice.name + " Pickaxe dibuka";
         Bukkit.broadcastMessage(plugin.messages().prefix() + title + ChatColor.WHITE
-            + " - 이제 코어 파괴에 사용할 수 있습니다.");
+            + " - Sekarang bisa dipakai untuk menghancurkan Core.");
         for (Player player : BukkitCompat.onlinePlayers()) {
             nmsAdapter.sendActionBar(player, title);
             BukkitCompat.playLevelUp(player);

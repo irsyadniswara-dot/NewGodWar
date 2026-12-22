@@ -20,20 +20,20 @@ public final class TeamChatCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return true;
         }
         if (args.length == 0) {
             Player player = (Player) sender;
             if (gameManager.teamOf(player) == null) {
-                plugin.messages().send(sender, "&c팀에 소속되어 있지 않습니다.");
+                plugin.messages().send(sender, "&cKamu tidak punya tim.");
                 return true;
             }
             boolean enabled = gameManager.toggleTeamChatMode(player);
             if (enabled) {
-                plugin.messages().send(sender, "&b팀 채팅 모드가 켜졌습니다. 이제 일반 채팅이 팀챗으로 전송됩니다.");
+                plugin.messages().send(sender, "&bMode chat tim aktif. Chat biasa sekarang dikirim ke chat tim.");
             } else {
-                plugin.messages().send(sender, "&e팀 채팅 모드가 꺼졌습니다.");
+                plugin.messages().send(sender, "&eMode chat tim dimatikan.");
             }
             return true;
         }

@@ -32,7 +32,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class GamblingGui implements Listener, CommandExecutor {
 
-    private static final String REWARDS_TITLE = ChatColor.DARK_GRAY + "보상과 확률";
+    private static final String REWARDS_TITLE = ChatColor.DARK_GRAY + "Hadiah dan Peluang";
     private static final int PREVIOUS_SLOT = 45, NEXT_SLOT = 53, GALLERY_CLOSE_SLOT = 51;
     private static final int[] REWARD_SLOTS = {
         10, 11, 12, 13, 14, 15, 16,
@@ -49,7 +49,7 @@ public final class GamblingGui implements Listener, CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            plugin.messages().send(sender, "&c플레이어만 사용할 수 있습니다.");
+            plugin.messages().send(sender, "&cHanya pemain yang bisa menggunakan ini.");
             return true;
         }
         open((Player) sender);
@@ -58,7 +58,7 @@ public final class GamblingGui implements Listener, CommandExecutor {
 
     public void open(Player player) {
         if (!plugin.getConfig().getBoolean("gambling.enabled", true)) {
-            player.sendMessage(ChatColor.RED + "지금은 보상 뽑기가 꺼져 있어요.");
+            player.sendMessage(ChatColor.RED + "Undi hadiah sedang dimatikan.");
             return;
         }
         show(player, new ViewState());
@@ -83,20 +83,20 @@ public final class GamblingGui implements Listener, CommandExecutor {
         int cost = gambleCost();
         boolean affordable = balance >= cost;
         inventory.setItem(10, GuiTheme.icon(item("COBBLESTONE", "COBBLESTONE",
-            ChatColor.WHITE + "조약돌 " + balance + "개",
-            ChatColor.GRAY + "1회 " + cost + "개 · " + (balance / cost) + "회 가능"), GuiIcon.COIN));
+            ChatColor.WHITE + "Cobblestone " + balance + " buah",
+            ChatColor.GRAY + "1x " + cost + " buah · " + (balance / cost) + "x bisa"), GuiIcon.COIN));
         ItemStack draw = GuiTheme.icon(item(affordable ? "GOLD_INGOT" : "BARRIER",
             affordable ? "GOLD_INGOT" : "BARRIER",
-            (affordable ? ChatColor.GOLD : ChatColor.RED) + "1회 뽑기 · " + cost + " 조약돌",
-            affordable ? ChatColor.GRAY + "클릭하면 한 번 뽑아요."
-                : ChatColor.GRAY + "조약돌 " + (cost - balance) + "개가 더 필요해요."),
+            (affordable ? ChatColor.GOLD : ChatColor.RED) + "Undi 1x · " + cost + " Cobblestone",
+            affordable ? ChatColor.GRAY + "Klik untuk undi sekali."
+                : ChatColor.GRAY + "Cobblestone " + (cost - balance) + " buah lagi dibutuhkan."),
             affordable ? GuiIcon.GAMBLING : GuiIcon.CANCEL);
         for (int slot = 0; slot < GamblingLayout.SIZE; slot++) {
             if (GamblingLayout.draw(slot)) inventory.setItem(slot, draw.clone());
         }
         inventory.setItem(16, resultItem(state));
         inventory.setItem(GamblingLayout.REWARDS, GuiTheme.icon(item("CHEST", "CHEST",
-            ChatColor.AQUA + "보상과 확률 보기", ChatColor.GRAY + "비용 없이 목록을 확인해요."), GuiIcon.REWARDS));
+            ChatColor.AQUA + "Lihat Hadiah dan Peluang", ChatColor.GRAY + "Cek daftar tanpa biaya."), GuiIcon.REWARDS));
         inventory.setItem(GamblingLayout.CLOSE, GuiTheme.close());
         GuiTheme.painted(player, inventory, plugin, 12, 13, 14, 21, 22, 23,
             GamblingLayout.REWARDS, GamblingLayout.CLOSE);
@@ -113,27 +113,27 @@ public final class GamblingGui implements Listener, CommandExecutor {
             if (index >= rewards.size()) break;
             inventory.setItem(REWARD_SLOTS[i], rewardPreview(rewards.get(index), total));
         }
-        inventory.setItem(40, item("PAPER", "PAPER", ChatColor.WHITE + "보상 " + (state.page + 1) + " / " + pages,
-            ChatColor.GRAY + "총 " + rewards.size() + "종 · 수량과 확률을 확인하세요."));
+        inventory.setItem(40, item("PAPER", "PAPER", ChatColor.WHITE + "Hadiah " + (state.page + 1) + " / " + pages,
+            ChatColor.GRAY + "Total " + rewards.size() + " jenis · cek jumlah dan peluangnya."));
         inventory.setItem(GamblingLayout.GALLERY_BACK, GuiTheme.icon(item("ARROW", "ARROW",
-            ChatColor.AQUA + "뽑기로 돌아가기"), GuiIcon.BACK));
+            ChatColor.AQUA + "Kembali ke Undi"), GuiIcon.BACK));
         inventory.setItem(GALLERY_CLOSE_SLOT, GuiTheme.close());
         if (state.page > 0) inventory.setItem(PREVIOUS_SLOT, GuiTheme.icon(item("ARROW", "ARROW",
-            ChatColor.WHITE + "이전 보상"), GuiIcon.PREVIOUS));
+            ChatColor.WHITE + "Hadiah Sebelumnya"), GuiIcon.PREVIOUS));
         if (state.page + 1 < pages) inventory.setItem(NEXT_SLOT, GuiTheme.icon(item("ARROW", "ARROW",
-            ChatColor.WHITE + "다음 보상"), GuiIcon.NEXT));
+            ChatColor.WHITE + "Hadiah Berikutnya"), GuiIcon.NEXT));
         GuiTheme.painted(player, inventory, plugin, GamblingLayout.GALLERY_BACK, GALLERY_CLOSE_SLOT);
     }
 
     private ItemStack resultItem(ViewState state) {
         if (state.lastReward == null) return GuiTheme.icon(item("CHEST", "CHEST",
-            ChatColor.GRAY + "아직 뽑지 않았어요"), GuiIcon.REWARDS);
+            ChatColor.GRAY + "Belum diundi"), GuiIcon.REWARDS);
         Reward reward = state.lastReward;
         ItemStack result = reward.item == null ? new ItemStack(Material.PAPER) : reward.item.clone();
         result.setAmount(Math.max(1, Math.min(result.getMaxStackSize(), result.getAmount())));
         ItemMeta meta = result.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.GREEN + "받은 보상");
+            meta.setDisplayName(ChatColor.GREEN + "hadiah diterima");
             meta.setLore(GuiText.wrap(reward.messages));
             result.setItemMeta(meta);
         }
@@ -145,10 +145,10 @@ public final class GamblingGui implements Listener, CommandExecutor {
         preview.setAmount(Math.max(1, Math.min(preview.getMaxStackSize(), preview.getAmount())));
         ItemMeta meta = preview.getItemMeta();
         if (meta != null) {
-            if (reward.item == null) meta.setDisplayName(ChatColor.WHITE + "아이템 없음");
+            if (reward.item == null) meta.setDisplayName(ChatColor.WHITE + "Tanpa item");
             meta.setLore(GuiText.wrap(Arrays.asList(
-                ChatColor.GRAY + "수량  " + ChatColor.WHITE + (reward.item == null ? "없음" : reward.item.getAmount() + "개"),
-                ChatColor.GRAY + "확률  " + ChatColor.AQUA + chanceText(reward.chance, total))));
+                ChatColor.GRAY + "Jumlah  " + ChatColor.WHITE + (reward.item == null ? "tiada" : reward.item.getAmount() + " buah"),
+                ChatColor.GRAY + "Peluang  " + ChatColor.AQUA + chanceText(reward.chance, total))));
             preview.setItemMeta(meta);
         }
         return preview;
@@ -162,8 +162,8 @@ public final class GamblingGui implements Listener, CommandExecutor {
 
     private String chanceText(int weight, long total) {
         double percentage = weight * 100.0 / total;
-        if (percentage < 0.01) return "0.01% 미만";
-        if (weight < total && percentage > 99.99) return "99.99% 초과";
+        if (percentage < 0.01) return "Di bawah 0.01%";
+        if (weight < total && percentage > 99.99) return "Di atas 99.99%";
         return String.format(Locale.ROOT, "%.2f%%", percentage);
     }
 
@@ -217,11 +217,11 @@ public final class GamblingGui implements Listener, CommandExecutor {
 
     private void gamble(Player player, ViewState state) {
         if (!plugin.getConfig().getBoolean("gambling.enabled", true)) {
-            player.sendMessage(ChatColor.RED + "지금은 보상 뽑기가 꺼져 있어요."); return;
+            player.sendMessage(ChatColor.RED + "Undi hadiah sedang dimatikan."); return;
         }
         int cost = gambleCost();
         if (!InventoryItems.take(player.getInventory(), Material.COBBLESTONE, cost)) {
-            player.sendMessage(ChatColor.RED + "조약돌이 부족해요. 1회 비용은 " + cost + "개예요.");
+            player.sendMessage(ChatColor.RED + "Cobblestone tidak cukup. Biaya sekali undi: " + cost + " buah.");
             show(player, state); return;
         }
         Reward reward = chooseReward();
@@ -297,12 +297,12 @@ public final class GamblingGui implements Listener, CommandExecutor {
 
     private List<Reward> defaultRewards() {
         List<Reward> rewards = new ArrayList<Reward>();
-        rewards.add(new Reward(5, new ItemStack(Material.DIAMOND, 3), one(ChatColor.AQUA + "다이아몬드 3개 당첨!")));
-        rewards.add(new Reward(15, new ItemStack(material("OAK_LOG", "LOG"), 3), one(ChatColor.GOLD + "원목 3개 당첨!")));
-        rewards.add(new Reward(15, new ItemStack(Material.BLAZE_ROD, 1), one(ChatColor.GOLD + "블레이즈 막대기 1개를 받았어요.")));
-        rewards.add(new Reward(45, new ItemStack(Material.IRON_INGOT, 3), one("철괴 3개를 받았어요.")));
-        rewards.add(new Reward(19, new ItemStack(Material.IRON_INGOT, 4), one("철괴 4개를 받았어요.")));
-        rewards.add(new Reward(1, new ItemStack(Material.DIAMOND, 22), one(ChatColor.AQUA + "대박! 다이아몬드 22개 당첨!")));
+        rewards.add(new Reward(5, new ItemStack(Material.DIAMOND, 3), one(ChatColor.AQUA + "Dapat 3 Diamond!")));
+        rewards.add(new Reward(15, new ItemStack(material("OAK_LOG", "LOG"), 3), one(ChatColor.GOLD + "Dapat 3 Oak Log!")));
+        rewards.add(new Reward(15, new ItemStack(Material.BLAZE_ROD, 1), one(ChatColor.GOLD + "Kamu dapat 1 Blaze Rod.")));
+        rewards.add(new Reward(45, new ItemStack(Material.IRON_INGOT, 3), one("Kamu dapat 3 Iron Ingot.")));
+        rewards.add(new Reward(19, new ItemStack(Material.IRON_INGOT, 4), one("Kamu dapat 4 Iron Ingot.")));
+        rewards.add(new Reward(1, new ItemStack(Material.DIAMOND, 22), one(ChatColor.AQUA + "Jackpot! Dapat 22 Diamond!")));
         return rewards;
     }
 

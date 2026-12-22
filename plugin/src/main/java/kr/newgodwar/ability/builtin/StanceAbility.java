@@ -19,13 +19,13 @@ import org.bukkit.util.Vector;
 import java.util.List;
 @AbilityInfo(
     id = "stance",
-    name = "스탠스",
-    description = "다른 플레이어의 공격에 밀려나지 않습니다.",
-    normalSkill = "없음",
+    name = "Stance",
+    description = "Tidak terdorong oleh serangan pemain lain.",
+    normalSkill = "tiada",
     normalStoneCost = 0,
-    advancedSkill = "없음",
+    advancedSkill = "tiada",
     advancedStoneCost = 0,
-    passiveSkill = "근접·투사체 공격을 받아도 넉백 없이 피해만 받습니다.",
+    passiveSkill = "Meski terkena serangan jarak dekat atau proyektil, kamu hanya menerima damage tanpa knockback.",
     grade = AbilityGrade.B
 )
 final class StanceAbility extends BaseAbility {
@@ -46,7 +46,7 @@ final class StanceAbility extends BaseAbility {
         }
         double damage = event.getDamage();
         event.setCancelled(true);
-        feedback.passive(context, "부동의 자세");
+        feedback.passive(context, "Pendirian Teguh");
         context.plugin().abilities().rememberDamageSource(context.player(), opponent);
         applyingStanceDamage = true;
         try {

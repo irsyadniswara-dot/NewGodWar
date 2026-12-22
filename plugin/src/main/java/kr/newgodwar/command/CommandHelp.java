@@ -20,7 +20,7 @@ final class CommandHelp {
     static void show(CommandSender sender, String[] terms) {
         Query query = Query.parse(terms);
         if (query == null) {
-            sender.sendMessage("§c페이지는 1 이상의 숫자입니다. 예: /gw help ability 2");
+            sender.sendMessage("§cHalaman harus berupa angka 1 atau lebih. Contoh: /gw help ability 2");
             return;
         }
         boolean admin = sender.hasPermission("newgodwar.admin");
@@ -28,8 +28,8 @@ final class CommandHelp {
         String topic = query.text.isEmpty() ? "all" : query.text;
         List<Row> rows = rows(topic, admin);
         if (rows.isEmpty()) {
-            sender.sendMessage("§e사용할 수 있는 명령 중 검색 결과가 없습니다: §f" + topic);
-            HelpChat.send(sender, "§e[기본 명령 보기] §7/gw", "/gw", "자주 쓰는 명령어로 돌아가기", true);
+            sender.sendMessage("§eTidak ada hasil pencarian di antara perintah yang tersedia: §f" + topic);
+            HelpChat.send(sender, "§e[Lihat perintah dasar] §7/gw", "/gw", "Kembali ke perintah yang sering dipakai", true);
             return;
         }
         render(sender, title(topic), rows, query.page, "/gw help " + topic);
@@ -37,27 +37,27 @@ final class CommandHelp {
 
     static void group(CommandSender sender, CommandTree.Group group, String path, String[] pageArguments) {
         boolean admin = sender.hasPermission("newgodwar.admin");
-        if (!group.visible(admin)) { sender.sendMessage("§c관리자 권한이 필요합니다."); return; }
+        if (!group.visible(admin)) { sender.sendMessage("§cKamu butuh izin admin."); return; }
         Query query = Query.parse(pageArguments);
         if (query == null || !query.text.isEmpty()) {
-            sender.sendMessage("§c사용법: /gw " + path + " help [페이지]");
+            sender.sendMessage("§cPenggunaan: /gw " + path + " help [halaman]");
             return;
         }
         render(sender, group.title, groupRows(group, path, admin), query.page, "/gw " + path + " help");
     }
 
     static void gui(CommandSender sender, String[] pageArguments) {
-        if (!sender.hasPermission("newgodwar.admin")) { sender.sendMessage("§c관리자 권한이 필요합니다."); return; }
+        if (!sender.hasPermission("newgodwar.admin")) { sender.sendMessage("§cKamu butuh izin admin."); return; }
         Query query = Query.parse(pageArguments);
-        if (query == null || !query.text.isEmpty()) { sender.sendMessage("§c사용법: /gw gui help [페이지]"); return; }
-        render(sender, "설정 화면 바로가기", guiRows(), query.page, "/gw gui help");
+        if (query == null || !query.text.isEmpty()) { sender.sendMessage("§cPenggunaan: /gw gui help [halaman]"); return; }
+        render(sender, "pintasan-layar-setelan", guiRows(), query.page, "/gw gui help");
     }
 
     static List<String> complete(String[] terms, boolean admin) {
         List<String> values = new ArrayList<String>();
         if (terms.length <= 1) {
             values.addAll(CommandCatalog.helpTopics(admin));
-            if (admin) values.addAll(Arrays.asList("gui", "화면"));
+            if (admin) values.addAll(Arrays.asList("gui", "layar"));
             for (CommandCatalog.Entry entry : CommandCatalog.helpEntries(admin, "")) values.add(CommandTree.preferredPath(entry.name));
             for (int page = 1; page <= pages(rows("all", admin).size()); page++) values.add(String.valueOf(page));
         } else {
@@ -79,13 +79,13 @@ final class CommandHelp {
     }
 
     private static void overview(CommandSender sender, boolean admin) {
-        HelpChat.header(sender, admin ? "관리자 명령어" : "유저 명령어", 1, 1, -1);
+        HelpChat.header(sender, admin ? "Perintah admin" : "perintah-pemain", 1, 1, -1);
         List<Row> playerRows = playerRows();
         if (admin) {
-            HelpChat.section(sender, "기본 플레이", false);
+            HelpChat.section(sender, "permainan-dasar", false);
             for (int index : new int[] {0, 1, 2}) quick(sender, playerRows.get(index));
-            HelpChat.section(sender, "관리자 전용 · 게임 운영", true);
-            quick(sender, quickRow("settings", "/gw gui", "[화면]"));
+            HelpChat.section(sender, "khusus-admin·operasional-game", true);
+            quick(sender, quickRow("settings", "/gw gui", "[layar]"));
             quick(sender, quickRow("autoteam", "/gw autoteam", ""));
             quick(sender, quickRow("start", "/gw start", ""));
             quick(sender, quickRow("stop", "/gw stop", ""));
@@ -93,45 +93,45 @@ final class CommandHelp {
             for (int index : new int[] {0, 1, 2, 5, 7}) quick(sender, playerRows.get(index));
         }
         if (admin) {
-            HelpChat.topics(sender, "유저 명령", "player", "게임", "game", "설정 화면", "gui");
+            HelpChat.topics(sender, "perintah-pemain", "player", "game", "game", "Layar setelan", "gui");
         } else {
-            HelpChat.topics(sender, "능력", "ability", "팀", "team", "게임", "game");
+            HelpChat.topics(sender, "kemampuan", "ability", "tim", "team", "game", "game");
         }
-        HelpChat.topics(sender, "전체", "all", "간편 명령", "shortcuts");
-        sender.sendMessage("§7 더 찾으려면 §f/gw help <검색어>");
+        HelpChat.topics(sender, "semua", "all", "Perintah pintasan", "shortcuts");
+        sender.sendMessage("§7 Untuk mencari lebih banyak: §f/gw help <kata kunci>");
         sender.sendMessage(sender instanceof Player
-            ? "§8 명령을 클릭하면 입력창에 들어가요. <필수> [선택]"
-            : "§8 <필수> [선택]");
+            ? "§8 Klik perintah untuk memasukkannya ke kolom chat. <wajib> [opsional]"
+            : "§8 <wajib> [opsional]");
     }
 
     static void unknown(CommandSender sender, String token) {
         boolean admin = sender.hasPermission("newgodwar.admin");
-        sender.sendMessage("§c알 수 없는 명령어입니다: §f/gw " + token);
+        sender.sendMessage("§cPerintah tidak dikenal: §f/gw " + token);
         List<String> suggestions = CommandCatalog.suggest(token, admin);
         if (suggestions.isEmpty()) {
-            HelpChat.section(sender, "자주 쓰는 명령어", false);
-            quick(sender, quickRow("ability", "/a", "[플레이어]"));
+            HelpChat.section(sender, "Perintah yang sering dipakai", false);
+            quick(sender, quickRow("ability", "/a", "[pemain]"));
             quick(sender, quickRow("status", "/gw status", ""));
-            if (admin) quick(sender, quickRow("settings", "/gw gui", "[화면]"));
+            if (admin) quick(sender, quickRow("settings", "/gw gui", "[layar]"));
         } else {
-            HelpChat.section(sender, "입력하려던 명령어", false);
+            HelpChat.section(sender, "Perintah yang ingin kamu ketik", false);
             for (String name : suggestions) {
                 CommandCatalog.Entry entry = CommandCatalog.find(name);
                 quick(sender, quickRow(name, "/gw " + name, entry.arguments));
             }
         }
-        HelpChat.send(sender, "§e[기본 명령 전체 보기] §7/gw", "/gw", "권한에 맞는 기본 명령어 보기", true);
+        HelpChat.send(sender, "§e[Lihat semua perintah dasar] §7/gw", "/gw", "Lihat perintah dasar sesuai izinmu", true);
     }
 
     private static List<Row> playerRows() {
         List<Row> rows = new ArrayList<Row>();
-        rows.add(quickRow("ability", "/a", "[플레이어]"));
+        rows.add(quickRow("ability", "/a", "[pemain]"));
         rows.add(quickRow("yes", "/gw yes", ""));
         rows.add(quickRow("no", "/gw no", ""));
-        rows.add(quickRow("abilities", "/gw abilities", "[검색어]"));
-        rows.add(quickRow("target", "/x", "<플레이어>"));
-        rows.add(new Row("/tc [메시지]", "팀 채팅 · 메시지 없이 입력하면 켜기/끄기", "/tc", false, "/teamchat, /팀채팅"));
-        rows.add(quickRow("info", "/gw info", "[팀]"));
+        rows.add(quickRow("abilities", "/gw abilities", "[kata kunci]"));
+        rows.add(quickRow("target", "/x", "<pemain>"));
+        rows.add(new Row("/tc[pesan]", "Chat tim · tanpa pesan untuk menyalakan/mematikan", "/tc", false, "/teamchat, /timchat"));
+        rows.add(quickRow("info", "/gw info", "[tim]"));
         rows.add(quickRow("status", "/gw status", ""));
         rows.add(quickRow("tips", "/gw tips", ""));
         rows.add(quickRow("gamble", "/gw gamble", ""));
@@ -155,11 +155,11 @@ final class CommandHelp {
 
     private static List<Row> rows(String topic, boolean admin) {
         String lower = topic.toLowerCase(Locale.ROOT);
-        if (lower.equals("player") || lower.equals("유저")) return playerRows();
-        if (lower.equals("gui") || lower.equals("화면") || lower.equals("메뉴")) return admin ? guiRows() : new ArrayList<Row>();
-        if (lower.equals("world") || lower.equals("월드") || lower.equals("worlds")) return admin ? worldRows() : new ArrayList<Row>();
-        if (lower.equals("map") || lower.equals("맵") || lower.equals("maps") || lower.equals("지도")) return admin ? mapRows() : new ArrayList<Row>();
-        String treeTopic = lower.equals("admin") || lower.equals("관리") ? "server" : lower;
+        if (lower.equals("player") || (lower.equals("\uc720\uc800") || lower.equals("pemain"))) return playerRows();
+        if (lower.equals("gui") || (lower.equals("\ud654\uba74") || lower.equals("layar")) || (lower.equals("\uba54\ub274") || lower.equals("menu"))) return admin ? guiRows() : new ArrayList<Row>();
+        if (lower.equals("world") || (lower.equals("\uc6d4\ub4dc") || lower.equals("world")) || lower.equals("worlds")) return admin ? worldRows() : new ArrayList<Row>();
+        if (lower.equals("map") || (lower.equals("\ub9f5") || lower.equals("map")) || lower.equals("maps") || (lower.equals("\uc9c0\ub3c4") || lower.equals("peta"))) return admin ? mapRows() : new ArrayList<Row>();
+        String treeTopic = lower.equals("admin") || (lower.equals("\uad00\ub9ac") || lower.equals("admin")) ? "server" : lower;
         String[] path = (treeTopic + " help").split(" ");
         CommandTree.Result route = CommandTree.resolve(path);
         if (route.help != null && route.help.visible(admin) && route.path.split(" ").length == path.length - 1) {
@@ -172,20 +172,20 @@ final class CommandHelp {
             String shortcut = entry.shortcut == null ? "/gw " + entry.name : "/" + entry.shortcut;
             if (CommandCatalog.isShortcuts(lower)) usage = shortcut + (entry.arguments.isEmpty() ? "" : " " + entry.arguments);
             result.add(new Row(usage, entry.description, CommandCatalog.isShortcuts(lower) ? shortcut : "/gw " + preferred, entry.admin,
-                "간편: " + shortcut + "\n별칭: " + String.join(", ", entry.aliases)));
+                "Pintasan: " + shortcut + "\nAlias: " + String.join(", ", entry.aliases)));
         }
-        if (admin && (lower.equals("all") || lower.equals("전체") || !CommandCatalog.helpTopics(true).contains(lower))) {
+        if (admin && (lower.equals("all") || (lower.equals("\uc804\uccb4") || lower.equals("semua")) || !CommandCatalog.helpTopics(true).contains(lower))) {
             List<Row> reference = new ArrayList<Row>(worldRows());
             reference.addAll(mapRows());
             reference.addAll(guiRows());
             for (Row row : reference) {
-                if (lower.equals("all") || lower.equals("전체") || row.matches(lower)) result.add(row);
+                if (lower.equals("all") || (lower.equals("\uc804\uccb4") || lower.equals("semua")) || row.matches(lower)) result.add(row);
             }
         }
-        if (CommandCatalog.isShortcuts(lower) || lower.equals("all") || lower.equals("전체") || lower.equals("general") || lower.equals("기본")) {
-            result.add(new Row("/a [player]", "내 능력 / 같은 팀 능력 확인", "/a", false, "/a help로 능력 명령 전체 보기"));
-            result.add(new Row("/tc [message]", "팀 채팅 전송 · 생략하면 모드 전환", "/tc", false, "/teamchat, /팀채팅"));
-            result.add(new Row("/x <player>", "타깃형 능력 대상 지정", "/x", false, "/gw ability target <player>"));
+        if (CommandCatalog.isShortcuts(lower) || lower.equals("all") || (lower.equals("\uc804\uccb4") || lower.equals("semua")) || lower.equals("general") || (lower.equals("\uae30\ubcf8") || lower.equals("dasar"))) {
+            result.add(new Row("/a [player]", "Lihat kemampuan sendiri / kemampuan satu tim", "/a", false, "Lihat semua perintah kemampuan dengan /a help"));
+            result.add(new Row("/tc [message]", "Kirim chat tim · jika dikosongkan, ganti mode", "/tc", false, "/teamchat, /timchat"));
+            result.add(new Row("/x <player>", "Pilih target kemampuan tipe target", "/x", false, "/gw ability target <player>"));
         }
         LinkedHashMap<String, Row> unique = new LinkedHashMap<String, Row>();
         for (Row row : result) unique.put(row.usage, row);
@@ -197,12 +197,12 @@ final class CommandHelp {
         for (CommandTree.Action action : new LinkedHashSet<CommandTree.Action>(group.actions.values())) {
             if (!action.visible(admin)) continue;
             if (action.child != null) {
-                rows.add(new Row("/gw " + path + " " + action.name + " help", action.description, "/gw " + path + " " + action.name + " help", true, "하위 동작 보기"));
+                rows.add(new Row("/gw " + path + " " + action.name + " help", action.description, "/gw " + path + " " + action.name + " help", true, "Lihat sub-aksi"));
             } else {
                 CommandCatalog.Entry entry = CommandCatalog.find(action.target);
                 String usage = "/gw " + path + " " + action.name + (entry.arguments.isEmpty() ? "" : " " + entry.arguments);
                 String shortcut = entry.shortcut == null ? "/gw " + entry.name : "/" + entry.shortcut;
-                rows.add(new Row(usage, entry.description, "/gw " + path + " " + action.name, entry.admin, "간편: " + shortcut + "\n별칭: " + String.join(", ", entry.aliases)));
+                rows.add(new Row(usage, entry.description, "/gw " + path + " " + action.name, entry.admin, "Pintasan: " + shortcut + "\nAlias: " + String.join(", ", entry.aliases)));
             }
         }
         return rows;
@@ -213,43 +213,43 @@ final class CommandHelp {
         for (SettingsPage page : SettingsPage.values()) {
             rows.add(new Row("/gw gui " + page.id() + (page == SettingsPage.TEAM ? " [team]" : ""),
                 page.title() + " · " + page.description(), "/gw gui " + page.id(), true,
-                "간편: /gmenu " + page.id() + "\n/gw settings open " + page.id()));
+                "Pintasan: /gmenu " + page.id() + "\n/gw settings open " + page.id()));
         }
         return rows;
     }
 
     private static List<Row> worldRows() {
         List<Row> rows = new ArrayList<Row>();
-        reference(rows, "world list", "로드된 월드와 로드할 수 있는 폴더 목록");
-        reference(rows, "world gui", "월드 설정 화면 열기 (/gw gui world)");
-        reference(rows, "world game <world|clear>", "게임 월드 지정 / 해제");
-        reference(rows, "map <world>", "게임 맵 선택 · 맵별 스폰과 심장 설정 사용");
-        reference(rows, "world create <world> [normal|flat|void]", "새 월드 생성");
-        reference(rows, "world load <world> [normal|flat|void]", "기존 월드 로드");
-        reference(rows, "world copy <sourceWorld> <newWorld> [normal|flat|void]", "월드 복사");
-        reference(rows, "world tp <world> [player]", "본인 또는 지정 플레이어 이동");
-        reference(rows, "world lobby [player]", "저장된 로비로 이동");
-        reference(rows, "world unload <world> [save]", "플레이어가 없는 월드 언로드");
-        reference(rows, "world backup create [이름]", "설정된 백업 대상 월드 저장");
-        reference(rows, "world backup list", "저장된 백업 목록");
-        reference(rows, "world backup load <이름> [newWorld]", "백업을 새 월드로 로드");
-        reference(rows, "world delete <world> confirm", "월드와 폴더 삭제 · confirm 필수");
+        reference(rows, "world list", "Daftar world yang dimuat dan folder yang bisa dimuat");
+        reference(rows, "world gui", "Buka layar pengaturan world (/gw gui world)");
+        reference(rows, "world game <world|clear>", "Tentukan / lepas world game");
+        reference(rows, "map <world>", "Pilih map game · pakai pengaturan spawn dan jantung per map");
+        reference(rows, "world create <world> [normal|flat|void]", "Buat world baru");
+        reference(rows, "world load <world> [normal|flat|void]", "Muat world yang sudah ada");
+        reference(rows, "world copy <sourceWorld> <newWorld> [normal|flat|void]", "Salin world");
+        reference(rows, "world tp <world> [player]", "Pindahkan diri sendiri atau pemain yang ditentukan");
+        reference(rows, "world lobby [player]", "Pindah ke lobby yang tersimpan");
+        reference(rows, "world unload <world> [save]", "Unload world yang tidak ada pemainnya");
+        reference(rows, "world backup create [nama]", "Simpan world target backup yang telah diatur");
+        reference(rows, "world backup list", "Daftar backup tersimpan");
+        reference(rows, "world backup load <nama> [newWorld]", "Muat backup sebagai world baru");
+        reference(rows, "world delete <world> confirm", "Hapus world dan foldernya · wajib confirm");
         return rows;
     }
 
     private static List<Row> mapRows() {
         List<Row> rows = new ArrayList<Row>();
-        reference(rows, "map list", "사용 가능한 맵과 현재 선택 확인");
-        reference(rows, "map select <world>", "게임 맵 선택 · 필요하면 자동 로드");
-        reference(rows, "map clear", "선택된 맵 해제");
-        reference(rows, "setup spawn <team>", "선택한 맵에 팀 스폰 등록");
-        reference(rows, "setup temple <team>", "선택한 맵에 다이아 심장 등록");
+        reference(rows, "map list", "Cek map yang tersedia dan pilihan saat ini");
+        reference(rows, "map select <world>", "Pilih map game · dimuat otomatis jika perlu");
+        reference(rows, "map clear", "Lepas map yang dipilih");
+        reference(rows, "setup spawn <team>", "Daftarkan spawn tim di map yang dipilih");
+        reference(rows, "setup temple <team>", "Daftarkan Jantung Diamond di map yang dipilih");
         return rows;
     }
 
     private static void reference(List<Row> rows, String usage, String description) {
         String input = usage.split(" [<\\[]", 2)[0];
-        rows.add(new Row("/gw " + usage, description, "/gw " + input, true, "<필수> [선택] 인수를 채워 입력하세요."));
+        rows.add(new Row("/gw " + usage, description, "/gw " + input, true, "Isi argumen <wajib> [opsional] lalu ketik."));
     }
 
     private static void render(CommandSender sender, String title, List<Row> rows, int requestedPage, String prefix) {
@@ -257,12 +257,12 @@ final class CommandHelp {
         int page = Math.min(requestedPage, pages);
         HelpChat.header(sender, title, page, pages, rows.size());
         sender.sendMessage(sender instanceof Player
-            ? "§8 클릭해서 입력 · 마우스를 올려 간편 명령 보기"
-            : "§8 <필수> [선택] · 간편 명령: /gw help shortcuts");
+            ? "§8 Klik untuk mengetik · arahkan mouse untuk melihat pintasan"
+            : "§8 <wajib> [opsional] · perintah pintasan: /gw help shortcuts");
         for (int index = (page - 1) * PAGE_SIZE; index < Math.min(rows.size(), page * PAGE_SIZE); index++) {
             Row row = rows.get(index);
             if (index == (page - 1) * PAGE_SIZE || row.admin != rows.get(index - 1).admin) {
-                HelpChat.section(sender, row.admin ? "관리자 전용" : "유저 명령", row.admin);
+                HelpChat.section(sender, row.admin ? "khusus-admin" : "perintah-pemain", row.admin);
             }
             quick(sender, row);
         }
@@ -273,15 +273,15 @@ final class CommandHelp {
 
     private static String title(String topic) {
         topic = topic.toLowerCase(Locale.ROOT);
-        if (topic.equals("all") || topic.equals("전체")) return "전체 명령어";
-        if (topic.equals("player") || topic.equals("유저")) return "유저 기본 명령어";
-        if (CommandCatalog.isShortcuts(topic)) return "간편 명령어";
-        if (topic.equals("gui") || topic.equals("화면")) return "설정 화면 바로가기";
-        if (topic.equals("world") || topic.equals("월드") || topic.equals("worlds")) return "월드 관리";
-        if (topic.equals("map") || topic.equals("맵") || topic.equals("maps")) return "맵 선택";
+        if (topic.equals("all") || (topic.equals("\uc804\uccb4") || topic.equals("semua"))) return "semua-perintah";
+        if (topic.equals("player") || (topic.equals("\uc720\uc800") || topic.equals("pemain"))) return "perintah-dasar-pemain";
+        if (CommandCatalog.isShortcuts(topic)) return "Perintah pintasan";
+        if (topic.equals("gui") || (topic.equals("\ud654\uba74") || topic.equals("layar"))) return "pintasan-layar-setelan";
+        if (topic.equals("world") || (topic.equals("\uc6d4\ub4dc") || topic.equals("world")) || topic.equals("worlds")) return "kelola-world";
+        if (topic.equals("map") || (topic.equals("\ub9f5") || topic.equals("map")) || topic.equals("maps")) return "pilih-map";
         CommandTree.Result route = CommandTree.resolve((topic + " help").split(" "));
         if (route.help != null) return route.help.title;
-        return "검색: " + topic;
+        return "Cari: " + topic;
     }
 
     private static final class Row {

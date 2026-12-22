@@ -11,13 +11,13 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import java.util.List;
 
 @AbilityInfo(
-    id = "odin", name = "오딘",
-    description = "두 까마귀로 적을 정찰하고 표적을 좇는 궁니르로 심판합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 24블록 안의 적을 두 까마귀로 8초간 추적합니다.",
+    id = "odin", name = "Odin",
+    description = "Mengintai musuh dengan dua gagak dan menghakimi dengan Gungnir yang mengejar target.",
+    normalSkill = "Klik kiri Blaze Rod: Melacak musuh yang kamu lihat dalam 24 blok dengan dua gagak selama 8 detik.",
     normalStoneCost = 10, normalCooldownSeconds = 30,
-    advancedSkill = "블레이즈 막대기 우클릭: 정찰 표식을 소비해 궁니르를 던집니다. 0.6초 뒤 24블록 안에서 시야가 닿는 표적을 추적해 피해 7을 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: Menghabiskan tanda pengintaian untuk melempar Gungnir. Setelah 0,6 detik, Gungnir mengejar target yang terlihat dalam 24 blok dan memberi damage 7.",
     advancedStoneCost = 24, advancedCooldownSeconds = 65,
-    passiveSkill = "까마귀는 움직이는 표적을 따라다닙니다. 벽 뒤나 추적 범위 밖의 적에게 궁니르는 적중하지 않습니다.",
+    passiveSkill = "Gagak mengikuti target yang bergerak. Gungnir tidak mengenai musuh di balik dinding atau di luar jangkauan pelacakan.",
     grade = AbilityGrade.S
 )
 final class OdinAbility extends TransientAbility {
@@ -38,7 +38,7 @@ final class OdinAbility extends TransientAbility {
         Player target = targetPlayerInSight(context, player, 24, false);
         if (target == null || !useNormal(context, player)) return;
         prey = target;
-        feedback.affected(context, target, "후긴과 무닌이 당신을 추적합니다 · 8초", true, true);
+        feedback.affected(context, target, "Huginn dan Muninn melacakmu · 8 detik", true, true);
         final int[] phase = {0};
         scoutTask = scheduleRepeating(context, () -> {
             if (!validEnemy(context, prey, 24) || phase[0] >= 16) { stopScout(); return; }
@@ -49,14 +49,14 @@ final class OdinAbility extends TransientAbility {
     @Override
     protected void onStaffRight(AbilityPlayerContext context, Player player, PlayerInteractEvent event) {
         if (spearPending || !validEnemy(context, prey, 24) || !player.hasLineOfSight(prey)) {
-            sendAbilityMessage(context, player, "failure", "시야 안에 까마귀가 추적 중인 적이 필요합니다.");
+            sendAbilityMessage(context, player, "failure", "Perlu musuh yang dilacak gagak dalam pandanganmu.");
             return;
         }
         if (!useAdvanced(context, player)) return;
         final Player target = prey;
         stopScout();
         spearPending = true;
-        feedback.affected(context, target, "궁니르가 날아옵니다 · 엄폐하세요", true, true);
+        feedback.affected(context, target, "Gungnir melayang datang · Berlindunglah", true, true);
         feedback.sigil(context, target.getLocation(), 1);
         Location launch = spearLaunchPoint(player.getEyeLocation(), target.getEyeLocation());
         // Start with the shaft ahead of the hand; the anchor denotes the spear's tip.
@@ -103,7 +103,7 @@ final class OdinAbility extends TransientAbility {
     @Override
     public List<String> activeTimerLines() {
         List<String> lines = super.activeTimerLines();
-        if (prey != null) lines.add("까마귀 정찰 · " + prey.getName());
+        if (prey != null) lines.add("Pengintaian Gagak · " + prey.getName());
         return lines;
     }
 

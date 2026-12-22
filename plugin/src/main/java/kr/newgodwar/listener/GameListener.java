@@ -128,10 +128,10 @@ public final class GameListener implements Listener {
         if (!attributedAbilityDamage && !gameManager.canDamage(damager, victim)) {
             event.setCancelled(true);
             if (gameManager.isPlayerCombatProtectedByKilltime()) {
-                nmsAdapter.sendActionBar(damager, ChatColor.RED + "킬타임 동안 유저 간 공격은 금지됩니다. 남은 시간: "
-                    + gameManager.killtimeRemainingSeconds() + "초");
+                nmsAdapter.sendActionBar(damager, ChatColor.RED + "Serangan antar pemain dilarang selama kill time. Sisa waktu: "
+                    + gameManager.killtimeRemainingSeconds() + " detik");
             } else {
-                nmsAdapter.sendActionBar(damager, ChatColor.RED + "팀원은 공격할 수 없습니다.");
+                nmsAdapter.sendActionBar(damager, ChatColor.RED + "Anggota tim tidak bisa diserang.");
             }
             return;
         }
@@ -204,19 +204,19 @@ public final class GameListener implements Listener {
         }
         if (gameManager.isCoreProtectedByKilltime()) {
             event.setCancelled(true);
-            plugin.messages().send(event.getPlayer(), "&c킬타임 동안 코어를 파괴할 수 없습니다. 남은 시간: &f"
-                + gameManager.killtimeRemainingSeconds() + "초");
+            plugin.messages().send(event.getPlayer(), "&cCore tidak bisa dihancurkan selama kill time. Sisa waktu: &f"
+                + gameManager.killtimeRemainingSeconds() + " detik");
             return;
         }
         if (!gameManager.canBreakTemple(event.getPlayer()) || !gameManager.isTeamEnabled(team)) {
             event.setCancelled(true);
-            plugin.messages().send(event.getPlayer(), "&c게임에 참가 중인 생존 팀의 플레이어만 심장을 파괴할 수 있습니다.");
+            plugin.messages().send(event.getPlayer(), "&cHanya pemain dari tim yang masih hidup dan ikut game yang bisa menghancurkan jantung.");
             return;
         }
         GodTeam breakerTeam = gameManager.teamOf(event.getPlayer());
         if (team.equals(breakerTeam)) {
             event.setCancelled(true);
-            plugin.messages().send(event.getPlayer(), "&c자기 팀의 다이아 심장은 파괴할 수 없습니다.");
+            plugin.messages().send(event.getPlayer(), "&cJantung Diamond timmu sendiri tidak bisa dihancurkan.");
             return;
         }
         ItemStack itemInHand = BukkitCompat.mainHandItem(event.getPlayer());
@@ -254,10 +254,10 @@ public final class GameListener implements Listener {
         }
         if (isDiamondPickaxe(material) && plugin.getConfig().getBoolean("core.forbid-diamond-pickaxe", true)) {
             Bukkit.broadcastMessage(plugin.messages().prefix() + ChatColor.RED + player.getName()
-                + ChatColor.WHITE + " 님이 다이아 곡괭이로 코어를 파괴하려다 적발되었습니다.");
+                + ChatColor.WHITE + " tertangkap basah mencoba menghancurkan Core dengan Diamond Pickaxe.");
             return;
         }
-        plugin.messages().send(player, "&c코어는 맨손으로만 파괴할 수 있습니다.");
+        plugin.messages().send(player, "&cCore hanya bisa dihancurkan dengan tangan kosong.");
     }
 
     private String pickaxeUnlockMessage(Material material) {
@@ -267,13 +267,13 @@ public final class GameListener implements Listener {
         }
         int seconds = plugin.getConfig().getInt(path, -1);
         if (seconds < 0) {
-            return "&c이 곡괭이는 코어 파괴에 아직 허용되지 않았습니다.";
+            return "&cPickaxe ini belum diizinkan untuk menghancurkan Core.";
         }
         long remaining = seconds - gameManager.runningElapsedSeconds();
         if (remaining <= 0L) {
             return null;
         }
-        return "&c이 곡괭이는 " + formatSeconds(remaining) + " 후 코어 파괴에 허용됩니다.";
+        return "&cPickaxe ini baru diizinkan menghancurkan Core dalam " + formatSeconds(remaining) + " lagi.";
     }
 
     private boolean isPickaxeUnlocked(Material material) {
@@ -318,12 +318,12 @@ public final class GameListener implements Listener {
         long minutes = safeSeconds / 60L;
         long remain = safeSeconds % 60L;
         if (minutes <= 0L) {
-            return remain + "초";
+            return remain + " detik";
         }
         if (remain == 0L) {
-            return minutes + "분";
+            return minutes + "menit";
         }
-        return minutes + "분 " + remain + "초";
+        return minutes + " menit " + remain + " detik";
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -507,7 +507,7 @@ public final class GameListener implements Listener {
             gameManager.recordKill(killer);
             abilityManager.handleKill(killer, event.getEntity(), event);
             event.setDeathMessage(plugin.messages().prefix() + gameManager.playerColoredName(event.getEntity())
-                + ChatColor.GRAY + " 님이 " + gameManager.playerColoredName(killer) + ChatColor.GRAY + " 님에게 쓰러졌습니다.");
+                + ChatColor.GRAY + " dikalahkan oleh " + gameManager.playerColoredName(killer) + ChatColor.GRAY + ".");
         }
     }
 

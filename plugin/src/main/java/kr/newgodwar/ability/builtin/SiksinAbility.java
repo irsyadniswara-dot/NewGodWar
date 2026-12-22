@@ -21,15 +21,15 @@ import java.util.UUID;
 
 @AbilityInfo(
     id = "siksin",
-    name = "식신",
-    description = "신성한 음식을 만들어 자신과 팀원을 강화합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 75% 확률로 자신 전용 음식을 만듭니다. 음식마다 다른 버프를 얻고 실패하면 일반 빵이 나옵니다.",
+    name = "Siksin",
+    description = "Membuat makanan suci untuk memperkuat dirimu dan rekan tim.",
+    normalSkill = "Klik kiri Blaze Rod: dengan peluang 75% membuat makanan khusus untukmu. Setiap makanan memberi buff berbeda, dan jika gagal yang keluar adalah Bread biasa.",
     normalStoneCost = 14,
     normalCooldownSeconds = 45,
-    advancedSkill = "블레이즈 막대기 우클릭: 75% 확률로 나눔 음식을 만듭니다. 같은 월드의 살아 있는 팀원이 먹으면 먹은 사람과 식신만 같은 버프를 얻습니다. 거리 제한은 없습니다.",
+    advancedSkill = "Klik kanan Blaze Rod: dengan peluang 75% membuat makanan untuk dibagi. Jika rekan tim yang hidup di world yang sama memakannya, hanya orang yang makan dan Siksin yang mendapat buff yang sama. Tidak ada batas jarak.",
     advancedStoneCost = 24,
     advancedCooldownSeconds = 90,
-    passiveSkill = "없음",
+    passiveSkill = "tiada",
     grade = AbilityGrade.A
 )
 final class SiksinAbility extends BaseAbility {
@@ -120,13 +120,13 @@ final class SiksinAbility extends BaseAbility {
     private void giveCreatedFood(Player player, boolean teamFood) {
         if (!rollPercent(SUCCESS_PERCENT)) {
             give(player, Material.BREAD, 1);
-            player.sendMessage(ChatColor.YELLOW + "음식 생성에 실패해 기본 빵이 만들어졌습니다.");
+            player.sendMessage(ChatColor.YELLOW + "Gagal membuat makanan, jadi Bread biasa yang dibuat.");
             return;
         }
         BuffKind buff = randomBuff();
         give(player, createFood(player, teamFood, buff));
-        player.sendMessage(ChatColor.GOLD + "✦ " + buff.foodName + ChatColor.WHITE + " 완성! "
-            + ChatColor.GRAY + buff.label + " I · " + buff.seconds + "초 · " + (teamFood ? "자신 또는 같은 월드 팀원용" : "자신 전용"));
+        player.sendMessage(ChatColor.GOLD + "✦ " + buff.foodName + ChatColor.WHITE + " selesai! "
+            + ChatColor.GRAY + buff.label + " I · " + buff.seconds + " detik · " + (teamFood ? "untuk kamu atau rekan tim di world yang sama" : "khusus untukmu"));
     }
 
     private ItemStack createFood(Player owner, boolean teamFood, BuffKind buff) {
@@ -134,14 +134,14 @@ final class SiksinAbility extends BaseAbility {
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             meta.setDisplayName((teamFood ? ChatColor.AQUA : ChatColor.GOLD)
-                + buff.foodName + (teamFood ? ChatColor.AQUA + " · 나눔" : ""));
+                + buff.foodName + (teamFood ? ChatColor.AQUA + " · Dibagi" : ""));
             List<String> lore = new ArrayList<String>(Arrays.asList(
-                ChatColor.WHITE + buff.label + " I " + ChatColor.GRAY + "· " + buff.seconds + "초",
-                ChatColor.GRAY + "요리사: " + ChatColor.WHITE + owner.getName(),
-                ChatColor.GRAY + (teamFood ? "대상: 요리사 또는 같은 월드의 살아 있는 팀원" : "대상: 요리사 자신만"),
-                ChatColor.GRAY + (teamFood ? "팀원이 먹으면 두 사람에게 적용 · 거리 제한 없음" : "다른 사람이 먹으면 일반 음식으로만 소비돼요."),
-                ChatColor.DARK_GRAY + "더 강하거나 오래 남은 같은 효과는 유지돼요.",
-                ChatColor.DARK_GRAY + "요리사의 현재 능력에 연결된 음식이에요."
+                ChatColor.WHITE + buff.label + " I " + ChatColor.GRAY + "· " + buff.seconds + " detik",
+                ChatColor.GRAY + "Koki: " + ChatColor.WHITE + owner.getName(),
+                ChatColor.GRAY + (teamFood ? "Target: koki atau rekan tim yang hidup di world yang sama" : "Target: hanya koki"),
+                ChatColor.GRAY + (teamFood ? "Berlaku untuk keduanya jika rekan tim memakannya · tanpa batas jarak" : "Jika orang lain memakannya, hanya dihitung sebagai makanan biasa."),
+                ChatColor.DARK_GRAY + "Efek yang sama yang lebih kuat atau lebih lama tetap dipertahankan.",
+                ChatColor.DARK_GRAY + "Makanan ini terhubung dengan kemampuan koki saat ini."
             ));
             String marker = marker(owner.getUniqueId(), teamFood, buff);
             if (!storeMarker(meta, marker)) lore.add(ChatColor.DARK_GRAY + marker);
@@ -255,17 +255,17 @@ final class SiksinAbility extends BaseAbility {
             || (after.getAmplifier() == before.getAmplifier() && after.getDuration() > before.getDuration()));
         if (applied && buff == BuffKind.HASTE) feedback.cue(context, player, EffectCue.HASTE);
         player.sendMessage((applied ? ChatColor.GOLD + "✦ " : ChatColor.GRAY + "• ") + buff.foodName + ChatColor.WHITE
-            + (applied ? " · " + buff.label + " I " + buff.seconds + "초"
-                : after != null ? " · 기존 " + buff.label + " 효과 유지" : " · " + buff.label + " 효과가 적용되지 않았어요."));
+            + (applied ? " · " + buff.label + " I " + buff.seconds + " detik"
+                : after != null ? " · Efek lama " + buff.label + " tetap berlaku" : " · " + buff.label + " tidak diterapkan."));
     }
 
     enum BuffKind {
-        SPEED("SPEED", "신속", PotionEffectType.SPEED, "SPEED", 18, "바람결 크루아상", "BREAD", "BREAD", 73101),
-        REGENERATION("REGENERATION", "재생", PotionEffectType.REGENERATION, "REGENERATION", 12, "생명의 허브구이", "COOKED_CHICKEN", "COOKED_CHICKEN", 73102),
-        STRENGTH("STRENGTH", "공격력 증가", null, "INCREASE_DAMAGE", 12, "용사의 불꽃 스테이크", "COOKED_BEEF", "COOKED_BEEF", 73103),
-        RESISTANCE("RESISTANCE", "저항", null, "DAMAGE_RESISTANCE", 12, "수호의 황금 감자", "BAKED_POTATO", "BAKED_POTATO", 73104),
-        HASTE("HASTE", "성급함", null, "FAST_DIGGING", 18, "장인의 꿀 바비큐", "COOKED_PORKCHOP", "GRILLED_PORK", 73105),
-        JUMP("JUMP", "점프 강화", PotionEffectType.JUMP, "JUMP", 18, "구름 도약 생선구이", "COOKED_COD", "COOKED_FISH", 73106);
+        SPEED("SPEED", "Speed", PotionEffectType.SPEED, "SPEED", 18, "Croissant Angin Sepoi", "BREAD", "BREAD", 73101),
+        REGENERATION("REGENERATION", "Regeneration", PotionEffectType.REGENERATION, "REGENERATION", 12, "Herba Panggang Kehidupan", "COOKED_CHICKEN", "COOKED_CHICKEN", 73102),
+        STRENGTH("STRENGTH", "Strength", null, "INCREASE_DAMAGE", 12, "Steak Api Sang Pahlawan", "COOKED_BEEF", "COOKED_BEEF", 73103),
+        RESISTANCE("RESISTANCE", "Resistance", null, "DAMAGE_RESISTANCE", 12, "Kentang Emas Penjaga", "BAKED_POTATO", "BAKED_POTATO", 73104),
+        HASTE("HASTE", "Haste", null, "FAST_DIGGING", 18, "BBQ Madu Sang Pengrajin", "COOKED_PORKCHOP", "GRILLED_PORK", 73105),
+        JUMP("JUMP", "Jump Boost", PotionEffectType.JUMP, "JUMP", 18, "Ikan Panggang Lompatan Awan", "COOKED_COD", "COOKED_FISH", 73106);
 
         private final String id;
         private final String label;

@@ -21,7 +21,7 @@ final class GuiTheme {
 
     static String gamblingTitle(Player player, NewGodWarPlugin plugin, int balance, int cost) {
         return panelReady(player, plugin) ? GuiTitle.gambling(balance, cost)
-            : ChatColor.DARK_GRAY + "보상 뽑기 · " + cost + " 조약돌";
+            : ChatColor.DARK_GRAY + "Undi Hadiah · " + cost + " Cobblestone";
     }
 
     /** The canvas already contains these icons and labels; items serve only as click targets. */
@@ -200,7 +200,7 @@ final class GuiTheme {
     }
 
     static ItemStack close() {
-        return icon(item("BARRIER", "BARRIER", (short) 0, ChatColor.RED + "닫기",
-            ChatColor.GRAY + "클릭하여 창 닫기 · Esc로도 닫을 수 있어요."), GuiIcon.CLOSE);
+        return icon(item("BARRIER", "BARRIER", (short) 0, ChatColor.RED + "tutup",
+            ChatColor.GRAY + "Klik untuk menutup · Esc juga bisa."), GuiIcon.CLOSE);
     }
 }

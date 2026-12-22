@@ -33,9 +33,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class AbilityGui implements Listener {
 
-    private static final String CURRENT_TITLE = ChatColor.BLACK + "능력 정보";
-    private static final String DETAIL_TITLE = ChatColor.BLACK + "능력 상세";
-    private static final String LIST_TITLE = ChatColor.BLACK + "능력 목록";
+    private static final String CURRENT_TITLE = ChatColor.BLACK + "Info Kemampuan";
+    private static final String DETAIL_TITLE = ChatColor.BLACK + "Detail Kemampuan";
+    private static final String LIST_TITLE = ChatColor.BLACK + "Daftar Kemampuan";
     private static final int CURRENT_SIZE = 45;
     private static final int LIST_SIZE = 54;
     private static final int LIST_PAGE_SIZE = ChestLayout.CATALOG.length;
@@ -75,7 +75,7 @@ public final class AbilityGui implements Listener {
         if (!viewer.equals(shown) && !viewer.hasPermission("newgodwar.admin")
             && (plugin.game().teamOf(viewer) == null || !plugin.game().teamOf(viewer).equals(plugin.game().teamOf(shown)))) {
             viewer.closeInventory();
-            plugin.messages().send(viewer, "&c나와 같은 팀의 능력만 볼 수 있어요.");
+            plugin.messages().send(viewer, "&cKamu hanya bisa melihat kemampuan satu tim denganmu.");
             return;
         }
         searches.remove(viewer.getUniqueId());
@@ -158,7 +158,7 @@ public final class AbilityGui implements Listener {
             if (rightClick && player.hasPermission("newgodwar.admin")) {
                 abilityManager.toggleBlacklisted(ability.id());
                 plugin.messages().send(player, "&a" + ability.name() + ": "
-                    + (abilityManager.isBlacklisted(ability) ? "랜덤 배정 제외" : "랜덤 배정 허용"));
+                    + (abilityManager.isBlacklisted(ability) ? "Tidak ikut pengacakan" : "Ikut pengacakan"));
                 openList(player, listPage(player));
             } else if (leftClick) {
                 openDetail(player, ability);
@@ -170,10 +170,10 @@ public final class AbilityGui implements Listener {
         SearchRequest request = new SearchRequest(listPage(player), listQuery(player));
         player.closeInventory();
         searches.put(player.getUniqueId(), request);
-        plugin.messages().send(player, "&e채팅에 능력 이름이나 특징을 입력하세요. &f취소&e로 돌아갈 수 있어요. (60초)");
+        plugin.messages().send(player, "&eKetik nama atau ciri kemampuan di chat. Ketik &fbatal&e untuk kembali. (60 detik)");
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (searches.remove(player.getUniqueId(), request) && player.isOnline()) {
-                plugin.messages().send(player, "&e검색 시간이 끝났어요. 도감에서 다시 검색해 주세요.");
+                plugin.messages().send(player, "&eWaktu pencarian habis. Cari lagi di Katalog.");
             }
         }, 1200L);
     }
@@ -186,7 +186,7 @@ public final class AbilityGui implements Listener {
         final String query = event.getMessage().trim();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!event.getPlayer().isOnline()) return;
-            if ("취소".equals(query)) openList(event.getPlayer(), request.page, request.query);
+            if (("\ucde8\uc18c".equals(query) || "batal".equals(query))) openList(event.getPlayer(), request.page, request.query);
             else openList(event.getPlayer(), query.length() > 64 ? query.substring(0, 64) : query);
         });
     }
@@ -210,21 +210,21 @@ public final class AbilityGui implements Listener {
     private void openDetail(Player player, AbilityDefinition ability) {
         Inventory inventory = Bukkit.createInventory(player, CURRENT_SIZE, GuiTheme.title(player, plugin, DETAIL_TITLE, CURRENT_SIZE));
         GuiTheme.frame(inventory);
-        inventory.setItem(4, GuiTheme.heading(ability.name(), "도감에는 기본 비용과 쿨타임이 표시돼요."));
+        inventory.setItem(4, GuiTheme.heading(ability.name(), "Katalog menampilkan biaya dasar dan cooldown."));
         inventory.setItem(22, currentAbilityItem(ability));
         if (hasSkill(ability.normalSkill())) inventory.setItem(20, skillItem("LIGHT_BLUE_STAINED_GLASS", (short) 3,
-            ChatColor.AQUA + "일반 능력", ability.normalSkill(), ability.normalStoneCost(), ability.normalCooldown(), ""));
+            ChatColor.AQUA + "Kemampuan Biasa", ability.normalSkill(), ability.normalStoneCost(), ability.normalCooldown(), ""));
         if (hasSkill(ability.advancedSkill())) inventory.setItem(24, skillItem("RED_STAINED_GLASS", (short) 14,
-            ChatColor.RED + "고급 능력", ability.advancedSkill(), ability.advancedStoneCost(), ability.advancedCooldown(), ""));
+            ChatColor.RED + "Kemampuan Lanjutan", ability.advancedSkill(), ability.advancedStoneCost(), ability.advancedCooldown(), ""));
         if (hasSkill(ability.passiveSkill())) inventory.setItem(30, passiveItem(ability));
         inventory.setItem(32, item("PAPER", "PAPER", 1, (short) 0,
-            ChatColor.GOLD + "" + ChatColor.BOLD + "세부 정보",
+            ChatColor.GOLD + "" + ChatColor.BOLD + "Detail",
             ChatColor.GRAY + "ID: " + ChatColor.WHITE + ability.id(),
-            ChatColor.GRAY + "제작자: " + ChatColor.WHITE + ability.author(),
-            ChatColor.GRAY + "랜덤 배정: " + (abilityManager.isBlacklisted(ability) ? ChatColor.RED + "제외"
-                : abilityManager.isEnabled(ability) ? ChatColor.GREEN + "포함" : ChatColor.RED + "비활성")));
-        inventory.setItem(36, GuiTheme.item("ARROW", "ARROW", (short) 0, ChatColor.YELLOW + "도감으로 돌아가기",
-            ChatColor.GRAY + "보던 목록으로 돌아가요."));
+            ChatColor.GRAY + "Pembuat: " + ChatColor.WHITE + ability.author(),
+            ChatColor.GRAY + "Pengacakan: " + (abilityManager.isBlacklisted(ability) ? ChatColor.RED + "Dikecualikan"
+                : abilityManager.isEnabled(ability) ? ChatColor.GREEN + "Termasuk" : ChatColor.RED + "Nonaktif")));
+        inventory.setItem(36, GuiTheme.item("ARROW", "ARROW", (short) 0, ChatColor.YELLOW + "Kembali ke Katalog",
+            ChatColor.GRAY + "Kembali ke daftar tadi."));
         inventory.setItem(CURRENT_CLOSE_SLOT, closeItem());
         inventory.setItem(4, GuiTheme.icon(inventory.getItem(4), GuiIcon.ABILITY));
         inventory.setItem(36, GuiTheme.icon(inventory.getItem(36), GuiIcon.BACK));
@@ -270,8 +270,8 @@ public final class AbilityGui implements Listener {
         Player shown = target == null ? viewer : target;
         AbilityDefinition current = abilityManager.get(shown);
         inventory.setItem(4, item("KNOWLEDGE_BOOK", "BOOK", 1, (short) 0,
-            ChatColor.YELLOW + "" + ChatColor.BOLD + shown.getName() + " 님의 능력 정보",
-            ChatColor.GRAY + "/a로 다시 열 수 있어요."));
+            ChatColor.YELLOW + "" + ChatColor.BOLD + shown.getName() + " · Info Kemampuan",
+            ChatColor.GRAY + "Buka lagi dengan /a."));
 
         if (current == null) {
             inventory.setItem(22, noAbilityItem(shown));
@@ -285,16 +285,16 @@ public final class AbilityGui implements Listener {
             }
             if (hasSkill(current.passiveSkill())) inventory.setItem(30, passiveItem(current));
             inventory.setItem(32, item("PAPER", "PAPER", 1, (short) 0,
-                ChatColor.GOLD + "" + ChatColor.BOLD + "세부 정보",
+                ChatColor.GOLD + "" + ChatColor.BOLD + "Detail",
                 ChatColor.GRAY + "ID: " + ChatColor.WHITE + current.id(),
-                ChatColor.GRAY + "제작자: " + ChatColor.WHITE + current.author(),
-                ChatColor.GRAY + "타이머: " + currentTimerText(shown)));
+                ChatColor.GRAY + "Pembuat: " + ChatColor.WHITE + current.author(),
+                ChatColor.GRAY + "Timer: " + currentTimerText(shown)));
         }
 
-        inventory.setItem(36, GuiTheme.item("BOOK", "BOOK", (short) 0, ChatColor.AQUA + "능력 도감",
-            ChatColor.GRAY + "모든 능력의 사용법을 찾아볼 수 있어요."));
-        inventory.setItem(44, GuiTheme.item("CLOCK", "WATCH", (short) 0, ChatColor.YELLOW + "현재 상태 확인",
-            ChatColor.GRAY + "클릭하면 남은 시간과 재료를 다시 확인해요."));
+        inventory.setItem(36, GuiTheme.item("BOOK", "BOOK", (short) 0, ChatColor.AQUA + "Katalog Kemampuan",
+            ChatColor.GRAY + "Lihat cara pakai semua kemampuan."));
+        inventory.setItem(44, GuiTheme.item("CLOCK", "WATCH", (short) 0, ChatColor.YELLOW + "Cek Status",
+            ChatColor.GRAY + "Klik untuk cek lagi sisa waktu dan bahan."));
         inventory.setItem(CURRENT_CLOSE_SLOT, closeItem());
         inventory.setItem(4, GuiTheme.icon(inventory.getItem(4), GuiIcon.ABILITY));
         inventory.setItem(36, GuiTheme.icon(inventory.getItem(36), GuiIcon.ABILITY));
@@ -314,27 +314,27 @@ public final class AbilityGui implements Listener {
             inventory.setItem(ChestLayout.CATALOG[i - start], abilityItem(abilities.get(i), viewer.hasPermission("newgodwar.admin")));
         }
 
-        inventory.setItem(4, GuiTheme.heading("능력 도감", "궁금한 능력을 클릭해 보세요."));
+        inventory.setItem(4, GuiTheme.heading("Katalog Kemampuan", "Klik kemampuan yang bikin kamu penasaran."));
         inventory.setItem(45, guideItem(viewer));
-        inventory.setItem(47, GuiTheme.item("OAK_SIGN", "SIGN", (short) 0, ChatColor.AQUA + "능력 검색",
-            ChatColor.GRAY + "클릭 후 채팅에 이름이나 특징을 입력하세요."));
+        inventory.setItem(47, GuiTheme.item("OAK_SIGN", "SIGN", (short) 0, ChatColor.AQUA + "Cari Kemampuan",
+            ChatColor.GRAY + "Klik, lalu ketik nama atau ciri di chat."));
         if (abilities.isEmpty()) inventory.setItem(22, GuiTheme.item("BARRIER", "BARRIER", (short) 0,
-            ChatColor.YELLOW + "찾는 능력이 없어요", ChatColor.GRAY + "다른 단어로 검색하거나 전체 보기를 눌러 주세요."));
+            ChatColor.YELLOW + "Kemampuan tidak ditemukan", ChatColor.GRAY + "Cari dengan kata lain atau klik Lihat Semua."));
         if (hasQuery(query)) {
             inventory.setItem(46, item("COMPASS", "COMPASS", 1, (short) 0,
-                ChatColor.AQUA + "" + ChatColor.BOLD + "검색 해제 · 전체 보기",
-                ChatColor.GRAY + "검색어: " + ChatColor.WHITE + query,
-                ChatColor.GRAY + "찾은 능력: " + ChatColor.WHITE + abilities.size() + "개",
-                ChatColor.DARK_GRAY + "클릭해서 전체 보기"));
+                ChatColor.AQUA + "" + ChatColor.BOLD + "Hapus Pencarian · Lihat Semua",
+                ChatColor.GRAY + "Kata kunci: " + ChatColor.WHITE + query,
+                ChatColor.GRAY + "Kemampuan ditemukan: " + ChatColor.WHITE + abilities.size() + " buah",
+                ChatColor.DARK_GRAY + "Klik untuk lihat semua"));
         }
         if (page > 1) {
-            inventory.setItem(LIST_PREVIOUS_SLOT, item("ARROW", "ARROW", 1, (short) 0, ChatColor.AQUA + "이전 페이지"));
+            inventory.setItem(LIST_PREVIOUS_SLOT, item("ARROW", "ARROW", 1, (short) 0, ChatColor.AQUA + "Halaman sebelumnya"));
         }
         inventory.setItem(LIST_PAGE_SLOT, item("PAPER", "PAPER", 1, (short) 0,
-            ChatColor.GOLD + "페이지 " + ChatColor.YELLOW + page + ChatColor.GOLD + " / " + ChatColor.YELLOW + maxPage,
-            ChatColor.GRAY + (hasQuery(query) ? "검색 결과 " : "전체 ") + ChatColor.WHITE + abilities.size() + "개"));
+            ChatColor.GOLD + "Halaman " + ChatColor.YELLOW + page + ChatColor.GOLD + " / " + ChatColor.YELLOW + maxPage,
+            ChatColor.GRAY + (hasQuery(query) ? "Hasil pencarian " : "Semua ") + ChatColor.WHITE + abilities.size() + " buah"));
         if (page < maxPage) {
-            inventory.setItem(LIST_NEXT_SLOT, item("ARROW", "ARROW", 1, (short) 0, ChatColor.AQUA + "다음 페이지"));
+            inventory.setItem(LIST_NEXT_SLOT, item("ARROW", "ARROW", 1, (short) 0, ChatColor.AQUA + "Halaman berikutnya"));
         }
         inventory.setItem(LIST_CLOSE_SLOT, closeItem());
         inventory.setItem(4, GuiTheme.icon(inventory.getItem(4), GuiIcon.ABILITY));
@@ -347,36 +347,36 @@ public final class AbilityGui implements Listener {
     private ItemStack guideItem(Player viewer) {
         if (viewer.hasPermission("newgodwar.admin")) {
             return item("NAME_TAG", "NAME_TAG", 1, (short) 0,
-                ChatColor.GOLD + "" + ChatColor.BOLD + "관리자 조작",
-                ChatColor.GRAY + "우클릭: 랜덤 배정 허용/제외",
-                ChatColor.GRAY + "검색 버튼: 이름·설명·등급으로 찾기",
-                ChatColor.GRAY + "/gw blacklist로도 바꿀 수 있어요.");
+                ChatColor.GOLD + "" + ChatColor.BOLD + "Kontrol Admin",
+                ChatColor.GRAY + "Klik kanan: izinkan/keluarkan dari acak",
+                ChatColor.GRAY + "Tombol cari: cari lewat nama·deskripsi·tier",
+                ChatColor.GRAY + "Bisa diubah juga lewat /gw blacklist.");
         }
         return item("NAME_TAG", "NAME_TAG", 1, (short) 0,
-            ChatColor.GOLD + "" + ChatColor.BOLD + "보기 안내",
-            ChatColor.GRAY + "검색 버튼: 이름·설명·등급으로 찾기",
-            ChatColor.GRAY + "능력을 클릭하면 자세한 사용법이 나와요.");
+            ChatColor.GOLD + "" + ChatColor.BOLD + "Panduan",
+            ChatColor.GRAY + "Tombol cari: cari lewat nama·deskripsi·tier",
+            ChatColor.GRAY + "Klik kemampuan untuk melihat cara pakainya.");
     }
 
     private ItemStack currentAbilityItem(AbilityDefinition ability) {
         return item("NETHER_STAR", "NETHER_STAR", 1, (short) 0,
             ChatColor.AQUA + "" + ChatColor.BOLD + ability.name(),
-            ChatColor.GRAY + "등급: " + gradeColor(ability.grade()) + ability.gradeText(),
+            ChatColor.GRAY + "Tier: " + gradeColor(ability.grade()) + ability.gradeText(),
             "",
             ChatColor.WHITE + ability.description());
     }
 
     private ItemStack passiveItem(AbilityDefinition ability) {
         return item("EMERALD", "EMERALD", 1, (short) 0,
-            ChatColor.GREEN + "" + ChatColor.BOLD + "패시브 · 알아두기",
+            ChatColor.GREEN + "" + ChatColor.BOLD + "Pasif · Perlu Tahu",
             new ArrayList<String>(GuiText.skill(ability.passiveSkill())));
     }
 
     private ItemStack noAbilityItem(Player target) {
         return item("BARRIER", "BARRIER", 1, (short) 0,
-            ChatColor.RED + "" + ChatColor.BOLD + "능력이 없습니다",
-            ChatColor.WHITE + target.getName() + ChatColor.GRAY + " 님은 아직 능력이 없어요.",
-            ChatColor.DARK_GRAY + "게임을 시작하면 능력을 받아요.");
+            ChatColor.RED + "" + ChatColor.BOLD + "Tidak Ada Kemampuan",
+            ChatColor.WHITE + target.getName() + ChatColor.GRAY + " belum punya kemampuan.",
+            ChatColor.DARK_GRAY + "Kamu dapat kemampuan saat game dimulai.");
     }
 
     private ItemStack currentSkillItem(Player player, AbilityDefinition ability, int slot) {
@@ -385,7 +385,7 @@ public final class AbilityGui implements Listener {
         String material = consumed ? "GRAY_STAINED_GLASS" : normal ? "LIGHT_BLUE_STAINED_GLASS" : "RED_STAINED_GLASS";
         short damage = (short) (consumed ? 7 : normal ? 3 : 14);
         ChatColor color = consumed ? ChatColor.GRAY : normal ? ChatColor.AQUA : ChatColor.RED;
-        String name = color + (normal ? "일반 능력" : "고급 능력") + (consumed ? " · 사용 완료" : "");
+        String name = color + (normal ? "Kemampuan Biasa" : "Kemampuan Lanjutan") + (consumed ? " · sudah dipakai" : "");
         return skillItem(material, damage, name,
             normal ? ability.normalSkill() : ability.advancedSkill(),
             abilityManager.effectiveResourceCost(player, normal ? ability.normalStoneCost() : ability.advancedStoneCost()),
@@ -395,13 +395,13 @@ public final class AbilityGui implements Listener {
     private String effectiveCooldown(AbilityDefinition ability, int slot) {
         int seconds = slot == 1 ? ability.normalCooldownSeconds() : ability.advancedCooldownSeconds();
         return seconds <= 0 ? (slot == 1 ? ability.normalCooldown() : ability.advancedCooldown())
-            : (abilityManager.scaleCooldownMillis(seconds * 1000L) / 1000.0D) + "초";
+            : (abilityManager.scaleCooldownMillis(seconds * 1000L) / 1000.0D) + " detik";
     }
 
     private ItemStack skillItem(String material, short damage, String name, String skill, int cost, String cooldown, String state) {
         ArrayList<String> lore = new ArrayList<String>(GuiText.skill(skill));
         lore.add("");
-        lore.add(ChatColor.GRAY + "조약돌 " + stoneCost(cost) + " · 쿨타임 " + cooldown(cooldown));
+        lore.add(ChatColor.GRAY + "Cobblestone " + stoneCost(cost) + " · cooldown " + cooldown(cooldown));
         if (!state.isEmpty()) lore.add(state);
         return item(material, "STAINED_GLASS", 1, damage, name, lore);
     }
@@ -410,16 +410,16 @@ public final class AbilityGui implements Listener {
         boolean enabled = abilityManager.isEnabled(ability);
         boolean blacklisted = abilityManager.isBlacklisted(ability);
         ChatColor color = enabled ? ChatColor.AQUA : ChatColor.RED;
-        String state = blacklisted ? "블랙리스트" : (enabled ? "사용 가능" : "비활성");
+        String state = blacklisted ? "daftarhitam" : (enabled ? "Bisa dipakai" : "Nonaktif");
         ArrayList<String> lore = new ArrayList<String>();
         if (!enabled || blacklisted) lore.add(ChatColor.RED + state);
-        lore.add(ChatColor.WHITE + "등급: " + gradeColor(ability.grade()) + ability.gradeText());
+        lore.add(ChatColor.WHITE + "Tier: " + gradeColor(ability.grade()) + ability.gradeText());
         lore.add("");
         lore.add(ChatColor.WHITE + ability.description());
         lore.add("");
-        lore.add(ChatColor.YELLOW + "클릭: 사용법 보기");
+        lore.add(ChatColor.YELLOW + "Klik: lihat cara pakai");
         if (showAdminState) {
-            lore.add(ChatColor.DARK_GRAY + "우클릭: 랜덤 배정 " + (blacklisted ? "허용" : "제외"));
+            lore.add(ChatColor.DARK_GRAY + "Klik kanan: acak → " + (blacklisted ? "Diizinkan" : "Dikecualikan"));
         }
         String icon = ability.grade() == AbilityGrade.S ? "NETHER_STAR"
             : ability.grade() == AbilityGrade.A ? "DIAMOND"
@@ -516,31 +516,31 @@ public final class AbilityGui implements Listener {
     }
 
     private String cooldownLine(Player player, AbilityDefinition ability, int slot) {
-        if (abilityManager.isSkillConsumed(player, slot)) return ChatColor.RED + "이번 게임에서 이미 사용했어요. (일회용)";
-        if (abilityManager.isAbilitySuppressed(player)) return ChatColor.RED + "지금은 능력이 봉인돼 있어요.";
-        if (!plugin.game().canUseAbility(player)) return ChatColor.RED + "지금은 능력을 쓸 수 없는 상태예요.";
+        if (abilityManager.isSkillConsumed(player, slot)) return ChatColor.RED + "Sudah dipakai di game ini. (sekali pakai)";
+        if (abilityManager.isAbilitySuppressed(player)) return ChatColor.RED + "Kemampuan sedang tersegel.";
+        if (!plugin.game().canUseAbility(player)) return ChatColor.RED + "Kemampuan sedang tidak bisa dipakai.";
         int baseCost = slot == 1 ? ability.normalStoneCost() : ability.advancedStoneCost();
         int cost = abilityManager.effectiveResourceCost(player, baseCost);
         int held = InventoryItems.count(player.getInventory(), Material.COBBLESTONE);
-        String resources = held < cost ? "\n" + ChatColor.RED + "조약돌 " + (cost - held) + "개가 더 필요해요." : "";
+        String resources = held < cost ? "\n" + ChatColor.RED + "Cobblestone " + (cost - held) + " buah lagi dibutuhkan." : "";
         if ("blacksmith".equals(ability.id()) && slot == 2) {
             int iron = InventoryItems.count(player.getInventory(), Material.IRON_INGOT);
             // Team discounts only apply to cobblestone; the forge always consumes 15 ingots.
             int requiredIron = 15;
             resources += "\n" + (iron < requiredIron ? ChatColor.RED : ChatColor.GRAY)
-                + "철괴 " + iron + "/" + requiredIron + "개";
+                + "Iron Ingot " + iron + "/" + requiredIron + " buah";
         }
         long millis = semanticCooldownMillis(player, ability, slot);
         if (millis <= 0L) {
-            return ChatColor.GREEN + "쿨타임 대기 없음" + resources;
+            return ChatColor.GREEN + "Tanpa cooldown" + resources;
         }
-        return ChatColor.YELLOW + "다시 사용하기까지 " + ((millis + 999L) / 1000L) + "초" + resources;
+        return ChatColor.YELLOW + "Bisa dipakai lagi dalam " + ((millis + 999L) / 1000L) + " detik" + resources;
     }
 
     private String currentTimerText(Player player) {
         List<String> timers = abilityManager.activeTimerLines(player);
         if (timers.isEmpty()) {
-            return ChatColor.GREEN + "없음";
+            return ChatColor.GREEN + "tiada";
         }
         return String.join("\n", timers);
     }
@@ -564,11 +564,11 @@ public final class AbilityGui implements Listener {
     }
 
     private String stoneCost(int cost) {
-        return cost <= 0 ? "없음" : cost + "개";
+        return cost <= 0 ? "tiada" : cost + " buah";
     }
 
     private String cooldown(String cooldown) {
-        return hasCooldown(cooldown) ? cooldown : "없음";
+        return hasCooldown(cooldown) ? cooldown : "tiada";
     }
 
     private ChatColor gradeColor(AbilityGrade grade) {
@@ -581,11 +581,11 @@ public final class AbilityGui implements Listener {
     }
 
     private boolean hasCooldown(String cooldown) {
-        return cooldown != null && cooldown.trim().length() > 0 && !"없음".equals(cooldown.trim());
+        return cooldown != null && cooldown.trim().length() > 0 && !"tiada".equals(cooldown.trim());
     }
 
     private boolean hasSkill(String skill) {
-        return skill != null && skill.trim().length() > 0 && !"없음".equals(skill.trim());
+        return skill != null && skill.trim().length() > 0 && !"tiada".equals(skill.trim());
     }
 
     private ItemStack closeItem() {

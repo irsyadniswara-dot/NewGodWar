@@ -22,7 +22,7 @@ import java.util.UUID;
 public final class StarterItemsGui implements Listener {
 
     private static final int SIZE = 54;
-    private static final String TITLE = ChatColor.DARK_GREEN + "기본 지급 아이템 창고";
+    private static final String TITLE = ChatColor.DARK_GREEN + "Gudang Item Awal";
 
     private final NewGodWarPlugin plugin;
     private final Set<UUID> openViewers = new HashSet<UUID>();
@@ -42,7 +42,7 @@ public final class StarterItemsGui implements Listener {
         }
         player.openInventory(inventory);
         openViewers.add(player.getUniqueId());
-        plugin.messages().send(player, "&7시작할 때 나눠 줄 아이템을 넣어 주세요. 창을 닫으면 저장돼요.");
+        plugin.messages().send(player, "&7Masukkan item yang dibagikan saat mulai. Disimpan saat jendela ditutup.");
     }
 
     @EventHandler
@@ -60,7 +60,7 @@ public final class StarterItemsGui implements Listener {
         }
         plugin.getConfig().set(StarterItems.PATH, entries);
         plugin.saveConfig();
-        plugin.messages().send(player, "&a시작 아이템 &f" + entries.size() + "종&a을 저장했어요.");
+        plugin.messages().send(player, "&aItem awal &f" + entries.size() + " jenis&a berhasil disimpan.");
     }
 
     private boolean isStarterItemsInventory(InventoryCloseEvent event) {

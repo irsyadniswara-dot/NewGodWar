@@ -11,13 +11,13 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import java.util.List;
 
 @AbilityInfo(
-    id = "queenbee", name = "여왕벌",
-    description = "일벌에게 표적을 지시하고 벌집의 꿀로 아군을 돌봅니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 바라보는 20블록 안의 적에게 벌떼를 보냅니다. 3초 동안 3회 쏘아 각각 피해 2를 줍니다.",
+    id = "queenbee", name = "Queen Bee",
+    description = "Memerintahkan lebah pekerja menyerang target dan merawat sekutu dengan madu sarang.",
+    normalSkill = "Klik kiri Blaze Rod: mengirim kawanan lebah ke musuh yang kamu tatap dalam jarak 20 blok. Menyengat 3 kali selama 3 detik, masing-masing damage 2.",
     normalStoneCost = 12, normalCooldownSeconds = 30,
-    advancedSkill = "블레이즈 막대기 우클릭: 발밑에 반경 4블록 벌집 영역을 4초간 만듭니다. 안에 있는 아군의 체력 1과 허기 2를 매초 회복합니다.",
+    advancedSkill = "Klik kanan Blaze Rod: membuat area sarang lebah radius 4 blok di bawah kakimu selama 4 detik. Sekutu di dalamnya memulihkan 1 HP dan 2 lapar setiap detik.",
     advancedStoneCost = 20, advancedCooldownSeconds = 65,
-    passiveSkill = "벌떼는 움직이는 표적을 추적하지만 벽 뒤나 20블록 밖으로 벗어나면 흩어집니다.",
+    passiveSkill = "Kawanan lebah mengejar target yang bergerak, tetapi akan bubar jika target berlindung di balik dinding atau keluar dari jarak 20 blok.",
     grade = AbilityGrade.A
 )
 final class QueenBeeAbility extends TransientAbility {
@@ -37,7 +37,7 @@ final class QueenBeeAbility extends TransientAbility {
         final Player target = targetPlayerInSight(context, player, 20, false);
         if (target == null || !useNormal(context, player)) return;
         swarming = true;
-        feedback.affected(context, target, "벌떼가 추적합니다 · 엄폐하거나 거리를 벌리세요", true, true);
+        feedback.affected(context, target, "Lebah mengejar · berlindunglah atau jauhi mereka", true, true);
         final int[] phase = {0};
         swarmTask = scheduleRepeating(context, () -> {
             if (!validEnemy(context, target, 20) || !player.hasLineOfSight(target)) { stopSwarm(); return; }

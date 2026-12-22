@@ -16,15 +16,15 @@ import java.util.List;
 
 @AbilityInfo(
     id = "sejong",
-    name = "세종대왕",
-    description = "집현전의 지혜로 아군을 강화하고 훈민정음의 칙령으로 적의 능력을 봉인합니다.",
-    normalSkill = "블레이즈 막대기 좌클릭: 자신과 반경 8블록 아군에게 재생 I 6초, 성급함 II 8초를 주고 경험 레벨을 1씩 올립니다.",
+    name = "Sejong the Great",
+    description = "Memperkuat sekutu dengan kebijaksanaan Jiphyeonjeon dan menyegel kemampuan musuh dengan titah Hunminjeongeum.",
+    normalSkill = "Klik kiri Blaze Rod: memberi dirimu dan sekutu dalam radius 8 blok Regeneration I 6 detik dan Haste II 8 detik, serta menambah level pengalaman sebanyak 1.",
     normalStoneCost = 10,
     normalCooldownSeconds = 30,
-    advancedSkill = "블레이즈 막대기 우클릭: 28블록 안에서 바라보는 적의 능력을 10초 동안 봉인하고 실명 8초, 약화·감속 III 12초를 줍니다.",
+    advancedSkill = "Klik kanan Blaze Rod: menyegel kemampuan musuh yang kamu tatap dalam jarak 28 blok selama 10 detik, serta memberi Blindness 8 detik dan Weakness serta Slowness III 12 detik.",
     advancedStoneCost = 64,
     advancedCooldownSeconds = 300,
-    passiveSkill = "능력을 받으면 책을 받습니다. 책을 들고 공격하면 피해가 35% 늘어납니다.",
+    passiveSkill = "Saat menerima kemampuan, kamu mendapat buku. Menyerang sambil memegang buku menambah damage sebesar 35%.",
     grade = AbilityGrade.S
 )
 final class SejongAbility extends BaseAbility {
@@ -57,7 +57,7 @@ final class SejongAbility extends BaseAbility {
             effect(context, target, "HASTE", "FAST_DIGGING", 8, 1);
             target.setLevel(target.getLevel() + 1);
         }
-        player.sendMessage(ChatColor.AQUA + "집현전의 지혜가 아군에게 퍼졌습니다.");
+        player.sendMessage(ChatColor.AQUA + "Kebijaksanaan Jiphyeonjeon menyebar ke sekutu.");
     }
 
     @Override
@@ -76,7 +76,7 @@ final class SejongAbility extends BaseAbility {
         effect(context, target, PotionEffectType.BLINDNESS, 8, 0);
         effect(context, target, PotionEffectType.WEAKNESS, 12, 0);
         effect(context, target, "SLOWNESS", "SLOW", 12, 2);
-        target.sendMessage(ChatColor.DARK_PURPLE + "훈민정음의 칙령이 능력을 봉합니다.");
+        target.sendMessage(ChatColor.DARK_PURPLE + "Titah Hunminjeongeum menyegel kemampuan.");
     }
 
     @Override
