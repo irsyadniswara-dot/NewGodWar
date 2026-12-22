@@ -18,7 +18,7 @@ final class CommandCatalog {
 
     static {
         add("help", "general", false, "[kategori|kata kunci|halaman] [halaman]", "Perintah dasar / bantuan per kategori / pencarian", "ghelp", "h", "?", "bantuan", "bantu");
-        add("status", "game", false, "", "Cek status game saat ini", "gstatus", "st", "status");
+        add("status", "game", false, "", "Cek status game saat ini", "gstatus", "st");
         add("tips", "general", false, "[halaman]", "Lihat tips game", null, "tip", "kiat");
         add("info", "team", false, "[team]", "Lihat anggota tim sendiri atau tim yang ditentukan", null, "i", "infotim");
         add("ability", "ability", false, "[player]", "Lihat kemampuan sendiri / kemampuan satu tim", null, "a", "kemampuan");
@@ -30,7 +30,7 @@ final class CommandCatalog {
         add("start", "game", true, "", "Mulai game dan bagikan kemampuan", "gstart", "go", "mulai");
         add("stop", "game", true, "", "Akhiri game", "gstop", "end", "akhiri");
         add("test", "game", true, "[ability]", "Mulai tes kemampuan sendirian", null, "tes");
-        add("dummy", "game", true, "[spawn|remove|team|move|reset]", "Spawn·hapus dummy / team <ally|enemy|tim> / move <on|off> / reset", null, "dummy");
+        add("dummy", "game", true, "[spawn|remove|team|move|reset]", "Spawn·hapus dummy / team <ally|enemy|tim> / move <on|off> / reset", null);
         add("skip", "game", true, "[detik]", "Selesaikan pemilihan kemampuan dan tentukan waktu tunggu mulai", "gskip", "lewati");
         add("autoteam", "team", true, "", "Bagi tim otomatis untuk pemain online", "gautoteam", "at", "timotomatis");
         add("join", "team", true, "<team> <player>", "Masukkan pemain ke tim secara manual", "gjoin", "j", "team", "t", "atur");
@@ -40,9 +40,9 @@ final class CommandCatalog {
         add("participants", "team", true, "[kata kunci|tim]", "Cek tim, kemampuan, kill, dan status observer peserta", "gplayers", "p", "participant", "players", "users", "list", "plist", "peserta", "pemain");
         add("setspawn", "world", true, "<team>", "Daftarkan lokasi saat ini sebagai spawn tim", null, "s", "ss", "spawn", "aturspawn");
         add("settemple", "world", true, "<team>", "Daftarkan blok Diamond yang kamu lihat sebagai jantung tim", null, "d", "dia", "aturjantung");
-        add("setlobby", "world", true, "", "Daftarkan lokasi saat ini sebagai lobby masuk/keluar", null, "sl", "lobby", "lobby", "aturlobby");
-        add("map", "world", true, "[world|clear|help]", "Pilih / lepas map game / bantuan detail", "gmap", "maps", "map", "peta");
-        add("world", "world", true, "[help|gui|list|game|create|load|copy|tp|lobby|unload|delete|backup]", "Kelola world dan bantuan detail", "gworld", "w", "worlds", "world");
+        add("setlobby", "world", true, "", "Daftarkan lokasi saat ini sebagai lobby masuk/keluar", null, "sl", "lobby", "aturlobby");
+        add("map", "world", true, "[world|clear|help]", "Pilih / lepas map game / bantuan detail", "gmap", "maps", "peta");
+        add("world", "world", true, "[help|gui|list|game|create|load|copy|tp|lobby|unload|delete|backup]", "Kelola world dan bantuan detail", "gworld", "w", "worlds");
         add("setability", "ability", true, "<player> <ability>", "Tentukan kemampuan pemain", null, "sa", "aturkemampuan");
         add("randomability", "ability", true, "[player]", "Bagikan kemampuan acak (semua peserta jika target dikosongkan)", null);
         add("removeability", "ability", true, "<player>", "Hapus kemampuan pemain", null);
@@ -52,13 +52,13 @@ final class CommandCatalog {
         add("rerolls", "settings", true, "<jumlah>", "Atur jumlah acak ulang kemampuan yang diizinkan", null, "reroll", "reassign", "undianulang", "tetapulang");
         add("skipseconds", "settings", true, "<detik>", "Atur hitung mundur default skip admin", null, "skipsecond", "skiptime", "detikskip", "waktuskip");
         add("pickaxe", "settings", true, "[jenis|all] [open|off|menit]", "Cek / atur waktu izin menghancurkan Core dengan Pickaxe", null, "pickaxes", "beliung", "beliun");
-        add("urf", "settings", true, "[on|off|toggle|80%]", "Atur mode URF dan persentase pengurangan cooldown", null, "urf");
+        add("urf", "settings", true, "[on|off|toggle|80%]", "Atur mode URF dan persentase pengurangan cooldown", null);
         add("blacklist", "settings", true, "<list|add|remove|toggle> [ability]", "Kelola kemampuan yang dikecualikan dari pembagian acak", null, "black", "bl", "daftarhitam");
         add("gamerule", "settings", true, "<apply|restore>", "Terapkan / pulihkan gamerule yang diatur secara manual", null, "aturangame");
         add("spectate", "team", true, "<player>", "Alihkan pemain ke mode observer", null, "spec", "tonton");
         add("unspectate", "team", true, "<player>", "Lepas mode observer pemain", null, "unspec", "berhentitonton");
-        add("observer", "team", true, "[list]", "Alihkan mode observer sendiri / lihat daftar observer", null, "obs", "observer");
-        add("settings", "settings", true, "[layar] [team]", "Buka layar pengaturan", "gmenu", "gui", "set", "menu", "setting", "setelan", "menu");
+        add("observer", "team", true, "[list]", "Alihkan mode observer sendiri / lihat daftar observer", null, "obs");
+        add("settings", "settings", true, "[layar] [team]", "Buka layar pengaturan", "gmenu", "gui", "set", "menu", "setting", "setelan");
         add("defaultitems", "settings", true, "[gui|list|add|set|remove|clear|reset]", "Kelola gudang / daftar item dasar yang dibagikan saat game mulai", "gkit", "kit", "items", "defaultitem", "starteritem", "starteritems", "skyblockitem", "skyblockitems", "itemdasar", "itemawal");
         add("gamblereward", "settings", true, "<normal> <nomor|add> <hand|message|material> [nilai]", "Ubah item hadiah judi / pesannya", null, "gamblerewards", "gamblerwd", "hadiahjudi");
         add("reload", "admin", true, "", "Muat ulang file konfigurasi", null, "rl", "muatulang");
